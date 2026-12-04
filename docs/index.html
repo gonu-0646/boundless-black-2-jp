@@ -1,0 +1,3723 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon Boundless Black 2 日本語化 Webパッチャー</title>
+<meta name="description" content="Pokémon Boundless Black 2 v1.0.9 の非公式日本語化パッチ（jp-v20）をブラウザ上で適用するためのページです。">
+<style>
+	:root { color-scheme: light dark; }
+	* { box-sizing: border-box; }
+	body {
+		margin: 0; padding: 24px 16px 48px;
+		font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+		line-height: 1.7; background: #f6f6f4; color: #222;
+	}
+	main { max-width: 720px; margin: 0 auto; }
+	h1 { font-size: 1.45rem; margin: 0 0 8px; }
+	h2 { font-size: 1.1rem; margin: 28px 0 8px; }
+	.lead { margin: 0 0 20px; }
+	.card {
+		background: #fff; border: 1px solid #ddd; border-radius: 10px;
+		padding: 20px; margin: 16px 0;
+	}
+	.step-label { font-weight: bold; margin: 0 0 8px; }
+	#drop-zone {
+		border: 2px dashed #bbb; border-radius: 8px; padding: 18px;
+		text-align: center; color: #555;
+	}
+	#drop-zone.dragover { border-color: #4a7dc9; color: #4a7dc9; }
+	#rom-info { margin: 10px 0 0; font-size: 0.92rem; color: #2e7d32; min-height: 1.4em; }
+	#error-box {
+		margin: 12px 0 0; padding: 10px 12px; border-radius: 6px;
+		background: #fdecea; color: #a12622; border: 1px solid #f0c4c0;
+		font-size: 0.92rem; white-space: pre-wrap;
+	}
+	button {
+		font-size: 1.05rem; padding: 12px 28px; border: none; border-radius: 8px;
+		background: #4a7dc9; color: #fff; cursor: pointer;
+	}
+	button:disabled { background: #aaa; cursor: not-allowed; }
+	.bar {
+		height: 10px; background: #e3e3e3; border-radius: 5px; overflow: hidden; margin-top: 10px;
+	}
+	.bar-fill {
+		height: 100%; width: 40%; background: #4a7dc9; border-radius: 5px;
+		animation: slide 1.2s ease-in-out infinite alternate;
+	}
+	.bar-fill.done { width: 100%; animation: none; }
+	@keyframes slide { from { margin-left: 0; } to { margin-left: 60%; } }
+	#status-text { margin: 12px 0 0; font-weight: bold; }
+	#elapsed-text { color: #666; font-size: 0.9rem; margin-left: 8px; font-weight: normal; }
+	ul.notes { margin: 8px 0; padding-left: 1.4em; }
+	ul.notes li { margin: 4px 0; }
+	footer { margin-top: 36px; font-size: 0.85rem; color: #666; }
+	a { color: #4a7dc9; }
+	@media (prefers-color-scheme: dark) {
+		body { background: #1c1c1e; color: #eee; }
+		.card { background: #2a2a2d; border-color: #444; }
+		#drop-zone { color: #aaa; border-color: #555; }
+		#error-box { background: #4a2320; color: #f2b8b2; border-color: #7a3a34; }
+		.bar { background: #444; }
+		footer { color: #999; }
+	}
+</style>
+</head>
+<body>
+<main>
+	<h1>Pokémon Boundless Black 2 日本語化 Webパッチャー</h1>
+	<p class="lead">
+		本家 <strong>Boundless Black 2 v1.0.9</strong> を適用済みのROMに、日本語化パッチ（jp-v20）を当てるためのページです。
+		パッチは自動で読み込まれます。あとはROMを選んでボタンを押すだけです。
+	</p>
+
+	<div class="card">
+		<p class="step-label">手順1：本家 v1.0.9 適用済みのROM（.nds）を選択</p>
+		<div id="drop-zone">
+			<input type="file" id="rom-file" accept=".nds">
+			<div>ファイルをここにドラッグ＆ドロップしても選べます</div>
+		</div>
+		<p id="rom-info"></p>
+		<div id="error-box" hidden></div>
+	</div>
+
+	<div class="card">
+		<p class="step-label">手順2：パッチを適用</p>
+		<button id="apply-btn" disabled>パッチを適用</button>
+		<div id="progress-box" hidden>
+			<p id="status-text">処理中です…<span id="elapsed-text"></span></p>
+			<div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+		</div>
+		<div id="result-box" hidden>
+			<p>完了しました。ダウンロードが始まらない場合は
+			<a id="download-link" href="#" download="bb2-jp-v20.nds">こちら</a> をクリックしてください。</p>
+		</div>
+	</div>
+
+	<h2>注意事項</h2>
+	<ul class="notes">
+		<li><strong>ROM本体のアップロードは行われません。</strong>パッチ処理はすべてお使いのブラウザの中で完結します。</li>
+		<li>512 MB のROMを丸ごとメモリに読み込むため、<strong>スマートフォンではメモリ不足で失敗することがあります。PCでの利用を推奨します。</strong></li>
+		<li>対応するROMは、本家公式パッチャーで Boundless Black 2 v1.0.9 を適用したもの（ファイルサイズ 536,870,912 バイト／ゲームコード IMWE）です。バニラのROMには直接当てられません。</li>
+		<li>適用には数十秒かかることがあります。処理中はこのタブを閉じないでください。</li>
+		<li>セーブデータは本家 v1.0.9 と互換性があります。ダウンロードしたROM（bb2-jp-v20.nds）のファイル名を、お使いのセーブファイル名と揃えてください。念のため移行前にバックアップを取ってください。</li>
+	</ul>
+
+	<footer>
+		<p>
+			本パッチはファンメイドの非公式日本語化です。ROM本体は配布していません。<br>
+			『ポケットモンスター ブラック2』 © Nintendo・Creatures Inc.・GAME FREAK inc.／ Boundless Black 2 © magickappy<br>
+			パッチ配布元：<a href="https://github.com/gonu-0646/boundless-black-2-jp">github.com/gonu-0646/boundless-black-2-jp</a>／
+			本家公式パッチャー：<a href="https://magickappy.github.io/boundless-black-2/download">magickappy.github.io</a><br>
+			パッチ適用エンジンには RomPatcher.js（MIT License）を使用しています。ライセンスの詳細は同フォルダの NOTICE を参照してください。
+		</p>
+	</footer>
+</main>
+<noscript><p>このページの利用には JavaScript が必要です。</p></noscript>
+
+<script>
+/* ===== RomPatcher.js engine (BinFile + VCDIFF/xdelta decoder) — MIT License, see NOTICE ===== */
+/* ===== modules/HashCalculator.js ===== */
+/*
+* HashCalculator.js (last update: 2021-08-15)
+* by Marc Robledo, https://www.marcrobledo.com
+* 
+* data hash calculator (CRC32, MD5, SHA1, ADLER-32, CRC16)
+* 
+* MIT License
+* 
+* Copyright (c) 2016-2021 Marc Robledo
+* 
+* Permission is hereby granted, free of charge, to any person obtaining a copy
+* of this software and associated documentation files (the "Software"), to deal
+* in the Software without restriction, including without limitation the rights
+* to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+* copies of the Software, and to permit persons to whom the Software is
+* furnished to do so, subject to the following conditions:
+* 
+* The above copyright notice and this permission notice shall be included in all
+* copies or substantial portions of the Software.
+* 
+* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+* IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+* FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+* AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+* LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+* OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+* SOFTWARE.
+*/
+
+
+const HashCalculator = (function () {
+	const HEX_CHR = '0123456789abcdef'.split('');
+
+	/* MD5 helpers */
+	const _add32 = function (a, b) { return (a + b) & 0xffffffff }
+	const _md5cycle = function (x, k) { var a = x[0], b = x[1], c = x[2], d = x[3]; a = ff(a, b, c, d, k[0], 7, -680876936); d = ff(d, a, b, c, k[1], 12, -389564586); c = ff(c, d, a, b, k[2], 17, 606105819); b = ff(b, c, d, a, k[3], 22, -1044525330); a = ff(a, b, c, d, k[4], 7, -176418897); d = ff(d, a, b, c, k[5], 12, 1200080426); c = ff(c, d, a, b, k[6], 17, -1473231341); b = ff(b, c, d, a, k[7], 22, -45705983); a = ff(a, b, c, d, k[8], 7, 1770035416); d = ff(d, a, b, c, k[9], 12, -1958414417); c = ff(c, d, a, b, k[10], 17, -42063); b = ff(b, c, d, a, k[11], 22, -1990404162); a = ff(a, b, c, d, k[12], 7, 1804603682); d = ff(d, a, b, c, k[13], 12, -40341101); c = ff(c, d, a, b, k[14], 17, -1502002290); b = ff(b, c, d, a, k[15], 22, 1236535329); a = gg(a, b, c, d, k[1], 5, -165796510); d = gg(d, a, b, c, k[6], 9, -1069501632); c = gg(c, d, a, b, k[11], 14, 643717713); b = gg(b, c, d, a, k[0], 20, -373897302); a = gg(a, b, c, d, k[5], 5, -701558691); d = gg(d, a, b, c, k[10], 9, 38016083); c = gg(c, d, a, b, k[15], 14, -660478335); b = gg(b, c, d, a, k[4], 20, -405537848); a = gg(a, b, c, d, k[9], 5, 568446438); d = gg(d, a, b, c, k[14], 9, -1019803690); c = gg(c, d, a, b, k[3], 14, -187363961); b = gg(b, c, d, a, k[8], 20, 1163531501); a = gg(a, b, c, d, k[13], 5, -1444681467); d = gg(d, a, b, c, k[2], 9, -51403784); c = gg(c, d, a, b, k[7], 14, 1735328473); b = gg(b, c, d, a, k[12], 20, -1926607734); a = hh(a, b, c, d, k[5], 4, -378558); d = hh(d, a, b, c, k[8], 11, -2022574463); c = hh(c, d, a, b, k[11], 16, 1839030562); b = hh(b, c, d, a, k[14], 23, -35309556); a = hh(a, b, c, d, k[1], 4, -1530992060); d = hh(d, a, b, c, k[4], 11, 1272893353); c = hh(c, d, a, b, k[7], 16, -155497632); b = hh(b, c, d, a, k[10], 23, -1094730640); a = hh(a, b, c, d, k[13], 4, 681279174); d = hh(d, a, b, c, k[0], 11, -358537222); c = hh(c, d, a, b, k[3], 16, -722521979); b = hh(b, c, d, a, k[6], 23, 76029189); a = hh(a, b, c, d, k[9], 4, -640364487); d = hh(d, a, b, c, k[12], 11, -421815835); c = hh(c, d, a, b, k[15], 16, 530742520); b = hh(b, c, d, a, k[2], 23, -995338651); a = ii(a, b, c, d, k[0], 6, -198630844); d = ii(d, a, b, c, k[7], 10, 1126891415); c = ii(c, d, a, b, k[14], 15, -1416354905); b = ii(b, c, d, a, k[5], 21, -57434055); a = ii(a, b, c, d, k[12], 6, 1700485571); d = ii(d, a, b, c, k[3], 10, -1894986606); c = ii(c, d, a, b, k[10], 15, -1051523); b = ii(b, c, d, a, k[1], 21, -2054922799); a = ii(a, b, c, d, k[8], 6, 1873313359); d = ii(d, a, b, c, k[15], 10, -30611744); c = ii(c, d, a, b, k[6], 15, -1560198380); b = ii(b, c, d, a, k[13], 21, 1309151649); a = ii(a, b, c, d, k[4], 6, -145523070); d = ii(d, a, b, c, k[11], 10, -1120210379); c = ii(c, d, a, b, k[2], 15, 718787259); b = ii(b, c, d, a, k[9], 21, -343485551); x[0] = _add32(a, x[0]); x[1] = _add32(b, x[1]); x[2] = _add32(c, x[2]); x[3] = _add32(d, x[3]) }
+	const _md5blk = function (d) { var md5blks = [], i; for (i = 0; i < 64; i += 4)md5blks[i >> 2] = d[i] + (d[i + 1] << 8) + (d[i + 2] << 16) + (d[i + 3] << 24); return md5blks }
+	const _cmn = function (q, a, b, x, s, t) { a = _add32(_add32(a, q), _add32(x, t)); return _add32((a << s) | (a >>> (32 - s)), b) }
+	const ff = function (a, b, c, d, x, s, t) { return _cmn((b & c) | ((~b) & d), a, b, x, s, t) }
+	const gg = function (a, b, c, d, x, s, t) { return _cmn((b & d) | (c & (~d)), a, b, x, s, t) }
+	const hh = function (a, b, c, d, x, s, t) { return _cmn(b ^ c ^ d, a, b, x, s, t) }
+	const ii = function (a, b, c, d, x, s, t) { return _cmn(c ^ (b | (~d)), a, b, x, s, t) }
+
+	/* CRC32 helpers */
+	const CRC32_TABLE = (function () {
+		var c, crcTable = [];
+		for (var n = 0; n < 256; n++) {
+			c = n;
+			for (var k = 0; k < 8; k++)
+				c = ((c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1));
+			crcTable[n] = c;
+		}
+		return crcTable;
+	}());
+
+	/* Adler-32 helpers */
+	const ADLER32_MOD = 0xfff1;
+
+
+
+
+	const generateUint8Array = function (arrayBuffer, offset, len) {
+		if (typeof offset !== 'number' || offset < 0)
+			offset = 0;
+		else if (offset < arrayBuffer.byteLength)
+			offset = Math.floor(offset);
+		else
+			throw new Error('out of bounds slicing');
+
+		if (typeof len !== 'number' || len < 0 || (offset + len) >= arrayBuffer.byteLength.length)
+			len = arrayBuffer.byteLength - offset;
+		else if (len > 0)
+			len = Math.floor(len);
+		else
+			throw new Error('zero length provided for slicing');
+
+		return new Uint8Array(arrayBuffer, offset, len);
+	}
+
+
+	return {
+		/* SHA-1 using WebCryptoAPI */
+		sha1: async function sha1(arrayBuffer, offset, len) {
+			if(typeof window === 'undefined' || typeof window.crypto === 'undefined')
+				throw new Error('Web Crypto API is not available');
+				
+			const u8array = generateUint8Array(arrayBuffer, offset, len);
+			if (u8array.byteLength !== arrayBuffer.byteLength) {
+				arrayBuffer = arrayBuffer.slice(u8array.byteOffset, u8array.byteOffset + u8array.byteLength);
+			}
+
+			const hash = await window.crypto.subtle.digest('SHA-1', arrayBuffer);
+
+			const bytes = new Uint8Array(hash);
+			let hexString = '';
+			for (let i = 0; i < bytes.length; i++)
+				hexString += bytes[i] < 16 ? '0' + bytes[i].toString(16) : bytes[i].toString(16);
+			return hexString;
+		},
+
+		/* MD5 - from Joseph's Myers - http://www.myersdaily.org/joseph/javascript/md5.js */
+		md5: function (arrayBuffer, offset, len) {
+			let u8array = generateUint8Array(arrayBuffer, offset, len);
+
+			var n = u8array.byteLength, state = [1732584193, -271733879, -1732584194, 271733878], i;
+			for (i = 64; i <= u8array.byteLength; i += 64)
+				_md5cycle(state, _md5blk(u8array.slice(i - 64, i)));
+			u8array = u8array.slice(i - 64);
+			var tail = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+			for (i = 0; i < u8array.byteLength; i++)
+				tail[i >> 2] |= u8array[i] << ((i % 4) << 3);
+			tail[i >> 2] |= 0x80 << ((i % 4) << 3);
+			if (i > 55) {
+				_md5cycle(state, tail);
+				for (i = 0; i < 16; i++)tail[i] = 0;
+			}
+			tail[14] = n * 8;
+			tail[15] = Math.floor(n / 536870912) >>> 0; //if file is bigger than 512Mb*8, value is bigger than 32 bits, so it needs two words to store its length
+			_md5cycle(state, tail);
+
+			for (var i = 0; i < state.length; i++) {
+				var s = '', j = 0;
+				for (; j < 4; j++)
+					s += HEX_CHR[(state[i] >> (j * 8 + 4)) & 0x0f] + HEX_CHR[(state[i] >> (j * 8)) & 0x0f];
+				state[i] = s;
+			}
+			return state.join('')
+		},
+
+		/* CRC32 - from Alex - https://stackoverflow.com/a/18639999 */
+		crc32: function (arrayBuffer, offset, len) {
+			const u8array = generateUint8Array(arrayBuffer, offset, len);
+
+			var crc = 0 ^ (-1);
+
+			for (var i = 0; i < u8array.byteLength; i++)
+				crc = (crc >>> 8) ^ CRC32_TABLE[(crc ^ u8array[i]) & 0xff];
+
+			return ((crc ^ (-1)) >>> 0);
+		},
+
+		/* Adler-32 - https://en.wikipedia.org/wiki/Adler-32#Example_implementation */
+		adler32: function (arrayBuffer, offset, len) {
+			const u8array = generateUint8Array(arrayBuffer, offset, len);
+
+			var a = 1, b = 0;
+
+			for (var i = 0; i < u8array.byteLength; i++) {
+				a = (a + u8array[i]) % ADLER32_MOD;
+				b = (b + a) % ADLER32_MOD;
+			}
+
+			return ((b << 16) | a) >>> 0;
+		},
+
+		/* CRC16/CCITT-FALSE */
+		crc16: function (arrayBuffer, offset, len) {
+			const u8array = generateUint8Array(arrayBuffer, offset, len);
+
+			var crc = 0xffff;
+
+			var offset = 0;
+
+			for (var i = 0; i < u8array.byteLength; i++) {
+				crc ^= u8array[offset++] << 8;
+				for (j = 0; j < 8; ++j) {
+					crc = (crc & 0x8000) >>> 0 ? (crc << 1) ^ 0x1021 : crc << 1;
+				}
+			}
+
+			return crc & 0xffff;
+		}
+	}
+}());
+
+
+if (typeof module !== 'undefined' && module.exports) {
+	module.exports = HashCalculator;
+}
+
+
+/* ===== modules/BinFile.js ===== */
+/*
+* BinFile.js (last update: 2024-08-21)
+* by Marc Robledo, https://www.marcrobledo.com
+* 
+* a JS class for reading/writing sequentially binary data from/to a file
+* that allows much more manipulation than simple DataView
+* compatible with both browsers and Node.js
+* 
+* MIT License
+* 
+* Copyright (c) 2014-2024 Marc Robledo
+* 
+* Permission is hereby granted, free of charge, to any person obtaining a copy
+* of this software and associated documentation files (the "Software"), to deal
+* in the Software without restriction, including without limitation the rights
+* to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+* copies of the Software, and to permit persons to whom the Software is
+* furnished to do so, subject to the following conditions:
+* 
+* The above copyright notice and this permission notice shall be included in all
+* copies or substantial portions of the Software.
+* 
+* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+* IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+* FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+* AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+* LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+* OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+* SOFTWARE.
+*/
+
+
+
+function BinFile(source, onLoad) {
+	this.littleEndian = false;
+	this.offset = 0;
+	this._lastRead = null;
+	this._offsetsStack = [];
+
+
+	if (
+		BinFile.RUNTIME_ENVIROMENT === 'browser' && (
+			source instanceof File ||
+			source instanceof FileList ||
+			(source instanceof HTMLElement && source.tagName === 'INPUT' && source.type === 'file')
+		)
+	) {
+		if (source instanceof HTMLElement)
+			source = source.files;
+		if (source instanceof FileList)
+			source = source[0];
+
+		this.fileName = source.name;
+		this.fileType = source.type;
+		this.fileSize = source.size;
+
+		if (typeof window.FileReader !== 'function')
+			throw new Error('Incompatible browser');
+
+		this._fileReader = new FileReader();
+		this._fileReader.addEventListener('load', function () {
+			this.binFile._u8array = new Uint8Array(this.result);
+
+			if (typeof onLoad === 'function')
+				onLoad(this.binFile);
+		}, false);
+
+
+		this._fileReader.binFile = this;
+
+		this._fileReader.readAsArrayBuffer(source);
+
+
+
+	} else if (BinFile.RUNTIME_ENVIROMENT === 'node' && typeof source === 'string') {
+		if (!nodeFs.existsSync(source))
+			throw new Error(source + ' does not exist');
+
+		const arrayBuffer = nodeFs.readFileSync(source);
+
+		this.fileName = nodePath.basename(source);
+		this.fileType = nodeFs.statSync(source).type;
+		this.fileSize = arrayBuffer.byteLength;
+
+		this._u8array = new Uint8Array(arrayBuffer);
+
+		if (typeof onLoad === 'function')
+			onLoad(this);
+
+
+
+	} else if (source instanceof BinFile) { /* if source is another BinFile, clone it */
+		this.fileName = source.fileName;
+		this.fileType = source.fileType;
+		this.fileSize = source.fileSize;
+
+		this._u8array = new Uint8Array(source._u8array.buffer.slice());
+
+		if (typeof onLoad === 'function')
+			onLoad(this);
+
+
+
+	} else if (source instanceof ArrayBuffer) {
+		this.fileName = 'file.bin';
+		this.fileType = 'application/octet-stream';
+		this.fileSize = source.byteLength;
+
+		this._u8array = new Uint8Array(source);
+
+		if (typeof onLoad === 'function')
+			onLoad(this);
+
+
+
+	} else if (ArrayBuffer.isView(source)) { /* source is TypedArray */
+		this.fileName = 'file.bin';
+		this.fileType = 'application/octet-stream';
+		this.fileSize = source.buffer.byteLength;
+
+		this._u8array = new Uint8Array(source.buffer);
+
+		if (typeof onLoad === 'function')
+			onLoad(this);
+
+
+
+	} else if (typeof source === 'number') { /* source is integer, create new empty file */
+		this.fileName = 'file.bin';
+		this.fileType = 'application/octet-stream';
+		this.fileSize = source;
+
+		this._u8array = new Uint8Array(new ArrayBuffer(source));
+
+		if (typeof onLoad === 'function')
+			onLoad(this);
+
+
+
+	} else {
+		throw new Error('invalid BinFile source');
+	}
+}
+BinFile.RUNTIME_ENVIROMENT = (function () {
+	if (typeof window === 'object' && typeof window.document === 'object')
+		return 'browser';
+	else if (typeof WorkerGlobalScope === 'function' && self instanceof WorkerGlobalScope)
+		return 'webworker';
+	else if (typeof require === 'function' && typeof process === 'object' && typeof process.versions === 'object' && typeof process.versions.node === 'string')
+		return 'node';
+	else
+		return null;
+}());
+BinFile.DEVICE_LITTLE_ENDIAN = (function () {	/* https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView#Endianness */
+	var buffer = new ArrayBuffer(2);
+	new DataView(buffer).setInt16(0, 256, true /* littleEndian */);
+	// Int16Array uses the platform's endianness.
+	return new Int16Array(buffer)[0] === 256;
+})();
+
+
+
+BinFile.prototype.push = function () {
+	this._offsetsStack.push(this.offset);
+}
+BinFile.prototype.pop = function () {
+	this.seek(this._offsetsStack.pop());
+}
+BinFile.prototype.seek = function (offset) {
+	this.offset = offset;
+}
+BinFile.prototype.skip = function (nBytes) {
+	this.offset += nBytes;
+}
+BinFile.prototype.isEOF = function () {
+	return !(this.offset < this.fileSize)
+}
+BinFile.prototype.slice = function (offset, len, doNotClone) {
+	if (typeof offset !== 'number' || offset < 0)
+		offset = 0;
+	else if (offset >= this.fileSize)
+		throw new Error('out of bounds slicing');
+	else
+		offset = Math.floor(offset);
+
+	if (typeof len !== 'number' || offset < 0 || (offset + len) >= this.fileSize.length)
+		len = this.fileSize - offset;
+	else if (len === 0)
+		throw new Error('zero length provided for slicing');
+	else
+		len = Math.floor(len);
+
+	if (offset === 0 && len === this.fileSize && doNotClone)
+		return this;
+
+
+	var newFile = new BinFile(this._u8array.buffer.slice(offset, offset + len));
+	newFile.fileName = this.fileName;
+	newFile.fileType = this.fileType;
+	newFile.littleEndian = this.littleEndian;
+	return newFile;
+}
+BinFile.prototype.prependBytes = function (bytes) {
+	var newFile = new BinFile(this.fileSize + bytes.length);
+	newFile.seek(0);
+	newFile.writeBytes(bytes);
+	this.copyTo(newFile, 0, this.fileSize, bytes.length);
+
+	this.fileSize = newFile.fileSize;
+	this._u8array = newFile._u8array;
+	return this;
+}
+BinFile.prototype.removeLeadingBytes = function (nBytes) {
+	this.seek(0);
+	var oldData = this.readBytes(nBytes);
+	var newFile = this.slice(nBytes.length);
+
+	this.fileSize = newFile.fileSize;
+	this._u8array = newFile._u8array;
+	return oldData;
+}
+
+
+BinFile.prototype.copyTo = function (target, offsetSource, len, offsetTarget) {
+	if (!(target instanceof BinFile))
+		throw new Error('target is not a BinFile object');
+
+	if (typeof offsetTarget !== 'number')
+		offsetTarget = offsetSource;
+
+	len = len || (this.fileSize - offsetSource);
+
+	for (var i = 0; i < len; i++) {
+		target._u8array[offsetTarget + i] = this._u8array[offsetSource + i];
+	}
+}
+
+
+BinFile.prototype.save = function () {
+	if (BinFile.RUNTIME_ENVIROMENT === 'browser') {
+		var fileBlob = new Blob([this._u8array], { type: this.fileType });
+		var blobUrl = URL.createObjectURL(fileBlob);
+		var a = document.createElement('a');
+		a.href = blobUrl;
+		a.download = this.fileName;
+		document.body.appendChild(a);
+		a.dispatchEvent(new MouseEvent('click'));
+		URL.revokeObjectURL(blobUrl);
+		document.body.removeChild(a);
+	} else if (BinFile.RUNTIME_ENVIROMENT === 'node') {
+		nodeFs.writeFileSync(this.fileName, Buffer.from(this._u8array.buffer));
+	} else {
+		throw new Error('invalid runtime environment, can\'t save file');
+	}
+}
+
+
+BinFile.prototype.getExtension = function () {
+	var ext = this.fileName ? this.fileName.toLowerCase().match(/\.(\w+)$/) : '';
+
+	return ext ? ext[1] : '';
+}
+BinFile.prototype.getName = function () {
+	return this.fileName.replace(new RegExp('\\.' + this.getExtension() + '$', 'i'), '');
+}
+BinFile.prototype.setExtension = function (newExtension) {
+	return (this.fileName = this.getName() + '.' + newExtension);
+}
+BinFile.prototype.setName = function (newName) {
+	return (this.fileName = newName + '.' + this.getExtension());
+}
+
+
+BinFile.prototype.readU8 = function () {
+	this._lastRead = this._u8array[this.offset++];
+
+	return this._lastRead
+}
+BinFile.prototype.readU16 = function () {
+	if (this.littleEndian)
+		this._lastRead = this._u8array[this.offset] + (this._u8array[this.offset + 1] << 8);
+	else
+		this._lastRead = (this._u8array[this.offset] << 8) + this._u8array[this.offset + 1];
+
+	this.offset += 2;
+	return this._lastRead >>> 0
+}
+BinFile.prototype.readU24 = function () {
+	if (this.littleEndian)
+		this._lastRead = this._u8array[this.offset] + (this._u8array[this.offset + 1] << 8) + (this._u8array[this.offset + 2] << 16);
+	else
+		this._lastRead = (this._u8array[this.offset] << 16) + (this._u8array[this.offset + 1] << 8) + this._u8array[this.offset + 2];
+
+	this.offset += 3;
+	return this._lastRead >>> 0
+}
+BinFile.prototype.readU32 = function () {
+	if (this.littleEndian)
+		this._lastRead = this._u8array[this.offset] + (this._u8array[this.offset + 1] << 8) + (this._u8array[this.offset + 2] << 16) + (this._u8array[this.offset + 3] << 24);
+	else
+		this._lastRead = (this._u8array[this.offset] << 24) + (this._u8array[this.offset + 1] << 16) + (this._u8array[this.offset + 2] << 8) + this._u8array[this.offset + 3];
+
+	this.offset += 4;
+	return this._lastRead >>> 0
+}
+BinFile.prototype.readU64 = function () {
+	if (this.littleEndian)
+		this._lastRead = this._u8array[this.offset] + (this._u8array[this.offset + 1] << 8) + (this._u8array[this.offset + 2] << 16) + (this._u8array[this.offset + 3] << 24) + (this._u8array[this.offset + 4] << 32) + (this._u8array[this.offset + 5] << 40) + (this._u8array[this.offset + 6] << 48) + (this._u8array[this.offset + 7] << 56);
+	else
+		this._lastRead = (this._u8array[this.offset] << 56) + (this._u8array[this.offset + 1] << 48) + (this._u8array[this.offset + 2] << 40) + (this._u8array[this.offset + 3] << 32) + (this._u8array[this.offset + 4] << 24) + (this._u8array[this.offset + 5] << 16) + (this._u8array[this.offset + 6] << 8) + this._u8array[this.offset + 7];
+	this.offset += 8;
+	return this._lastRead >>> 0
+}
+
+
+
+BinFile.prototype.readBytes = function (len) {
+	this._lastRead = new Array(len);
+	for (var i = 0; i < len; i++) {
+		this._lastRead[i] = this._u8array[this.offset + i];
+	}
+
+	this.offset += len;
+	return this._lastRead
+}
+
+BinFile.prototype.readString = function (len) {
+	this._lastRead = '';
+	for (var i = 0; i < len && (this.offset + i) < this.fileSize && this._u8array[this.offset + i] > 0; i++)
+		this._lastRead = this._lastRead + String.fromCharCode(this._u8array[this.offset + i]);
+
+	this.offset += len;
+	return this._lastRead
+}
+
+BinFile.prototype.writeU8 = function (u8) {
+	this._u8array[this.offset++] = u8;
+}
+BinFile.prototype.writeU16 = function (u16) {
+	if (this.littleEndian) {
+		this._u8array[this.offset] = u16 & 0xff;
+		this._u8array[this.offset + 1] = u16 >> 8;
+	} else {
+		this._u8array[this.offset] = u16 >> 8;
+		this._u8array[this.offset + 1] = u16 & 0xff;
+	}
+
+	this.offset += 2;
+}
+BinFile.prototype.writeU24 = function (u24) {
+	if (this.littleEndian) {
+		this._u8array[this.offset] = u24 & 0x0000ff;
+		this._u8array[this.offset + 1] = (u24 & 0x00ff00) >> 8;
+		this._u8array[this.offset + 2] = (u24 & 0xff0000) >> 16;
+	} else {
+		this._u8array[this.offset] = (u24 & 0xff0000) >> 16;
+		this._u8array[this.offset + 1] = (u24 & 0x00ff00) >> 8;
+		this._u8array[this.offset + 2] = u24 & 0x0000ff;
+	}
+
+	this.offset += 3;
+}
+BinFile.prototype.writeU32 = function (u32) {
+	if (this.littleEndian) {
+		this._u8array[this.offset] = u32 & 0x000000ff;
+		this._u8array[this.offset + 1] = (u32 & 0x0000ff00) >> 8;
+		this._u8array[this.offset + 2] = (u32 & 0x00ff0000) >> 16;
+		this._u8array[this.offset + 3] = (u32 & 0xff000000) >> 24;
+	} else {
+		this._u8array[this.offset] = (u32 & 0xff000000) >> 24;
+		this._u8array[this.offset + 1] = (u32 & 0x00ff0000) >> 16;
+		this._u8array[this.offset + 2] = (u32 & 0x0000ff00) >> 8;
+		this._u8array[this.offset + 3] = u32 & 0x000000ff;
+	}
+
+	this.offset += 4;
+}
+
+
+BinFile.prototype.writeBytes = function (a) {
+	for (var i = 0; i < a.length; i++)
+		this._u8array[this.offset + i] = a[i]
+
+	this.offset += a.length;
+}
+
+BinFile.prototype.writeString = function (str, len) {
+	len = len || str.length;
+	for (var i = 0; i < str.length && i < len; i++)
+		this._u8array[this.offset + i] = str.charCodeAt(i);
+
+	for (; i < len; i++)
+		this._u8array[this.offset + i] = 0x00;
+
+	this.offset += len;
+}
+
+
+BinFile.prototype.swapBytes = function (swapSize, newFile) {
+	if (typeof swapSize !== 'number') {
+		swapSize = 4;
+	}
+
+	if (this.fileSize % swapSize !== 0) {
+		throw new Error('file size is not divisible by ' + swapSize);
+	}
+
+	var swappedFile = new BinFile(this.fileSize);
+	this.seek(0);
+	while (!this.isEOF()) {
+		swappedFile.writeBytes(
+			this.readBytes(swapSize).reverse()
+		);
+	}
+
+	if (newFile) {
+		swappedFile.fileName = this.fileName;
+		swappedFile.fileType = this.fileType;
+
+		return swappedFile;
+	} else {
+		this._u8array = swappedFile._u8array;
+
+		return this;
+	}
+
+}
+
+
+
+
+
+BinFile.prototype.hashSHA1 = async function (start, len) {
+	if (typeof HashCalculator !== 'object' || typeof HashCalculator.sha1 !== 'function')
+		throw new Error('no Hash object found or missing sha1 function');
+
+	return HashCalculator.sha1(this.slice(start, len, true)._u8array.buffer);
+}
+BinFile.prototype.hashMD5 = function (start, len) {
+	if (typeof HashCalculator !== 'object' || typeof HashCalculator.md5 !== 'function')
+		throw new Error('no Hash object found or missing md5 function');
+
+	return HashCalculator.md5(this.slice(start, len, true)._u8array.buffer);
+}
+BinFile.prototype.hashCRC32 = function (start, len) {
+	if (typeof HashCalculator !== 'object' || typeof HashCalculator.crc32 !== 'function')
+		throw new Error('no Hash object found or missing crc32 function');
+
+	return HashCalculator.crc32(this.slice(start, len, true)._u8array.buffer);
+}
+BinFile.prototype.hashAdler32 = function (start, len) {
+	if (typeof HashCalculator !== 'object' || typeof HashCalculator.adler32 !== 'function')
+		throw new Error('no Hash object found or missing adler32 function');
+
+	return HashCalculator.adler32(this.slice(start, len, true)._u8array.buffer);
+}
+BinFile.prototype.hashCRC16 = function (start, len) {
+	if (typeof HashCalculator !== 'object' || typeof HashCalculator.crc16 !== 'function')
+		throw new Error('no Hash object found or missing crc16 function');
+
+	return HashCalculator.crc16(this.slice(start, len, true)._u8array.buffer);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (BinFile.RUNTIME_ENVIROMENT === 'node' && typeof module !== 'undefined' && module.exports) {
+	module.exports = BinFile;
+	HashCalculator = require('./HashCalculator');
+	nodePath = require('path');
+	nodeFs = require('fs');
+}
+
+
+/* ===== modules/RomPatcher.format.vcdiff.js ===== */
+/* VCDIFF module for RomPatcher.js v20261021 - Marc Robledo 2018-2026 - http://www.marcrobledo.com/license */
+/* File format specification: https://tools.ietf.org/html/rfc3284 */
+/* all pieces of code ported from other projects are mentioned below along their software licenses */
+
+const VCDIFF_MAGIC='\xd6\xc3\xc4';
+
+if(typeof module !== "undefined" && module.exports){
+	module.exports = VCDIFF;
+	BinFile = require("./BinFile");
+}
+
+function VCDIFF(patchFile){
+	this.file=patchFile;
+}
+VCDIFF.prototype.toString=function(){
+	return 'VCDIFF patch'
+}
+
+VCDIFF.prototype.apply=function(romFile, validate){
+	//romFile._u8array=new Uint8Array(romFile._dataView.buffer);
+
+	//var t0=performance.now();
+	var parser=new VCDIFF_Parser(this.file);
+
+	//read header
+	parser.seek(4);
+	var headerIndicator=parser.readU8();
+
+	var secondaryDecompressor;
+	if(headerIndicator & VCD_DECOMPRESS){
+		//has secondary decompressor, read its id
+		var secondaryDecompressorId=parser.readU8();
+		secondaryDecompressor=XDELTA_COMPATIBLE_SECONDARY_DECOMPRESSORS.find(d => d.id===secondaryDecompressorId);
+
+		if(secondaryDecompressor)
+			console.info('using '+secondaryDecompressor.name+' secondary decompressor')
+		else
+			throw new Error('not implemented: secondary decompressor (id='+secondaryDecompressorId+')');
+	}
+
+
+	if(headerIndicator & VCD_CODETABLE){
+		var codeTableDataLength=parser.read7BitEncodedInt();
+
+		if(codeTableDataLength!==0)
+			throw new Error('not implemented: custom code table'); // custom code table
+	}
+
+	if(headerIndicator & VCD_APPHEADER){
+		// ignore app header data
+		var appDataLength=parser.read7BitEncodedInt();
+		parser.skip(appDataLength);
+	}
+	var headerEndOffset=parser.offset;
+
+	//calculate target file size
+	var newFileSize=0;
+	while(!parser.isEOF()){
+		var winHeader=parser.decodeWindowHeader();
+		newFileSize+=winHeader.targetWindowLength;
+		parser.skip(winHeader.addRunDataLength + winHeader.addressesLength + winHeader.instructionsLength);
+	}
+	tempFile=new BinFile(newFileSize);
+
+
+
+
+	parser.seek(headerEndOffset);
+
+
+	var secondaryDecoders = secondaryDecompressor? secondaryDecompressor.createSectionDecoders() : null;
+
+	var cache = new VCD_AdressCache(4,3);
+	var codeTable = VCD_DEFAULT_CODE_TABLE;
+
+	var targetWindowPosition = 0; //renombrar
+
+	while(!parser.isEOF()){
+		var winHeader = parser.decodeWindowHeader();
+		if(winHeader.deltaIndicator!==0 && !secondaryDecompressor){
+			throw new Error('invalid windowHeader.deltaIndicator:'+winHeader.deltaIndicator);
+		}
+
+		var readSectionOffset = parser.offset;
+		/* parse run data section */
+		var addRunDataStream;
+		if(winHeader.deltaIndicator & VCD_DATACOMP){
+			/* secondary decoder for add run data section */
+			const decompressed = secondaryDecoders.data.decodeSection(parser._u8array, readSectionOffset, winHeader.addRunDataLength);
+			addRunDataStream = new VCDIFF_Parser(new BinFile(decompressed));
+		}else{
+			addRunDataStream = new VCDIFF_Parser(this.file, readSectionOffset);
+		}
+		readSectionOffset += winHeader.addRunDataLength;
+		/* parse instruction section */
+		var instructionsStream;
+		if(winHeader.deltaIndicator & VCD_INSTCOMP){
+			/* secondary decoder for instruction section */
+			const decompressed = secondaryDecoders.inst.decodeSection(parser._u8array, readSectionOffset, winHeader.instructionsLength);
+			instructionsStream = new VCDIFF_Parser(new BinFile(decompressed));
+		}else{
+			instructionsStream = new VCDIFF_Parser(this.file, readSectionOffset);
+		}
+		readSectionOffset += winHeader.instructionsLength;
+		/* parse adress section */
+		var addressesStream;
+		if(winHeader.deltaIndicator & VCD_ADDRCOMP){
+			/* secondary decoder for address section */
+			const decompressed = secondaryDecoders.addr.decodeSection(parser._u8array, readSectionOffset, winHeader.addressesLength);
+			addressesStream = new VCDIFF_Parser(new BinFile(decompressed));
+		}else{
+			addressesStream = new VCDIFF_Parser(this.file, readSectionOffset);
+		}
+
+		var addRunDataIndex = 0;
+
+		cache.reset(addressesStream);
+
+		var instructionsStreamEndOffset = (winHeader.deltaIndicator & VCD_INSTCOMP) ? instructionsStream.fileSize : readSectionOffset;
+		while(instructionsStream.offset<instructionsStreamEndOffset){
+			/*
+			var instructionIndex=instructionsStream.readS8();
+			if(instructionIndex===-1){
+				break;
+			}
+			*/
+			var instructionIndex = instructionsStream.readU8();
+
+
+			for(var i=0; i<2; i++){
+				var instruction=codeTable[instructionIndex][i];
+				var size=instruction.size;
+
+				if(size===0 && instruction.type!==VCD_NOOP){
+					size=instructionsStream.read7BitEncodedInt()
+				}
+
+				if(instruction.type===VCD_NOOP){
+					continue;
+
+				}else if(instruction.type===VCD_ADD){
+					addRunDataStream.copyToFile2(tempFile, addRunDataIndex+targetWindowPosition, size);
+					addRunDataIndex += size;
+
+				}else if(instruction.type===VCD_COPY){
+					var addr = cache.decodeAddress(addRunDataIndex+winHeader.sourceLength, instruction.mode);
+					var absAddr = 0;
+
+					// source segment and target segment are treated as if they're concatenated
+					var sourceData = null;
+					if(addr < winHeader.sourceLength){
+						absAddr = winHeader.sourcePosition + addr;
+						if(winHeader.indicator & VCD_SOURCE){
+							sourceData = romFile;
+						}else if(winHeader.indicator & VCD_TARGET){
+							sourceData = tempFile;
+						}
+					}else{
+						absAddr = targetWindowPosition + (addr - winHeader.sourceLength);
+						sourceData = tempFile;
+					}
+
+                    while(size--){
+						tempFile._u8array[targetWindowPosition + addRunDataIndex++]=sourceData._u8array[absAddr++];
+                        //targetU8[targetWindowPosition + targetWindowOffs++] = copySourceU8[absAddr++];
+                    }
+					//to-do: test
+					//sourceData.copyToFile2(tempFile, absAddr, size, targetWindowPosition + addRunDataIndex);
+					//addRunDataIndex += size;
+				}else if(instruction.type===VCD_RUN){
+					var runByte = addRunDataStream.readU8();
+					var offset = targetWindowPosition + addRunDataIndex;
+					for(var j=0; j<size; j++){
+						tempFile._u8array[offset+j]=runByte;
+					}
+
+					addRunDataIndex += size;
+				}else{
+					throw new Error('invalid instruction type found');
+				}
+			}
+		}
+
+		if(validate && winHeader.adler32 && (winHeader.adler32 !== adler32(tempFile, targetWindowPosition, winHeader.targetWindowLength))){
+			throw new Error('Target ROM checksum mismatch');
+		}
+
+		parser.skip(winHeader.addRunDataLength + winHeader.addressesLength + winHeader.instructionsLength);
+		targetWindowPosition += winHeader.targetWindowLength;
+	}
+
+	//console.log((performance.now()-t0)/1000);
+	return tempFile;
+}
+
+VCDIFF.MAGIC=VCDIFF_MAGIC;
+
+VCDIFF.fromFile=function(file){
+	return new VCDIFF(file);
+}
+
+
+
+
+
+
+
+function VCDIFF_Parser(binFile, offset)
+{
+	this.fileSize=binFile.fileSize;
+	this._u8array=binFile._u8array;
+    this.offset=offset || 0;
+
+	/* reimplement readU8, readU32 and skip from BinFile */
+	/* in web implementation, there are no guarantees BinFile will be dynamically loaded before this one */
+	/* so we cannot rely on cloning BinFile.prototype */
+	this.readU8 = binFile.readU8;
+	this.readU32 = binFile.readU32;
+	this.skip = binFile.skip;
+	this.isEOF = binFile.isEOF;
+	this.seek = binFile.seek;
+}
+VCDIFF_Parser.prototype.read7BitEncodedInt=function(){
+	var num=0, bits = 0;
+
+	do {
+		bits = this.readU8();
+		num = (num << 7) + (bits & 0x7f); 
+	} while(bits & 0x80);
+
+	return num;
+}
+VCDIFF_Parser.prototype.decodeWindowHeader=function(){
+	var windowHeader={
+		indicator:this.readU8(),
+		sourceLength:0,
+		sourcePosition:0,
+		adler32:false
+	};
+
+
+	if(windowHeader.indicator & (VCD_SOURCE | VCD_TARGET)){
+		windowHeader.sourceLength = this.read7BitEncodedInt();
+		windowHeader.sourcePosition = this.read7BitEncodedInt();
+	}
+
+	windowHeader.deltaLength = this.read7BitEncodedInt();
+	windowHeader.targetWindowLength = this.read7BitEncodedInt();
+	windowHeader.deltaIndicator = this.readU8(); // secondary compression: 1=VCD_DATACOMP,2=VCD_INSTCOMP,4=VCD_ADDRCOMP
+	if(windowHeader.deltaIndicator & ~(VCD_DATACOMP | VCD_INSTCOMP | VCD_ADDRCOMP)){
+		throw new Error('unimplemented windowHeader.deltaIndicator:'+windowHeader.deltaIndicator);
+	}
+	
+	windowHeader.addRunDataLength = this.read7BitEncodedInt();
+	windowHeader.instructionsLength = this.read7BitEncodedInt();
+	windowHeader.addressesLength = this.read7BitEncodedInt();
+
+	if(windowHeader.indicator & VCD_ADLER32){
+		windowHeader.adler32 = this.readU32();
+	}
+
+
+	return windowHeader;
+}
+
+
+VCDIFF_Parser.prototype.copyToFile2=function(target, targetOffset, len){
+	for(var i=0; i<len; i++){
+		target._u8array[targetOffset+i]=this._u8array[this.offset+i];
+	}
+	//this.file.copyToFile(target, this.offset, len, targetOffset);
+	this.skip(len);
+}
+
+//------------------------------------------------------
+
+
+
+// hdrIndicator
+const VCD_DECOMPRESS = 0x01;
+const VCD_CODETABLE  = 0x02;
+const VCD_APPHEADER  = 0x04; // nonstandard?
+
+// winIndicator
+const VCD_SOURCE  = 0x01;
+const VCD_TARGET  = 0x02;
+const VCD_ADLER32 = 0x04;
+
+// deltaIndicator (secondary-compressed sections)
+const VCD_DATACOMP = 0x01;
+const VCD_INSTCOMP = 0x02;
+const VCD_ADDRCOMP = 0x04;
+
+
+
+
+
+function VCD_Instruction(instruction, size, mode){
+	this.type=instruction;
+	this.size=size;
+	this.mode=mode;
+}
+
+/*
+	build the default code table (used to encode/decode instructions) specified in RFC 3284
+	heavily based on
+	https://github.com/vic-alexiev/TelerikAcademy/blob/master/C%23%20Fundamentals%20II/Homework%20Assignments/3.%20Methods/000.%20MiscUtil/Compression/Vcdiff/CodeTable.cs
+*/
+const VCD_NOOP=0;
+const VCD_ADD=1;
+const VCD_RUN=2;
+const VCD_COPY=3;
+const VCD_DEFAULT_CODE_TABLE=(function(){
+	var entries=[];
+
+	var empty = {type: VCD_NOOP, size: 0, mode: 0};
+
+	// 0
+	entries.push([{type: VCD_RUN, size: 0, mode: 0}, empty]);
+
+	// 1,18
+	for(var size=0; size<18; size++){
+		entries.push([{type: VCD_ADD, size: size, mode: 0}, empty]);
+	}
+
+	// 19,162
+	for(var mode=0; mode<9; mode++){
+		entries.push([{type: VCD_COPY, size: 0, mode: mode}, empty]);
+		
+		for(var size=4; size<19; size++){
+			entries.push([{type: VCD_COPY, size: size, mode: mode}, empty]);
+		}
+	}
+
+	// 163,234
+	for(var mode=0; mode<6; mode++){
+		for(var addSize=1; addSize<5; addSize++){
+			for(var copySize=4; copySize<7; copySize++){
+				entries.push([{type:  VCD_ADD, size: addSize,  mode: 0},
+							{type: VCD_COPY, size: copySize, mode: mode}]);
+			}
+		}
+	}
+
+	// 235,246
+	for(var mode=6; mode<9; mode++){
+		for(var addSize=1; addSize<5; addSize++){
+			entries.push([{type:  VCD_ADD, size: addSize, mode: 0},
+						{type: VCD_COPY, size:       4, mode: mode}]);
+		}
+	}
+
+	// 247,255
+	for(var mode=0; mode<9; mode++){
+		entries.push([{type: VCD_COPY, size: 4, mode: mode},
+					{type:  VCD_ADD, size: 1, mode: 0}]); 
+	}
+
+	return entries;
+})();
+
+
+
+/*
+	ported from https://github.com/vic-alexiev/TelerikAcademy/tree/master/C%23%20Fundamentals%20II/Homework%20Assignments/3.%20Methods/000.%20MiscUtil/Compression/Vcdiff
+	by Victor Alexiev (https://github.com/vic-alexiev) released under MIT License (https://github.com/vic-alexiev/TelerikAcademy/blob/master/LICENSE)
+*/
+const VCD_MODE_SELF=0;
+const VCD_MODE_HERE=1;
+function VCD_AdressCache(nearSize, sameSize){
+	this.nearSize=nearSize;
+	this.sameSize=sameSize;
+
+	this.near=new Array(nearSize);
+	this.same=new Array(sameSize*256);
+}
+VCD_AdressCache.prototype.reset=function(addressStream){
+	this.nextNearSlot=0;
+	this.near.fill(0);
+	this.same.fill(0);
+
+	this.addressStream=addressStream;
+}
+VCD_AdressCache.prototype.decodeAddress=function(here, mode){
+	var address=0;
+
+	if(mode===VCD_MODE_SELF){
+		address=this.addressStream.read7BitEncodedInt();
+	}else if(mode===VCD_MODE_HERE){
+		address=here-this.addressStream.read7BitEncodedInt();
+	}else if(mode-2<this.nearSize){ //near cache
+		address=this.near[mode-2]+this.addressStream.read7BitEncodedInt();
+	}else{ //same cache
+		var m=mode-(2+this.nearSize);
+		address=this.same[m*256+this.addressStream.readU8()];
+	}
+	
+	this.update(address);
+	return address;
+}
+VCD_AdressCache.prototype.update=function(address){
+	if(this.nearSize>0){
+		this.near[this.nextNearSlot]=address;
+		this.nextNearSlot=(this.nextNearSlot+1)%this.nearSize;
+	}
+
+	if(this.sameSize>0){
+		this.same[address%(this.sameSize*256)]=address;
+	}
+}
+
+
+
+/* secondary decompressors */
+const XD3_decodeBits=function(stream, nBits) {
+	var value=0, vmask=1 << nBits;
+
+	while(true){
+		if(stream.curMask===0x100){
+			if(stream.pos >= stream.end)
+				throw new Error('secondary decoder end of input');
+			stream.curByte = stream.input[stream.pos++];
+			stream.curMask = 1;
+		}
+
+		vmask >>= 1;
+		if(stream.curByte & stream.curMask)
+			value |= vmask;
+		stream.curMask <<= 1;
+
+		if(vmask === 1)
+			return value;
+	}
+};
+
+const XDELTA3_DJW=(function(){
+	/*
+		ported from https://github.com/jmacd/xdelta/blob/main/xdelta3/xdelta3-djw.h
+		by Joshua MacDonald (https://github.com/jmacd) released under Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
+	*/
+	
+	const ALPHABET_SIZE=256;
+	const MAX_CODELEN=20;
+	const TOTAL_CODES=22; // [RUN_0, RUN_1, 1-MAX_CODELEN]
+	const RUN_1=1;
+	const EXTRA_12OFFSET=7;
+	const EXTRA_CODE_BITS=4;
+	const CLCLEN_BITS=4;
+	const MAX_CLCLEN=15;
+	const GROUP_BITS=3;
+	const SECTORSZ_MULT=5;
+	const SECTORSZ_BITS=5;
+	const GBCLEN_BITS=3;
+	const MAX_GBCLEN=7;
+
+	// initial MTF order of code lengths (0, basic codes, extra codes)
+	const CLEN_MTF_INIT=[0, 4, 5, 6, 7, 8, 9, 10, 3, 11, 2, 12, 13, 1, 14, 15, 16, 17, 18, 19, 20];
+
+
+	// build canonical prefix code decoding tables
+	const _buildDecoder=function(clen, asize, absMax){
+		const nrClen = new Array(absMax + 1).fill(0);
+		for(var i=0; i<asize; i++){
+			if(clen[i] > absMax)
+				throw new Error('secondary decoder invalid code length');
+			nrClen[clen[i]]++;
+		}
+
+		var minLen = 1;
+		while(minLen <= absMax && !nrClen[minLen])
+			minLen++;
+		var maxLen = absMax;
+		while(maxLen > 0 && !nrClen[maxLen])
+			maxLen--;
+		if(minLen > maxLen)
+			throw new Error('secondary decoder invalid code');
+
+		const tmpBase = new Array(absMax + 2).fill(0);
+		const base = new Array(absMax + 2).fill(0);
+		const limit = new Array(absMax + 2).fill(0);
+		limit[minLen] = nrClen[minLen] - 1;
+		for(var i=minLen+1; i<=maxLen; i++){
+			var lastLimit = (limit[i - 1] + 1) << 1;
+			tmpBase[i] = tmpBase[i - 1] + nrClen[i - 1];
+			limit[i] = lastLimit + nrClen[i] - 1;
+			base[i] = lastLimit - tmpBase[i];
+		}
+
+		const inorder = new Uint8Array(asize);
+		for(var i=0; i<asize; i++){
+			if(clen[i] !== 0)
+				inorder[tmpBase[clen[i]]++] = i;
+		}
+
+		return {
+			inorder,
+			base,
+			limit,
+			minLen,
+			maxLen
+		};
+	};
+
+	const _decodeSymbol=function(stream, table, maxSym){
+		var code = 0, bits = 0;
+
+		while(true){
+			if(bits===table.maxLen)
+				throw new Error('secondary decoder invalid code');
+
+			if(stream.curMask===0x100){
+				if(stream.pos>=stream.end)
+					throw new Error('secondary decoder end of input');
+				stream.curByte = stream.input[stream.pos++];
+				stream.curMask = 1;
+			}
+
+			bits++;
+			code <<= 1;
+			if(stream.curByte & stream.curMask)
+				code |= 1;
+			stream.curMask <<= 1;
+
+			if(bits>=table.minLen && code<=table.limit[bits])
+				break;
+		}
+
+		if(table.base[bits]<=code){
+			var offset = code - table.base[bits];
+			if(offset<=maxSym && offset<table.inorder.length)
+				return table.inorder[offset];
+		}
+		throw new Error('secondary decoder invalid code');
+	};
+
+	// decode MTF + run-length (RUN_0/RUN_1 bijective base-2) encoded values
+	const _decodeRunMtf=function(stream, table, mtfvals, elts, skipOffset, values){
+		var n=0, rep=0, mtf=0, s=0;
+
+		while(n<elts){
+			// subsequent groups: zero code lengths are already known
+			if(skipOffset!==0 && n>=skipOffset && values[n-skipOffset]===0){
+				values[n++] = 0;
+				continue;
+			}
+
+			if(rep!==0){
+				values[n++] = mtfvals[0];
+				rep--;
+				continue;
+			}
+
+			if(mtf!==0){
+				var sym = mtfvals[mtf];
+				for(var k=mtf; k!==0; k--)
+					mtfvals[k] = mtfvals[k - 1];
+				mtfvals[0] = sym;
+				values[n++] = sym;
+				mtf = 0;
+				continue;
+			}
+
+			mtf = _decodeSymbol(stream, table, TOTAL_CODES);
+			if(mtf<=RUN_1){
+				rep = (mtf + 1) << s;
+				mtf = 0;
+				s++;
+			}else{
+				mtf--;
+				s = 0;
+			}
+		}
+
+		if(rep!==0)
+			throw new Error('secondary decoder invalid repeat code');
+	};
+
+
+	const COMMON_SECTION_DECODER={
+		decodeSection:function(u8array, offset, length){
+			const stream = {
+				input:u8array,
+				pos:offset,
+				end:offset + length,
+				curByte:0,
+				curMask:0x100
+			};
+
+			// uncompressed size
+			var outputSize = 0, b;
+			do{
+				if(stream.pos>=stream.end)
+					throw new Error('secondary decoder end of input');
+				b = u8array[stream.pos++];
+				outputSize = (outputSize * 128) + (b & 0x7f);
+			}while(b & 0x80);
+			if(outputSize===0)
+				throw new Error('secondary decoder invalid output size');
+
+			const output = new Uint8Array(outputSize);
+
+			var groups = XD3_decodeBits(stream, GROUP_BITS) + 1;
+			var sectorSize = outputSize;
+			if(groups>1)
+				sectorSize = (XD3_decodeBits(stream, SECTORSZ_BITS) + 1) * SECTORSZ_MULT;
+			const sectors = 1 + Math.floor((outputSize - 1) / sectorSize);
+
+			// code lengths decoder
+			var numCodes = XD3_decodeBits(stream, EXTRA_CODE_BITS) + EXTRA_12OFFSET;
+			const clClen = new Uint8Array(TOTAL_CODES);
+			for(var i=0; i<numCodes; i++)
+				clClen[i] = XD3_decodeBits(stream, CLCLEN_BITS);
+			const clTable = _buildDecoder(clClen, TOTAL_CODES, MAX_CLCLEN);
+			const clMtf = Uint8Array.from(CLEN_MTF_INIT);
+
+			// code lengths of each group
+			const clen = new Uint8Array(ALPHABET_SIZE * groups);
+			_decodeRunMtf(stream, clTable, clMtf, clen.length, ALPHABET_SIZE, clen);
+
+			const tables = [];
+			for(var gp=0; gp<groups; gp++)
+				tables.push(_buildDecoder(clen.subarray(gp * ALPHABET_SIZE, (gp + 1) * ALPHABET_SIZE), ALPHABET_SIZE, MAX_CODELEN));
+
+			// group selector of each sector
+			var selGroup = null;
+			if(groups>1){
+				const selClen = new Uint8Array(groups + 1);
+				const selMtf = new Uint8Array(groups + 2);
+				for(var i=0; i<groups+1; i++) {
+					selClen[i] = XD3_decodeBits(stream, GBCLEN_BITS);
+					selMtf[i] = i;
+				}
+				const selTable = _buildDecoder(selClen, groups + 1, MAX_GBCLEN);
+				selGroup = new Uint8Array(sectors);
+				_decodeRunMtf(stream, selTable, selMtf, sectors, 0, selGroup);
+			}
+
+			// data
+			var outPos = 0;
+			for(var c=0; c<sectors; c++) {
+				var table = tables[0];
+				if(groups>1){
+					if(selGroup[c] >= groups)
+						throw new Error('secondary decoder invalid group');
+					table = tables[selGroup[c]];
+				}
+
+				var n = Math.min(sectorSize, outputSize - outPos);
+				while(n--)
+					output[outPos++] = _decodeSymbol(stream, table, ALPHABET_SIZE);
+			}
+
+			if(stream.pos!==stream.end)
+				throw new Error('secondary decoder finished with unused input');
+
+			return output;
+		}
+	};
+
+	return {
+		id:0x01,
+		name:'DJW static/multi-table Huffman',
+		createSectionDecoders:function(){
+			/* DJW can reuse the same decoder instance */
+			return {
+				data: COMMON_SECTION_DECODER,
+				inst: COMMON_SECTION_DECODER,
+				addr: COMMON_SECTION_DECODER
+			};
+		},
+	}
+}());
+
+const XDELTA3_LZMA=(function(){
+	/*
+		based on LZMA SDK specification
+		by Igor Pavlov (https://www.7-zip.org/sdk.html)
+	*/
+
+	const XZ_MAGIC=[0xfd, 0x37, 0x7a, 0x58, 0x5a, 0x00];
+	const XZ_STREAM_HEADER_SIZE=12;
+
+	const NUM_STATES=12;
+	const POS_STATES_MAX=16;
+	const END_POS_MODEL_INDEX=14;
+	const NUM_FULL_DISTANCES=128;
+	const MATCH_MIN_LEN=2;
+
+	// length coder layout: choice, choice2, low[16][8], mid[16][8], high[256]
+	const LEN_CHOICE=0;
+	const LEN_CHOICE2=1;
+	const LEN_LOW=2;
+	const LEN_MID=LEN_LOW + POS_STATES_MAX*8;
+	const LEN_HIGH=LEN_MID + POS_STATES_MAX*8;
+	const LEN_PROBS_SIZE=LEN_HIGH + 256;
+
+
+
+	function LZMADecoder(){
+		this.headerParsed=false;
+		this.history=new Uint8Array(0x10000);
+		this.historyLength=0;
+		this.dictStart=0; // history offset of the last dictionary reset
+		this.setProps(0x5d);
+		this.resetState();
+	}
+	LZMADecoder.prototype.setProps=function(props){
+		var lc=props % 9;
+		props=Math.floor(props / 9);
+		var lp=props % 5;
+		var pb=Math.floor(props / 5);
+		if(pb>4 || lc+lp>4)
+			throw new Error('secondary decoder invalid lzma properties');
+
+		this.lc=lc;
+		this.lp=lp;
+		this.pb=pb;
+		this.literalProbs=new Uint16Array(0x300 << (lc + lp));
+	};
+	LZMADecoder.prototype.resetState=function(){
+		this.state=0;
+		this.rep0=this.rep1=this.rep2=this.rep3=0;
+
+		const newProbs=function(size){
+			return new Uint16Array(size).fill(1024);
+		};
+		this.literalProbs.fill(1024);
+		this.isMatch=newProbs(NUM_STATES * POS_STATES_MAX);
+		this.isRep=newProbs(NUM_STATES);
+		this.isRepG0=newProbs(NUM_STATES);
+		this.isRepG1=newProbs(NUM_STATES);
+		this.isRepG2=newProbs(NUM_STATES);
+		this.isRep0Long=newProbs(NUM_STATES * POS_STATES_MAX);
+		this.posSlot=newProbs(4 * 64);
+		this.posSpecial=newProbs(1 + NUM_FULL_DISTANCES - END_POS_MODEL_INDEX);
+		this.align=newProbs(16);
+		this.lenProbs=newProbs(LEN_PROBS_SIZE);
+		this.repLenProbs=newProbs(LEN_PROBS_SIZE);
+	};
+	LZMADecoder.prototype.ensureHistory=function(extra){
+		var needed=this.historyLength + extra;
+		if(needed>this.history.length){
+			var bigger=new Uint8Array(Math.max(needed, this.history.length * 2));
+			bigger.set(this.history.subarray(0, this.historyLength));
+			this.history=bigger;
+		}
+	};
+	LZMADecoder.prototype.initRangeDecoder=function(input, pos){
+		if(input[pos]!==0)
+			throw new Error('secondary decoder invalid lzma range coder');
+		this.input=input;
+		this.range=0xffffffff;
+		this.code=((input[pos + 1] << 24) | (input[pos + 2] << 16) | (input[pos + 3] << 8) | input[pos + 4]) >>> 0;
+		this.inputPos=pos + 5;
+	};
+	LZMADecoder.prototype.normalize=function(){
+		if(this.range<0x1000000){
+			this.range=(this.range << 8) >>> 0;
+			this.code=((this.code << 8) | this.input[this.inputPos++]) >>> 0;
+		}
+	};
+	LZMADecoder.prototype.decodeBit=function(probs, index){
+		this.normalize();
+		var p=probs[index];
+		var bound=(this.range >>> 11) * p;
+		if(this.code<bound){
+			this.range=bound;
+			probs[index]=p + ((2048 - p) >> 5);
+			return 0;
+		}
+		this.range-=bound;
+		this.code-=bound;
+		probs[index]=p - (p >> 5);
+		return 1;
+	};
+	LZMADecoder.prototype.decodeDirectBits=function(numBits){
+		var result=0;
+		while(numBits--){
+			this.normalize();
+			this.range=this.range >>> 1;
+			if(this.code>=this.range){
+				this.code-=this.range;
+				result=result * 2 + 1;
+			}else{
+				result=result * 2;
+			}
+		}
+		return result;
+	};
+	LZMADecoder.prototype.decodeBitTree=function(probs, offset, numBits){
+		var m=1;
+		for(var i=0; i<numBits; i++)
+			m=(m << 1) + this.decodeBit(probs, offset + m);
+		return m - (1 << numBits);
+	};
+	LZMADecoder.prototype.decodeReverseBitTree=function(probs, offset, numBits){
+		var m=1, symbol=0;
+		for(var i=0; i<numBits; i++){
+			var bit=this.decodeBit(probs, offset + m);
+			m=(m << 1) + bit;
+			symbol|=bit << i;
+		}
+		return symbol;
+	};
+	LZMADecoder.prototype.decodeLength=function(probs, posState){
+		if(this.decodeBit(probs, LEN_CHOICE)===0)
+			return this.decodeBitTree(probs, LEN_LOW + posState * 8, 3);
+		if(this.decodeBit(probs, LEN_CHOICE2)===0)
+			return 8 + this.decodeBitTree(probs, LEN_MID + posState * 8, 3);
+		return 16 + this.decodeBitTree(probs, LEN_HIGH, 8);
+	};
+	LZMADecoder.prototype.decodeDistance=function(len){
+		var lenState=len<4 ? len : 3;
+		var slot=this.decodeBitTree(this.posSlot, lenState * 64, 6);
+		if(slot<4)
+			return slot;
+
+		var numDirectBits=(slot >> 1) - 1;
+		var dist=(2 | (slot & 1)) * Math.pow(2, numDirectBits);
+		if(slot<END_POS_MODEL_INDEX){
+			dist+=this.decodeReverseBitTree(this.posSpecial, dist - slot, numDirectBits);
+		}else{
+			dist+=this.decodeDirectBits(numDirectBits - 4) * 16;
+			dist+=this.decodeReverseBitTree(this.align, 0, 4);
+		}
+		return dist;
+	};
+	LZMADecoder.prototype.decodeChunk=function(input, inputPos, uncompressedSize){
+		this.initRangeDecoder(input, inputPos);
+
+		var hist=this.history;
+		var pos=this.historyLength;
+		var limit=pos + uncompressedSize;
+		var dictStart=this.dictStart;
+		var pbMask=(1 << this.pb) - 1;
+		var lpMask=(1 << this.lp) - 1;
+		var lc=this.lc;
+		var state=this.state;
+		var rep0=this.rep0, rep1=this.rep1, rep2=this.rep2, rep3=this.rep3;
+
+		while(pos<limit){
+			var dictPos=pos - dictStart;
+			var posState=dictPos & pbMask;
+
+			if(this.decodeBit(this.isMatch, (state << 4) + posState)===0){
+				/* literal */
+				var prevByte=dictPos>0 ? hist[pos - 1] : 0;
+				var litBase=0x300 * (((dictPos & lpMask) << lc) + (prevByte >> (8 - lc)));
+				var symbol=1;
+				if(state>=7){
+					var matchByte=hist[pos - rep0 - 1];
+					do{
+						var matchBit=(matchByte >> 7) & 1;
+						matchByte<<=1;
+						var bit=this.decodeBit(this.literalProbs, litBase + ((1 + matchBit) << 8) + symbol);
+						symbol=(symbol << 1) | bit;
+						if(matchBit!==bit)
+							break;
+					}while(symbol<0x100);
+				}
+				while(symbol<0x100)
+					symbol=(symbol << 1) | this.decodeBit(this.literalProbs, litBase + symbol);
+
+				hist[pos++]=symbol & 0xff;
+				state=state<4 ? 0 : (state<10 ? state - 3 : state - 6);
+				continue;
+			}
+
+			var len;
+			if(this.decodeBit(this.isRep, state)===0){
+				/* simple match */
+				rep3=rep2;
+				rep2=rep1;
+				rep1=rep0;
+				len=this.decodeLength(this.lenProbs, posState);
+				state=state<7 ? 7 : 10;
+				rep0=this.decodeDistance(len);
+			}else{
+				/* repeated match */
+				if(dictPos===0)
+					throw new Error('secondary decoder invalid lzma data');
+
+				if(this.decodeBit(this.isRepG0, state)===0){
+					if(this.decodeBit(this.isRep0Long, (state << 4) + posState)===0){
+						/* short rep */
+						if(rep0>=dictPos)
+							throw new Error('secondary decoder invalid lzma distance');
+						hist[pos]=hist[pos - rep0 - 1];
+						pos++;
+						state=state<7 ? 9 : 11;
+						continue;
+					}
+				}else{
+					var dist;
+					if(this.decodeBit(this.isRepG1, state)===0){
+						dist=rep1;
+					}else{
+						if(this.decodeBit(this.isRepG2, state)===0){
+							dist=rep2;
+						}else{
+							dist=rep3;
+							rep3=rep2;
+						}
+						rep2=rep1;
+					}
+					rep1=rep0;
+					rep0=dist;
+				}
+				len=this.decodeLength(this.repLenProbs, posState);
+				state=state<7 ? 8 : 11;
+			}
+
+			len+=MATCH_MIN_LEN;
+			if(rep0>=dictPos || pos + len>limit)
+				throw new Error('secondary decoder invalid lzma distance');
+			for(var i=0; i<len; i++, pos++)
+				hist[pos]=hist[pos - rep0 - 1];
+		}
+
+		this.state=state;
+		this.rep0=rep0;
+		this.rep1=rep1;
+		this.rep2=rep2;
+		this.rep3=rep3;
+		this.historyLength=pos;
+	};
+
+	LZMADecoder.prototype.decodeSection=function(u8array, offset, length){
+		var pos=offset;
+		var end=offset + length;
+
+		// uncompressed size
+		var outputSize=0, b;
+		do{
+			if(pos>=end)
+				throw new Error('secondary decoder end of input');
+			b=u8array[pos++];
+			outputSize=(outputSize * 128) + (b & 0x7f);
+		}while(b & 0x80);
+		if(outputSize===0)
+			throw new Error('secondary decoder invalid output size');
+
+		if(!this.headerParsed){
+			// xz stream header + block header
+			for(var i=0; i<XZ_MAGIC.length; i++){
+				if(u8array[pos + i]!==XZ_MAGIC[i])
+					throw new Error('secondary decoder invalid xz stream');
+			}
+			pos+=XZ_STREAM_HEADER_SIZE;
+			pos+=(u8array[pos] + 1) * 4;
+			this.headerParsed=true;
+		}
+
+		this.ensureHistory(outputSize);
+		var startLength=this.historyLength;
+		var targetLength=startLength + outputSize;
+
+		while(this.historyLength<targetLength){
+			if(pos>=end)
+				throw new Error('secondary decoder end of input');
+
+			var control=u8array[pos++];
+			if(control===0 || (control>2 && control<0x80))
+				throw new Error('secondary decoder invalid lzma2 chunk');
+
+			if(control<0x80){
+				/* uncompressed chunk */
+				if(control===1)
+					this.dictStart=this.historyLength;
+				var size=((u8array[pos] << 8) | u8array[pos + 1]) + 1;
+				pos+=2;
+				if(this.historyLength + size>targetLength || pos + size>end)
+					throw new Error('secondary decoder invalid lzma2 chunk');
+				this.history.set(u8array.subarray(pos, pos + size), this.historyLength);
+				this.historyLength+=size;
+				pos+=size;
+			}else{
+				/* lzma chunk */
+				var uncompressedSize=(((control & 0x1f) << 16) | (u8array[pos] << 8) | u8array[pos + 1]) + 1;
+				var compressedSize=((u8array[pos + 2] << 8) | u8array[pos + 3]) + 1;
+				pos+=4;
+				var resetMode=(control >> 5) & 3;
+				if(resetMode===3)
+					this.dictStart=this.historyLength;
+				if(resetMode>=2)
+					this.setProps(u8array[pos++]);
+				if(resetMode>=1)
+					this.resetState();
+
+				if(this.historyLength + uncompressedSize>targetLength || pos + compressedSize>end)
+					throw new Error('secondary decoder invalid lzma2 chunk');
+				this.decodeChunk(u8array, pos, uncompressedSize);
+				pos+=compressedSize;
+			}
+		}
+
+		return this.history.slice(startLength, targetLength);
+	};
+
+	return {
+		id:0x02,
+		name:'LZMA',
+		createSectionDecoders:function(){
+			return {
+				data: new LZMADecoder(),
+				inst: new LZMADecoder(),
+				addr: new LZMADecoder()
+			};
+		}
+	}
+}());
+
+const XDELTA_COMPATIBLE_SECONDARY_DECOMPRESSORS=[
+	XDELTA3_DJW,
+	XDELTA3_LZMA
+];
+</script>
+
+<script type="text/js-worker" id="patcher-worker-src">
+/* ===== modules/HashCalculator.js ===== */
+/*
+* HashCalculator.js (last update: 2021-08-15)
+* by Marc Robledo, https://www.marcrobledo.com
+* 
+* data hash calculator (CRC32, MD5, SHA1, ADLER-32, CRC16)
+* 
+* MIT License
+* 
+* Copyright (c) 2016-2021 Marc Robledo
+* 
+* Permission is hereby granted, free of charge, to any person obtaining a copy
+* of this software and associated documentation files (the "Software"), to deal
+* in the Software without restriction, including without limitation the rights
+* to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+* copies of the Software, and to permit persons to whom the Software is
+* furnished to do so, subject to the following conditions:
+* 
+* The above copyright notice and this permission notice shall be included in all
+* copies or substantial portions of the Software.
+* 
+* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+* IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+* FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+* AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+* LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+* OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+* SOFTWARE.
+*/
+
+
+const HashCalculator = (function () {
+	const HEX_CHR = '0123456789abcdef'.split('');
+
+	/* MD5 helpers */
+	const _add32 = function (a, b) { return (a + b) & 0xffffffff }
+	const _md5cycle = function (x, k) { var a = x[0], b = x[1], c = x[2], d = x[3]; a = ff(a, b, c, d, k[0], 7, -680876936); d = ff(d, a, b, c, k[1], 12, -389564586); c = ff(c, d, a, b, k[2], 17, 606105819); b = ff(b, c, d, a, k[3], 22, -1044525330); a = ff(a, b, c, d, k[4], 7, -176418897); d = ff(d, a, b, c, k[5], 12, 1200080426); c = ff(c, d, a, b, k[6], 17, -1473231341); b = ff(b, c, d, a, k[7], 22, -45705983); a = ff(a, b, c, d, k[8], 7, 1770035416); d = ff(d, a, b, c, k[9], 12, -1958414417); c = ff(c, d, a, b, k[10], 17, -42063); b = ff(b, c, d, a, k[11], 22, -1990404162); a = ff(a, b, c, d, k[12], 7, 1804603682); d = ff(d, a, b, c, k[13], 12, -40341101); c = ff(c, d, a, b, k[14], 17, -1502002290); b = ff(b, c, d, a, k[15], 22, 1236535329); a = gg(a, b, c, d, k[1], 5, -165796510); d = gg(d, a, b, c, k[6], 9, -1069501632); c = gg(c, d, a, b, k[11], 14, 643717713); b = gg(b, c, d, a, k[0], 20, -373897302); a = gg(a, b, c, d, k[5], 5, -701558691); d = gg(d, a, b, c, k[10], 9, 38016083); c = gg(c, d, a, b, k[15], 14, -660478335); b = gg(b, c, d, a, k[4], 20, -405537848); a = gg(a, b, c, d, k[9], 5, 568446438); d = gg(d, a, b, c, k[14], 9, -1019803690); c = gg(c, d, a, b, k[3], 14, -187363961); b = gg(b, c, d, a, k[8], 20, 1163531501); a = gg(a, b, c, d, k[13], 5, -1444681467); d = gg(d, a, b, c, k[2], 9, -51403784); c = gg(c, d, a, b, k[7], 14, 1735328473); b = gg(b, c, d, a, k[12], 20, -1926607734); a = hh(a, b, c, d, k[5], 4, -378558); d = hh(d, a, b, c, k[8], 11, -2022574463); c = hh(c, d, a, b, k[11], 16, 1839030562); b = hh(b, c, d, a, k[14], 23, -35309556); a = hh(a, b, c, d, k[1], 4, -1530992060); d = hh(d, a, b, c, k[4], 11, 1272893353); c = hh(c, d, a, b, k[7], 16, -155497632); b = hh(b, c, d, a, k[10], 23, -1094730640); a = hh(a, b, c, d, k[13], 4, 681279174); d = hh(d, a, b, c, k[0], 11, -358537222); c = hh(c, d, a, b, k[3], 16, -722521979); b = hh(b, c, d, a, k[6], 23, 76029189); a = hh(a, b, c, d, k[9], 4, -640364487); d = hh(d, a, b, c, k[12], 11, -421815835); c = hh(c, d, a, b, k[15], 16, 530742520); b = hh(b, c, d, a, k[2], 23, -995338651); a = ii(a, b, c, d, k[0], 6, -198630844); d = ii(d, a, b, c, k[7], 10, 1126891415); c = ii(c, d, a, b, k[14], 15, -1416354905); b = ii(b, c, d, a, k[5], 21, -57434055); a = ii(a, b, c, d, k[12], 6, 1700485571); d = ii(d, a, b, c, k[3], 10, -1894986606); c = ii(c, d, a, b, k[10], 15, -1051523); b = ii(b, c, d, a, k[1], 21, -2054922799); a = ii(a, b, c, d, k[8], 6, 1873313359); d = ii(d, a, b, c, k[15], 10, -30611744); c = ii(c, d, a, b, k[6], 15, -1560198380); b = ii(b, c, d, a, k[13], 21, 1309151649); a = ii(a, b, c, d, k[4], 6, -145523070); d = ii(d, a, b, c, k[11], 10, -1120210379); c = ii(c, d, a, b, k[2], 15, 718787259); b = ii(b, c, d, a, k[9], 21, -343485551); x[0] = _add32(a, x[0]); x[1] = _add32(b, x[1]); x[2] = _add32(c, x[2]); x[3] = _add32(d, x[3]) }
+	const _md5blk = function (d) { var md5blks = [], i; for (i = 0; i < 64; i += 4)md5blks[i >> 2] = d[i] + (d[i + 1] << 8) + (d[i + 2] << 16) + (d[i + 3] << 24); return md5blks }
+	const _cmn = function (q, a, b, x, s, t) { a = _add32(_add32(a, q), _add32(x, t)); return _add32((a << s) | (a >>> (32 - s)), b) }
+	const ff = function (a, b, c, d, x, s, t) { return _cmn((b & c) | ((~b) & d), a, b, x, s, t) }
+	const gg = function (a, b, c, d, x, s, t) { return _cmn((b & d) | (c & (~d)), a, b, x, s, t) }
+	const hh = function (a, b, c, d, x, s, t) { return _cmn(b ^ c ^ d, a, b, x, s, t) }
+	const ii = function (a, b, c, d, x, s, t) { return _cmn(c ^ (b | (~d)), a, b, x, s, t) }
+
+	/* CRC32 helpers */
+	const CRC32_TABLE = (function () {
+		var c, crcTable = [];
+		for (var n = 0; n < 256; n++) {
+			c = n;
+			for (var k = 0; k < 8; k++)
+				c = ((c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1));
+			crcTable[n] = c;
+		}
+		return crcTable;
+	}());
+
+	/* Adler-32 helpers */
+	const ADLER32_MOD = 0xfff1;
+
+
+
+
+	const generateUint8Array = function (arrayBuffer, offset, len) {
+		if (typeof offset !== 'number' || offset < 0)
+			offset = 0;
+		else if (offset < arrayBuffer.byteLength)
+			offset = Math.floor(offset);
+		else
+			throw new Error('out of bounds slicing');
+
+		if (typeof len !== 'number' || len < 0 || (offset + len) >= arrayBuffer.byteLength.length)
+			len = arrayBuffer.byteLength - offset;
+		else if (len > 0)
+			len = Math.floor(len);
+		else
+			throw new Error('zero length provided for slicing');
+
+		return new Uint8Array(arrayBuffer, offset, len);
+	}
+
+
+	return {
+		/* SHA-1 using WebCryptoAPI */
+		sha1: async function sha1(arrayBuffer, offset, len) {
+			if(typeof window === 'undefined' || typeof window.crypto === 'undefined')
+				throw new Error('Web Crypto API is not available');
+				
+			const u8array = generateUint8Array(arrayBuffer, offset, len);
+			if (u8array.byteLength !== arrayBuffer.byteLength) {
+				arrayBuffer = arrayBuffer.slice(u8array.byteOffset, u8array.byteOffset + u8array.byteLength);
+			}
+
+			const hash = await window.crypto.subtle.digest('SHA-1', arrayBuffer);
+
+			const bytes = new Uint8Array(hash);
+			let hexString = '';
+			for (let i = 0; i < bytes.length; i++)
+				hexString += bytes[i] < 16 ? '0' + bytes[i].toString(16) : bytes[i].toString(16);
+			return hexString;
+		},
+
+		/* MD5 - from Joseph's Myers - http://www.myersdaily.org/joseph/javascript/md5.js */
+		md5: function (arrayBuffer, offset, len) {
+			let u8array = generateUint8Array(arrayBuffer, offset, len);
+
+			var n = u8array.byteLength, state = [1732584193, -271733879, -1732584194, 271733878], i;
+			for (i = 64; i <= u8array.byteLength; i += 64)
+				_md5cycle(state, _md5blk(u8array.slice(i - 64, i)));
+			u8array = u8array.slice(i - 64);
+			var tail = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+			for (i = 0; i < u8array.byteLength; i++)
+				tail[i >> 2] |= u8array[i] << ((i % 4) << 3);
+			tail[i >> 2] |= 0x80 << ((i % 4) << 3);
+			if (i > 55) {
+				_md5cycle(state, tail);
+				for (i = 0; i < 16; i++)tail[i] = 0;
+			}
+			tail[14] = n * 8;
+			tail[15] = Math.floor(n / 536870912) >>> 0; //if file is bigger than 512Mb*8, value is bigger than 32 bits, so it needs two words to store its length
+			_md5cycle(state, tail);
+
+			for (var i = 0; i < state.length; i++) {
+				var s = '', j = 0;
+				for (; j < 4; j++)
+					s += HEX_CHR[(state[i] >> (j * 8 + 4)) & 0x0f] + HEX_CHR[(state[i] >> (j * 8)) & 0x0f];
+				state[i] = s;
+			}
+			return state.join('')
+		},
+
+		/* CRC32 - from Alex - https://stackoverflow.com/a/18639999 */
+		crc32: function (arrayBuffer, offset, len) {
+			const u8array = generateUint8Array(arrayBuffer, offset, len);
+
+			var crc = 0 ^ (-1);
+
+			for (var i = 0; i < u8array.byteLength; i++)
+				crc = (crc >>> 8) ^ CRC32_TABLE[(crc ^ u8array[i]) & 0xff];
+
+			return ((crc ^ (-1)) >>> 0);
+		},
+
+		/* Adler-32 - https://en.wikipedia.org/wiki/Adler-32#Example_implementation */
+		adler32: function (arrayBuffer, offset, len) {
+			const u8array = generateUint8Array(arrayBuffer, offset, len);
+
+			var a = 1, b = 0;
+
+			for (var i = 0; i < u8array.byteLength; i++) {
+				a = (a + u8array[i]) % ADLER32_MOD;
+				b = (b + a) % ADLER32_MOD;
+			}
+
+			return ((b << 16) | a) >>> 0;
+		},
+
+		/* CRC16/CCITT-FALSE */
+		crc16: function (arrayBuffer, offset, len) {
+			const u8array = generateUint8Array(arrayBuffer, offset, len);
+
+			var crc = 0xffff;
+
+			var offset = 0;
+
+			for (var i = 0; i < u8array.byteLength; i++) {
+				crc ^= u8array[offset++] << 8;
+				for (j = 0; j < 8; ++j) {
+					crc = (crc & 0x8000) >>> 0 ? (crc << 1) ^ 0x1021 : crc << 1;
+				}
+			}
+
+			return crc & 0xffff;
+		}
+	}
+}());
+
+
+if (typeof module !== 'undefined' && module.exports) {
+	module.exports = HashCalculator;
+}
+
+
+/* ===== modules/BinFile.js ===== */
+/*
+* BinFile.js (last update: 2024-08-21)
+* by Marc Robledo, https://www.marcrobledo.com
+* 
+* a JS class for reading/writing sequentially binary data from/to a file
+* that allows much more manipulation than simple DataView
+* compatible with both browsers and Node.js
+* 
+* MIT License
+* 
+* Copyright (c) 2014-2024 Marc Robledo
+* 
+* Permission is hereby granted, free of charge, to any person obtaining a copy
+* of this software and associated documentation files (the "Software"), to deal
+* in the Software without restriction, including without limitation the rights
+* to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+* copies of the Software, and to permit persons to whom the Software is
+* furnished to do so, subject to the following conditions:
+* 
+* The above copyright notice and this permission notice shall be included in all
+* copies or substantial portions of the Software.
+* 
+* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+* IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+* FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+* AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+* LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+* OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+* SOFTWARE.
+*/
+
+
+
+function BinFile(source, onLoad) {
+	this.littleEndian = false;
+	this.offset = 0;
+	this._lastRead = null;
+	this._offsetsStack = [];
+
+
+	if (
+		BinFile.RUNTIME_ENVIROMENT === 'browser' && (
+			source instanceof File ||
+			source instanceof FileList ||
+			(source instanceof HTMLElement && source.tagName === 'INPUT' && source.type === 'file')
+		)
+	) {
+		if (source instanceof HTMLElement)
+			source = source.files;
+		if (source instanceof FileList)
+			source = source[0];
+
+		this.fileName = source.name;
+		this.fileType = source.type;
+		this.fileSize = source.size;
+
+		if (typeof window.FileReader !== 'function')
+			throw new Error('Incompatible browser');
+
+		this._fileReader = new FileReader();
+		this._fileReader.addEventListener('load', function () {
+			this.binFile._u8array = new Uint8Array(this.result);
+
+			if (typeof onLoad === 'function')
+				onLoad(this.binFile);
+		}, false);
+
+
+		this._fileReader.binFile = this;
+
+		this._fileReader.readAsArrayBuffer(source);
+
+
+
+	} else if (BinFile.RUNTIME_ENVIROMENT === 'node' && typeof source === 'string') {
+		if (!nodeFs.existsSync(source))
+			throw new Error(source + ' does not exist');
+
+		const arrayBuffer = nodeFs.readFileSync(source);
+
+		this.fileName = nodePath.basename(source);
+		this.fileType = nodeFs.statSync(source).type;
+		this.fileSize = arrayBuffer.byteLength;
+
+		this._u8array = new Uint8Array(arrayBuffer);
+
+		if (typeof onLoad === 'function')
+			onLoad(this);
+
+
+
+	} else if (source instanceof BinFile) { /* if source is another BinFile, clone it */
+		this.fileName = source.fileName;
+		this.fileType = source.fileType;
+		this.fileSize = source.fileSize;
+
+		this._u8array = new Uint8Array(source._u8array.buffer.slice());
+
+		if (typeof onLoad === 'function')
+			onLoad(this);
+
+
+
+	} else if (source instanceof ArrayBuffer) {
+		this.fileName = 'file.bin';
+		this.fileType = 'application/octet-stream';
+		this.fileSize = source.byteLength;
+
+		this._u8array = new Uint8Array(source);
+
+		if (typeof onLoad === 'function')
+			onLoad(this);
+
+
+
+	} else if (ArrayBuffer.isView(source)) { /* source is TypedArray */
+		this.fileName = 'file.bin';
+		this.fileType = 'application/octet-stream';
+		this.fileSize = source.buffer.byteLength;
+
+		this._u8array = new Uint8Array(source.buffer);
+
+		if (typeof onLoad === 'function')
+			onLoad(this);
+
+
+
+	} else if (typeof source === 'number') { /* source is integer, create new empty file */
+		this.fileName = 'file.bin';
+		this.fileType = 'application/octet-stream';
+		this.fileSize = source;
+
+		this._u8array = new Uint8Array(new ArrayBuffer(source));
+
+		if (typeof onLoad === 'function')
+			onLoad(this);
+
+
+
+	} else {
+		throw new Error('invalid BinFile source');
+	}
+}
+BinFile.RUNTIME_ENVIROMENT = (function () {
+	if (typeof window === 'object' && typeof window.document === 'object')
+		return 'browser';
+	else if (typeof WorkerGlobalScope === 'function' && self instanceof WorkerGlobalScope)
+		return 'webworker';
+	else if (typeof require === 'function' && typeof process === 'object' && typeof process.versions === 'object' && typeof process.versions.node === 'string')
+		return 'node';
+	else
+		return null;
+}());
+BinFile.DEVICE_LITTLE_ENDIAN = (function () {	/* https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView#Endianness */
+	var buffer = new ArrayBuffer(2);
+	new DataView(buffer).setInt16(0, 256, true /* littleEndian */);
+	// Int16Array uses the platform's endianness.
+	return new Int16Array(buffer)[0] === 256;
+})();
+
+
+
+BinFile.prototype.push = function () {
+	this._offsetsStack.push(this.offset);
+}
+BinFile.prototype.pop = function () {
+	this.seek(this._offsetsStack.pop());
+}
+BinFile.prototype.seek = function (offset) {
+	this.offset = offset;
+}
+BinFile.prototype.skip = function (nBytes) {
+	this.offset += nBytes;
+}
+BinFile.prototype.isEOF = function () {
+	return !(this.offset < this.fileSize)
+}
+BinFile.prototype.slice = function (offset, len, doNotClone) {
+	if (typeof offset !== 'number' || offset < 0)
+		offset = 0;
+	else if (offset >= this.fileSize)
+		throw new Error('out of bounds slicing');
+	else
+		offset = Math.floor(offset);
+
+	if (typeof len !== 'number' || offset < 0 || (offset + len) >= this.fileSize.length)
+		len = this.fileSize - offset;
+	else if (len === 0)
+		throw new Error('zero length provided for slicing');
+	else
+		len = Math.floor(len);
+
+	if (offset === 0 && len === this.fileSize && doNotClone)
+		return this;
+
+
+	var newFile = new BinFile(this._u8array.buffer.slice(offset, offset + len));
+	newFile.fileName = this.fileName;
+	newFile.fileType = this.fileType;
+	newFile.littleEndian = this.littleEndian;
+	return newFile;
+}
+BinFile.prototype.prependBytes = function (bytes) {
+	var newFile = new BinFile(this.fileSize + bytes.length);
+	newFile.seek(0);
+	newFile.writeBytes(bytes);
+	this.copyTo(newFile, 0, this.fileSize, bytes.length);
+
+	this.fileSize = newFile.fileSize;
+	this._u8array = newFile._u8array;
+	return this;
+}
+BinFile.prototype.removeLeadingBytes = function (nBytes) {
+	this.seek(0);
+	var oldData = this.readBytes(nBytes);
+	var newFile = this.slice(nBytes.length);
+
+	this.fileSize = newFile.fileSize;
+	this._u8array = newFile._u8array;
+	return oldData;
+}
+
+
+BinFile.prototype.copyTo = function (target, offsetSource, len, offsetTarget) {
+	if (!(target instanceof BinFile))
+		throw new Error('target is not a BinFile object');
+
+	if (typeof offsetTarget !== 'number')
+		offsetTarget = offsetSource;
+
+	len = len || (this.fileSize - offsetSource);
+
+	for (var i = 0; i < len; i++) {
+		target._u8array[offsetTarget + i] = this._u8array[offsetSource + i];
+	}
+}
+
+
+BinFile.prototype.save = function () {
+	if (BinFile.RUNTIME_ENVIROMENT === 'browser') {
+		var fileBlob = new Blob([this._u8array], { type: this.fileType });
+		var blobUrl = URL.createObjectURL(fileBlob);
+		var a = document.createElement('a');
+		a.href = blobUrl;
+		a.download = this.fileName;
+		document.body.appendChild(a);
+		a.dispatchEvent(new MouseEvent('click'));
+		URL.revokeObjectURL(blobUrl);
+		document.body.removeChild(a);
+	} else if (BinFile.RUNTIME_ENVIROMENT === 'node') {
+		nodeFs.writeFileSync(this.fileName, Buffer.from(this._u8array.buffer));
+	} else {
+		throw new Error('invalid runtime environment, can\'t save file');
+	}
+}
+
+
+BinFile.prototype.getExtension = function () {
+	var ext = this.fileName ? this.fileName.toLowerCase().match(/\.(\w+)$/) : '';
+
+	return ext ? ext[1] : '';
+}
+BinFile.prototype.getName = function () {
+	return this.fileName.replace(new RegExp('\\.' + this.getExtension() + '$', 'i'), '');
+}
+BinFile.prototype.setExtension = function (newExtension) {
+	return (this.fileName = this.getName() + '.' + newExtension);
+}
+BinFile.prototype.setName = function (newName) {
+	return (this.fileName = newName + '.' + this.getExtension());
+}
+
+
+BinFile.prototype.readU8 = function () {
+	this._lastRead = this._u8array[this.offset++];
+
+	return this._lastRead
+}
+BinFile.prototype.readU16 = function () {
+	if (this.littleEndian)
+		this._lastRead = this._u8array[this.offset] + (this._u8array[this.offset + 1] << 8);
+	else
+		this._lastRead = (this._u8array[this.offset] << 8) + this._u8array[this.offset + 1];
+
+	this.offset += 2;
+	return this._lastRead >>> 0
+}
+BinFile.prototype.readU24 = function () {
+	if (this.littleEndian)
+		this._lastRead = this._u8array[this.offset] + (this._u8array[this.offset + 1] << 8) + (this._u8array[this.offset + 2] << 16);
+	else
+		this._lastRead = (this._u8array[this.offset] << 16) + (this._u8array[this.offset + 1] << 8) + this._u8array[this.offset + 2];
+
+	this.offset += 3;
+	return this._lastRead >>> 0
+}
+BinFile.prototype.readU32 = function () {
+	if (this.littleEndian)
+		this._lastRead = this._u8array[this.offset] + (this._u8array[this.offset + 1] << 8) + (this._u8array[this.offset + 2] << 16) + (this._u8array[this.offset + 3] << 24);
+	else
+		this._lastRead = (this._u8array[this.offset] << 24) + (this._u8array[this.offset + 1] << 16) + (this._u8array[this.offset + 2] << 8) + this._u8array[this.offset + 3];
+
+	this.offset += 4;
+	return this._lastRead >>> 0
+}
+BinFile.prototype.readU64 = function () {
+	if (this.littleEndian)
+		this._lastRead = this._u8array[this.offset] + (this._u8array[this.offset + 1] << 8) + (this._u8array[this.offset + 2] << 16) + (this._u8array[this.offset + 3] << 24) + (this._u8array[this.offset + 4] << 32) + (this._u8array[this.offset + 5] << 40) + (this._u8array[this.offset + 6] << 48) + (this._u8array[this.offset + 7] << 56);
+	else
+		this._lastRead = (this._u8array[this.offset] << 56) + (this._u8array[this.offset + 1] << 48) + (this._u8array[this.offset + 2] << 40) + (this._u8array[this.offset + 3] << 32) + (this._u8array[this.offset + 4] << 24) + (this._u8array[this.offset + 5] << 16) + (this._u8array[this.offset + 6] << 8) + this._u8array[this.offset + 7];
+	this.offset += 8;
+	return this._lastRead >>> 0
+}
+
+
+
+BinFile.prototype.readBytes = function (len) {
+	this._lastRead = new Array(len);
+	for (var i = 0; i < len; i++) {
+		this._lastRead[i] = this._u8array[this.offset + i];
+	}
+
+	this.offset += len;
+	return this._lastRead
+}
+
+BinFile.prototype.readString = function (len) {
+	this._lastRead = '';
+	for (var i = 0; i < len && (this.offset + i) < this.fileSize && this._u8array[this.offset + i] > 0; i++)
+		this._lastRead = this._lastRead + String.fromCharCode(this._u8array[this.offset + i]);
+
+	this.offset += len;
+	return this._lastRead
+}
+
+BinFile.prototype.writeU8 = function (u8) {
+	this._u8array[this.offset++] = u8;
+}
+BinFile.prototype.writeU16 = function (u16) {
+	if (this.littleEndian) {
+		this._u8array[this.offset] = u16 & 0xff;
+		this._u8array[this.offset + 1] = u16 >> 8;
+	} else {
+		this._u8array[this.offset] = u16 >> 8;
+		this._u8array[this.offset + 1] = u16 & 0xff;
+	}
+
+	this.offset += 2;
+}
+BinFile.prototype.writeU24 = function (u24) {
+	if (this.littleEndian) {
+		this._u8array[this.offset] = u24 & 0x0000ff;
+		this._u8array[this.offset + 1] = (u24 & 0x00ff00) >> 8;
+		this._u8array[this.offset + 2] = (u24 & 0xff0000) >> 16;
+	} else {
+		this._u8array[this.offset] = (u24 & 0xff0000) >> 16;
+		this._u8array[this.offset + 1] = (u24 & 0x00ff00) >> 8;
+		this._u8array[this.offset + 2] = u24 & 0x0000ff;
+	}
+
+	this.offset += 3;
+}
+BinFile.prototype.writeU32 = function (u32) {
+	if (this.littleEndian) {
+		this._u8array[this.offset] = u32 & 0x000000ff;
+		this._u8array[this.offset + 1] = (u32 & 0x0000ff00) >> 8;
+		this._u8array[this.offset + 2] = (u32 & 0x00ff0000) >> 16;
+		this._u8array[this.offset + 3] = (u32 & 0xff000000) >> 24;
+	} else {
+		this._u8array[this.offset] = (u32 & 0xff000000) >> 24;
+		this._u8array[this.offset + 1] = (u32 & 0x00ff0000) >> 16;
+		this._u8array[this.offset + 2] = (u32 & 0x0000ff00) >> 8;
+		this._u8array[this.offset + 3] = u32 & 0x000000ff;
+	}
+
+	this.offset += 4;
+}
+
+
+BinFile.prototype.writeBytes = function (a) {
+	for (var i = 0; i < a.length; i++)
+		this._u8array[this.offset + i] = a[i]
+
+	this.offset += a.length;
+}
+
+BinFile.prototype.writeString = function (str, len) {
+	len = len || str.length;
+	for (var i = 0; i < str.length && i < len; i++)
+		this._u8array[this.offset + i] = str.charCodeAt(i);
+
+	for (; i < len; i++)
+		this._u8array[this.offset + i] = 0x00;
+
+	this.offset += len;
+}
+
+
+BinFile.prototype.swapBytes = function (swapSize, newFile) {
+	if (typeof swapSize !== 'number') {
+		swapSize = 4;
+	}
+
+	if (this.fileSize % swapSize !== 0) {
+		throw new Error('file size is not divisible by ' + swapSize);
+	}
+
+	var swappedFile = new BinFile(this.fileSize);
+	this.seek(0);
+	while (!this.isEOF()) {
+		swappedFile.writeBytes(
+			this.readBytes(swapSize).reverse()
+		);
+	}
+
+	if (newFile) {
+		swappedFile.fileName = this.fileName;
+		swappedFile.fileType = this.fileType;
+
+		return swappedFile;
+	} else {
+		this._u8array = swappedFile._u8array;
+
+		return this;
+	}
+
+}
+
+
+
+
+
+BinFile.prototype.hashSHA1 = async function (start, len) {
+	if (typeof HashCalculator !== 'object' || typeof HashCalculator.sha1 !== 'function')
+		throw new Error('no Hash object found or missing sha1 function');
+
+	return HashCalculator.sha1(this.slice(start, len, true)._u8array.buffer);
+}
+BinFile.prototype.hashMD5 = function (start, len) {
+	if (typeof HashCalculator !== 'object' || typeof HashCalculator.md5 !== 'function')
+		throw new Error('no Hash object found or missing md5 function');
+
+	return HashCalculator.md5(this.slice(start, len, true)._u8array.buffer);
+}
+BinFile.prototype.hashCRC32 = function (start, len) {
+	if (typeof HashCalculator !== 'object' || typeof HashCalculator.crc32 !== 'function')
+		throw new Error('no Hash object found or missing crc32 function');
+
+	return HashCalculator.crc32(this.slice(start, len, true)._u8array.buffer);
+}
+BinFile.prototype.hashAdler32 = function (start, len) {
+	if (typeof HashCalculator !== 'object' || typeof HashCalculator.adler32 !== 'function')
+		throw new Error('no Hash object found or missing adler32 function');
+
+	return HashCalculator.adler32(this.slice(start, len, true)._u8array.buffer);
+}
+BinFile.prototype.hashCRC16 = function (start, len) {
+	if (typeof HashCalculator !== 'object' || typeof HashCalculator.crc16 !== 'function')
+		throw new Error('no Hash object found or missing crc16 function');
+
+	return HashCalculator.crc16(this.slice(start, len, true)._u8array.buffer);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (BinFile.RUNTIME_ENVIROMENT === 'node' && typeof module !== 'undefined' && module.exports) {
+	module.exports = BinFile;
+	HashCalculator = require('./HashCalculator');
+	nodePath = require('path');
+	nodeFs = require('fs');
+}
+
+
+/* ===== modules/RomPatcher.format.vcdiff.js ===== */
+/* VCDIFF module for RomPatcher.js v20261021 - Marc Robledo 2018-2026 - http://www.marcrobledo.com/license */
+/* File format specification: https://tools.ietf.org/html/rfc3284 */
+/* all pieces of code ported from other projects are mentioned below along their software licenses */
+
+const VCDIFF_MAGIC='\xd6\xc3\xc4';
+
+if(typeof module !== "undefined" && module.exports){
+	module.exports = VCDIFF;
+	BinFile = require("./BinFile");
+}
+
+function VCDIFF(patchFile){
+	this.file=patchFile;
+}
+VCDIFF.prototype.toString=function(){
+	return 'VCDIFF patch'
+}
+
+VCDIFF.prototype.apply=function(romFile, validate){
+	//romFile._u8array=new Uint8Array(romFile._dataView.buffer);
+
+	//var t0=performance.now();
+	var parser=new VCDIFF_Parser(this.file);
+
+	//read header
+	parser.seek(4);
+	var headerIndicator=parser.readU8();
+
+	var secondaryDecompressor;
+	if(headerIndicator & VCD_DECOMPRESS){
+		//has secondary decompressor, read its id
+		var secondaryDecompressorId=parser.readU8();
+		secondaryDecompressor=XDELTA_COMPATIBLE_SECONDARY_DECOMPRESSORS.find(d => d.id===secondaryDecompressorId);
+
+		if(secondaryDecompressor)
+			console.info('using '+secondaryDecompressor.name+' secondary decompressor')
+		else
+			throw new Error('not implemented: secondary decompressor (id='+secondaryDecompressorId+')');
+	}
+
+
+	if(headerIndicator & VCD_CODETABLE){
+		var codeTableDataLength=parser.read7BitEncodedInt();
+
+		if(codeTableDataLength!==0)
+			throw new Error('not implemented: custom code table'); // custom code table
+	}
+
+	if(headerIndicator & VCD_APPHEADER){
+		// ignore app header data
+		var appDataLength=parser.read7BitEncodedInt();
+		parser.skip(appDataLength);
+	}
+	var headerEndOffset=parser.offset;
+
+	//calculate target file size
+	var newFileSize=0;
+	while(!parser.isEOF()){
+		var winHeader=parser.decodeWindowHeader();
+		newFileSize+=winHeader.targetWindowLength;
+		parser.skip(winHeader.addRunDataLength + winHeader.addressesLength + winHeader.instructionsLength);
+	}
+	tempFile=new BinFile(newFileSize);
+
+
+
+
+	parser.seek(headerEndOffset);
+
+
+	var secondaryDecoders = secondaryDecompressor? secondaryDecompressor.createSectionDecoders() : null;
+
+	var cache = new VCD_AdressCache(4,3);
+	var codeTable = VCD_DEFAULT_CODE_TABLE;
+
+	var targetWindowPosition = 0; //renombrar
+
+	while(!parser.isEOF()){
+		var winHeader = parser.decodeWindowHeader();
+		if(winHeader.deltaIndicator!==0 && !secondaryDecompressor){
+			throw new Error('invalid windowHeader.deltaIndicator:'+winHeader.deltaIndicator);
+		}
+
+		var readSectionOffset = parser.offset;
+		/* parse run data section */
+		var addRunDataStream;
+		if(winHeader.deltaIndicator & VCD_DATACOMP){
+			/* secondary decoder for add run data section */
+			const decompressed = secondaryDecoders.data.decodeSection(parser._u8array, readSectionOffset, winHeader.addRunDataLength);
+			addRunDataStream = new VCDIFF_Parser(new BinFile(decompressed));
+		}else{
+			addRunDataStream = new VCDIFF_Parser(this.file, readSectionOffset);
+		}
+		readSectionOffset += winHeader.addRunDataLength;
+		/* parse instruction section */
+		var instructionsStream;
+		if(winHeader.deltaIndicator & VCD_INSTCOMP){
+			/* secondary decoder for instruction section */
+			const decompressed = secondaryDecoders.inst.decodeSection(parser._u8array, readSectionOffset, winHeader.instructionsLength);
+			instructionsStream = new VCDIFF_Parser(new BinFile(decompressed));
+		}else{
+			instructionsStream = new VCDIFF_Parser(this.file, readSectionOffset);
+		}
+		readSectionOffset += winHeader.instructionsLength;
+		/* parse adress section */
+		var addressesStream;
+		if(winHeader.deltaIndicator & VCD_ADDRCOMP){
+			/* secondary decoder for address section */
+			const decompressed = secondaryDecoders.addr.decodeSection(parser._u8array, readSectionOffset, winHeader.addressesLength);
+			addressesStream = new VCDIFF_Parser(new BinFile(decompressed));
+		}else{
+			addressesStream = new VCDIFF_Parser(this.file, readSectionOffset);
+		}
+
+		var addRunDataIndex = 0;
+
+		cache.reset(addressesStream);
+
+		var instructionsStreamEndOffset = (winHeader.deltaIndicator & VCD_INSTCOMP) ? instructionsStream.fileSize : readSectionOffset;
+		while(instructionsStream.offset<instructionsStreamEndOffset){
+			/*
+			var instructionIndex=instructionsStream.readS8();
+			if(instructionIndex===-1){
+				break;
+			}
+			*/
+			var instructionIndex = instructionsStream.readU8();
+
+
+			for(var i=0; i<2; i++){
+				var instruction=codeTable[instructionIndex][i];
+				var size=instruction.size;
+
+				if(size===0 && instruction.type!==VCD_NOOP){
+					size=instructionsStream.read7BitEncodedInt()
+				}
+
+				if(instruction.type===VCD_NOOP){
+					continue;
+
+				}else if(instruction.type===VCD_ADD){
+					addRunDataStream.copyToFile2(tempFile, addRunDataIndex+targetWindowPosition, size);
+					addRunDataIndex += size;
+
+				}else if(instruction.type===VCD_COPY){
+					var addr = cache.decodeAddress(addRunDataIndex+winHeader.sourceLength, instruction.mode);
+					var absAddr = 0;
+
+					// source segment and target segment are treated as if they're concatenated
+					var sourceData = null;
+					if(addr < winHeader.sourceLength){
+						absAddr = winHeader.sourcePosition + addr;
+						if(winHeader.indicator & VCD_SOURCE){
+							sourceData = romFile;
+						}else if(winHeader.indicator & VCD_TARGET){
+							sourceData = tempFile;
+						}
+					}else{
+						absAddr = targetWindowPosition + (addr - winHeader.sourceLength);
+						sourceData = tempFile;
+					}
+
+                    while(size--){
+						tempFile._u8array[targetWindowPosition + addRunDataIndex++]=sourceData._u8array[absAddr++];
+                        //targetU8[targetWindowPosition + targetWindowOffs++] = copySourceU8[absAddr++];
+                    }
+					//to-do: test
+					//sourceData.copyToFile2(tempFile, absAddr, size, targetWindowPosition + addRunDataIndex);
+					//addRunDataIndex += size;
+				}else if(instruction.type===VCD_RUN){
+					var runByte = addRunDataStream.readU8();
+					var offset = targetWindowPosition + addRunDataIndex;
+					for(var j=0; j<size; j++){
+						tempFile._u8array[offset+j]=runByte;
+					}
+
+					addRunDataIndex += size;
+				}else{
+					throw new Error('invalid instruction type found');
+				}
+			}
+		}
+
+		if(validate && winHeader.adler32 && (winHeader.adler32 !== adler32(tempFile, targetWindowPosition, winHeader.targetWindowLength))){
+			throw new Error('Target ROM checksum mismatch');
+		}
+
+		parser.skip(winHeader.addRunDataLength + winHeader.addressesLength + winHeader.instructionsLength);
+		targetWindowPosition += winHeader.targetWindowLength;
+	}
+
+	//console.log((performance.now()-t0)/1000);
+	return tempFile;
+}
+
+VCDIFF.MAGIC=VCDIFF_MAGIC;
+
+VCDIFF.fromFile=function(file){
+	return new VCDIFF(file);
+}
+
+
+
+
+
+
+
+function VCDIFF_Parser(binFile, offset)
+{
+	this.fileSize=binFile.fileSize;
+	this._u8array=binFile._u8array;
+    this.offset=offset || 0;
+
+	/* reimplement readU8, readU32 and skip from BinFile */
+	/* in web implementation, there are no guarantees BinFile will be dynamically loaded before this one */
+	/* so we cannot rely on cloning BinFile.prototype */
+	this.readU8 = binFile.readU8;
+	this.readU32 = binFile.readU32;
+	this.skip = binFile.skip;
+	this.isEOF = binFile.isEOF;
+	this.seek = binFile.seek;
+}
+VCDIFF_Parser.prototype.read7BitEncodedInt=function(){
+	var num=0, bits = 0;
+
+	do {
+		bits = this.readU8();
+		num = (num << 7) + (bits & 0x7f); 
+	} while(bits & 0x80);
+
+	return num;
+}
+VCDIFF_Parser.prototype.decodeWindowHeader=function(){
+	var windowHeader={
+		indicator:this.readU8(),
+		sourceLength:0,
+		sourcePosition:0,
+		adler32:false
+	};
+
+
+	if(windowHeader.indicator & (VCD_SOURCE | VCD_TARGET)){
+		windowHeader.sourceLength = this.read7BitEncodedInt();
+		windowHeader.sourcePosition = this.read7BitEncodedInt();
+	}
+
+	windowHeader.deltaLength = this.read7BitEncodedInt();
+	windowHeader.targetWindowLength = this.read7BitEncodedInt();
+	windowHeader.deltaIndicator = this.readU8(); // secondary compression: 1=VCD_DATACOMP,2=VCD_INSTCOMP,4=VCD_ADDRCOMP
+	if(windowHeader.deltaIndicator & ~(VCD_DATACOMP | VCD_INSTCOMP | VCD_ADDRCOMP)){
+		throw new Error('unimplemented windowHeader.deltaIndicator:'+windowHeader.deltaIndicator);
+	}
+	
+	windowHeader.addRunDataLength = this.read7BitEncodedInt();
+	windowHeader.instructionsLength = this.read7BitEncodedInt();
+	windowHeader.addressesLength = this.read7BitEncodedInt();
+
+	if(windowHeader.indicator & VCD_ADLER32){
+		windowHeader.adler32 = this.readU32();
+	}
+
+
+	return windowHeader;
+}
+
+
+VCDIFF_Parser.prototype.copyToFile2=function(target, targetOffset, len){
+	for(var i=0; i<len; i++){
+		target._u8array[targetOffset+i]=this._u8array[this.offset+i];
+	}
+	//this.file.copyToFile(target, this.offset, len, targetOffset);
+	this.skip(len);
+}
+
+//------------------------------------------------------
+
+
+
+// hdrIndicator
+const VCD_DECOMPRESS = 0x01;
+const VCD_CODETABLE  = 0x02;
+const VCD_APPHEADER  = 0x04; // nonstandard?
+
+// winIndicator
+const VCD_SOURCE  = 0x01;
+const VCD_TARGET  = 0x02;
+const VCD_ADLER32 = 0x04;
+
+// deltaIndicator (secondary-compressed sections)
+const VCD_DATACOMP = 0x01;
+const VCD_INSTCOMP = 0x02;
+const VCD_ADDRCOMP = 0x04;
+
+
+
+
+
+function VCD_Instruction(instruction, size, mode){
+	this.type=instruction;
+	this.size=size;
+	this.mode=mode;
+}
+
+/*
+	build the default code table (used to encode/decode instructions) specified in RFC 3284
+	heavily based on
+	https://github.com/vic-alexiev/TelerikAcademy/blob/master/C%23%20Fundamentals%20II/Homework%20Assignments/3.%20Methods/000.%20MiscUtil/Compression/Vcdiff/CodeTable.cs
+*/
+const VCD_NOOP=0;
+const VCD_ADD=1;
+const VCD_RUN=2;
+const VCD_COPY=3;
+const VCD_DEFAULT_CODE_TABLE=(function(){
+	var entries=[];
+
+	var empty = {type: VCD_NOOP, size: 0, mode: 0};
+
+	// 0
+	entries.push([{type: VCD_RUN, size: 0, mode: 0}, empty]);
+
+	// 1,18
+	for(var size=0; size<18; size++){
+		entries.push([{type: VCD_ADD, size: size, mode: 0}, empty]);
+	}
+
+	// 19,162
+	for(var mode=0; mode<9; mode++){
+		entries.push([{type: VCD_COPY, size: 0, mode: mode}, empty]);
+		
+		for(var size=4; size<19; size++){
+			entries.push([{type: VCD_COPY, size: size, mode: mode}, empty]);
+		}
+	}
+
+	// 163,234
+	for(var mode=0; mode<6; mode++){
+		for(var addSize=1; addSize<5; addSize++){
+			for(var copySize=4; copySize<7; copySize++){
+				entries.push([{type:  VCD_ADD, size: addSize,  mode: 0},
+							{type: VCD_COPY, size: copySize, mode: mode}]);
+			}
+		}
+	}
+
+	// 235,246
+	for(var mode=6; mode<9; mode++){
+		for(var addSize=1; addSize<5; addSize++){
+			entries.push([{type:  VCD_ADD, size: addSize, mode: 0},
+						{type: VCD_COPY, size:       4, mode: mode}]);
+		}
+	}
+
+	// 247,255
+	for(var mode=0; mode<9; mode++){
+		entries.push([{type: VCD_COPY, size: 4, mode: mode},
+					{type:  VCD_ADD, size: 1, mode: 0}]); 
+	}
+
+	return entries;
+})();
+
+
+
+/*
+	ported from https://github.com/vic-alexiev/TelerikAcademy/tree/master/C%23%20Fundamentals%20II/Homework%20Assignments/3.%20Methods/000.%20MiscUtil/Compression/Vcdiff
+	by Victor Alexiev (https://github.com/vic-alexiev) released under MIT License (https://github.com/vic-alexiev/TelerikAcademy/blob/master/LICENSE)
+*/
+const VCD_MODE_SELF=0;
+const VCD_MODE_HERE=1;
+function VCD_AdressCache(nearSize, sameSize){
+	this.nearSize=nearSize;
+	this.sameSize=sameSize;
+
+	this.near=new Array(nearSize);
+	this.same=new Array(sameSize*256);
+}
+VCD_AdressCache.prototype.reset=function(addressStream){
+	this.nextNearSlot=0;
+	this.near.fill(0);
+	this.same.fill(0);
+
+	this.addressStream=addressStream;
+}
+VCD_AdressCache.prototype.decodeAddress=function(here, mode){
+	var address=0;
+
+	if(mode===VCD_MODE_SELF){
+		address=this.addressStream.read7BitEncodedInt();
+	}else if(mode===VCD_MODE_HERE){
+		address=here-this.addressStream.read7BitEncodedInt();
+	}else if(mode-2<this.nearSize){ //near cache
+		address=this.near[mode-2]+this.addressStream.read7BitEncodedInt();
+	}else{ //same cache
+		var m=mode-(2+this.nearSize);
+		address=this.same[m*256+this.addressStream.readU8()];
+	}
+	
+	this.update(address);
+	return address;
+}
+VCD_AdressCache.prototype.update=function(address){
+	if(this.nearSize>0){
+		this.near[this.nextNearSlot]=address;
+		this.nextNearSlot=(this.nextNearSlot+1)%this.nearSize;
+	}
+
+	if(this.sameSize>0){
+		this.same[address%(this.sameSize*256)]=address;
+	}
+}
+
+
+
+/* secondary decompressors */
+const XD3_decodeBits=function(stream, nBits) {
+	var value=0, vmask=1 << nBits;
+
+	while(true){
+		if(stream.curMask===0x100){
+			if(stream.pos >= stream.end)
+				throw new Error('secondary decoder end of input');
+			stream.curByte = stream.input[stream.pos++];
+			stream.curMask = 1;
+		}
+
+		vmask >>= 1;
+		if(stream.curByte & stream.curMask)
+			value |= vmask;
+		stream.curMask <<= 1;
+
+		if(vmask === 1)
+			return value;
+	}
+};
+
+const XDELTA3_DJW=(function(){
+	/*
+		ported from https://github.com/jmacd/xdelta/blob/main/xdelta3/xdelta3-djw.h
+		by Joshua MacDonald (https://github.com/jmacd) released under Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
+	*/
+	
+	const ALPHABET_SIZE=256;
+	const MAX_CODELEN=20;
+	const TOTAL_CODES=22; // [RUN_0, RUN_1, 1-MAX_CODELEN]
+	const RUN_1=1;
+	const EXTRA_12OFFSET=7;
+	const EXTRA_CODE_BITS=4;
+	const CLCLEN_BITS=4;
+	const MAX_CLCLEN=15;
+	const GROUP_BITS=3;
+	const SECTORSZ_MULT=5;
+	const SECTORSZ_BITS=5;
+	const GBCLEN_BITS=3;
+	const MAX_GBCLEN=7;
+
+	// initial MTF order of code lengths (0, basic codes, extra codes)
+	const CLEN_MTF_INIT=[0, 4, 5, 6, 7, 8, 9, 10, 3, 11, 2, 12, 13, 1, 14, 15, 16, 17, 18, 19, 20];
+
+
+	// build canonical prefix code decoding tables
+	const _buildDecoder=function(clen, asize, absMax){
+		const nrClen = new Array(absMax + 1).fill(0);
+		for(var i=0; i<asize; i++){
+			if(clen[i] > absMax)
+				throw new Error('secondary decoder invalid code length');
+			nrClen[clen[i]]++;
+		}
+
+		var minLen = 1;
+		while(minLen <= absMax && !nrClen[minLen])
+			minLen++;
+		var maxLen = absMax;
+		while(maxLen > 0 && !nrClen[maxLen])
+			maxLen--;
+		if(minLen > maxLen)
+			throw new Error('secondary decoder invalid code');
+
+		const tmpBase = new Array(absMax + 2).fill(0);
+		const base = new Array(absMax + 2).fill(0);
+		const limit = new Array(absMax + 2).fill(0);
+		limit[minLen] = nrClen[minLen] - 1;
+		for(var i=minLen+1; i<=maxLen; i++){
+			var lastLimit = (limit[i - 1] + 1) << 1;
+			tmpBase[i] = tmpBase[i - 1] + nrClen[i - 1];
+			limit[i] = lastLimit + nrClen[i] - 1;
+			base[i] = lastLimit - tmpBase[i];
+		}
+
+		const inorder = new Uint8Array(asize);
+		for(var i=0; i<asize; i++){
+			if(clen[i] !== 0)
+				inorder[tmpBase[clen[i]]++] = i;
+		}
+
+		return {
+			inorder,
+			base,
+			limit,
+			minLen,
+			maxLen
+		};
+	};
+
+	const _decodeSymbol=function(stream, table, maxSym){
+		var code = 0, bits = 0;
+
+		while(true){
+			if(bits===table.maxLen)
+				throw new Error('secondary decoder invalid code');
+
+			if(stream.curMask===0x100){
+				if(stream.pos>=stream.end)
+					throw new Error('secondary decoder end of input');
+				stream.curByte = stream.input[stream.pos++];
+				stream.curMask = 1;
+			}
+
+			bits++;
+			code <<= 1;
+			if(stream.curByte & stream.curMask)
+				code |= 1;
+			stream.curMask <<= 1;
+
+			if(bits>=table.minLen && code<=table.limit[bits])
+				break;
+		}
+
+		if(table.base[bits]<=code){
+			var offset = code - table.base[bits];
+			if(offset<=maxSym && offset<table.inorder.length)
+				return table.inorder[offset];
+		}
+		throw new Error('secondary decoder invalid code');
+	};
+
+	// decode MTF + run-length (RUN_0/RUN_1 bijective base-2) encoded values
+	const _decodeRunMtf=function(stream, table, mtfvals, elts, skipOffset, values){
+		var n=0, rep=0, mtf=0, s=0;
+
+		while(n<elts){
+			// subsequent groups: zero code lengths are already known
+			if(skipOffset!==0 && n>=skipOffset && values[n-skipOffset]===0){
+				values[n++] = 0;
+				continue;
+			}
+
+			if(rep!==0){
+				values[n++] = mtfvals[0];
+				rep--;
+				continue;
+			}
+
+			if(mtf!==0){
+				var sym = mtfvals[mtf];
+				for(var k=mtf; k!==0; k--)
+					mtfvals[k] = mtfvals[k - 1];
+				mtfvals[0] = sym;
+				values[n++] = sym;
+				mtf = 0;
+				continue;
+			}
+
+			mtf = _decodeSymbol(stream, table, TOTAL_CODES);
+			if(mtf<=RUN_1){
+				rep = (mtf + 1) << s;
+				mtf = 0;
+				s++;
+			}else{
+				mtf--;
+				s = 0;
+			}
+		}
+
+		if(rep!==0)
+			throw new Error('secondary decoder invalid repeat code');
+	};
+
+
+	const COMMON_SECTION_DECODER={
+		decodeSection:function(u8array, offset, length){
+			const stream = {
+				input:u8array,
+				pos:offset,
+				end:offset + length,
+				curByte:0,
+				curMask:0x100
+			};
+
+			// uncompressed size
+			var outputSize = 0, b;
+			do{
+				if(stream.pos>=stream.end)
+					throw new Error('secondary decoder end of input');
+				b = u8array[stream.pos++];
+				outputSize = (outputSize * 128) + (b & 0x7f);
+			}while(b & 0x80);
+			if(outputSize===0)
+				throw new Error('secondary decoder invalid output size');
+
+			const output = new Uint8Array(outputSize);
+
+			var groups = XD3_decodeBits(stream, GROUP_BITS) + 1;
+			var sectorSize = outputSize;
+			if(groups>1)
+				sectorSize = (XD3_decodeBits(stream, SECTORSZ_BITS) + 1) * SECTORSZ_MULT;
+			const sectors = 1 + Math.floor((outputSize - 1) / sectorSize);
+
+			// code lengths decoder
+			var numCodes = XD3_decodeBits(stream, EXTRA_CODE_BITS) + EXTRA_12OFFSET;
+			const clClen = new Uint8Array(TOTAL_CODES);
+			for(var i=0; i<numCodes; i++)
+				clClen[i] = XD3_decodeBits(stream, CLCLEN_BITS);
+			const clTable = _buildDecoder(clClen, TOTAL_CODES, MAX_CLCLEN);
+			const clMtf = Uint8Array.from(CLEN_MTF_INIT);
+
+			// code lengths of each group
+			const clen = new Uint8Array(ALPHABET_SIZE * groups);
+			_decodeRunMtf(stream, clTable, clMtf, clen.length, ALPHABET_SIZE, clen);
+
+			const tables = [];
+			for(var gp=0; gp<groups; gp++)
+				tables.push(_buildDecoder(clen.subarray(gp * ALPHABET_SIZE, (gp + 1) * ALPHABET_SIZE), ALPHABET_SIZE, MAX_CODELEN));
+
+			// group selector of each sector
+			var selGroup = null;
+			if(groups>1){
+				const selClen = new Uint8Array(groups + 1);
+				const selMtf = new Uint8Array(groups + 2);
+				for(var i=0; i<groups+1; i++) {
+					selClen[i] = XD3_decodeBits(stream, GBCLEN_BITS);
+					selMtf[i] = i;
+				}
+				const selTable = _buildDecoder(selClen, groups + 1, MAX_GBCLEN);
+				selGroup = new Uint8Array(sectors);
+				_decodeRunMtf(stream, selTable, selMtf, sectors, 0, selGroup);
+			}
+
+			// data
+			var outPos = 0;
+			for(var c=0; c<sectors; c++) {
+				var table = tables[0];
+				if(groups>1){
+					if(selGroup[c] >= groups)
+						throw new Error('secondary decoder invalid group');
+					table = tables[selGroup[c]];
+				}
+
+				var n = Math.min(sectorSize, outputSize - outPos);
+				while(n--)
+					output[outPos++] = _decodeSymbol(stream, table, ALPHABET_SIZE);
+			}
+
+			if(stream.pos!==stream.end)
+				throw new Error('secondary decoder finished with unused input');
+
+			return output;
+		}
+	};
+
+	return {
+		id:0x01,
+		name:'DJW static/multi-table Huffman',
+		createSectionDecoders:function(){
+			/* DJW can reuse the same decoder instance */
+			return {
+				data: COMMON_SECTION_DECODER,
+				inst: COMMON_SECTION_DECODER,
+				addr: COMMON_SECTION_DECODER
+			};
+		},
+	}
+}());
+
+const XDELTA3_LZMA=(function(){
+	/*
+		based on LZMA SDK specification
+		by Igor Pavlov (https://www.7-zip.org/sdk.html)
+	*/
+
+	const XZ_MAGIC=[0xfd, 0x37, 0x7a, 0x58, 0x5a, 0x00];
+	const XZ_STREAM_HEADER_SIZE=12;
+
+	const NUM_STATES=12;
+	const POS_STATES_MAX=16;
+	const END_POS_MODEL_INDEX=14;
+	const NUM_FULL_DISTANCES=128;
+	const MATCH_MIN_LEN=2;
+
+	// length coder layout: choice, choice2, low[16][8], mid[16][8], high[256]
+	const LEN_CHOICE=0;
+	const LEN_CHOICE2=1;
+	const LEN_LOW=2;
+	const LEN_MID=LEN_LOW + POS_STATES_MAX*8;
+	const LEN_HIGH=LEN_MID + POS_STATES_MAX*8;
+	const LEN_PROBS_SIZE=LEN_HIGH + 256;
+
+
+
+	function LZMADecoder(){
+		this.headerParsed=false;
+		this.history=new Uint8Array(0x10000);
+		this.historyLength=0;
+		this.dictStart=0; // history offset of the last dictionary reset
+		this.setProps(0x5d);
+		this.resetState();
+	}
+	LZMADecoder.prototype.setProps=function(props){
+		var lc=props % 9;
+		props=Math.floor(props / 9);
+		var lp=props % 5;
+		var pb=Math.floor(props / 5);
+		if(pb>4 || lc+lp>4)
+			throw new Error('secondary decoder invalid lzma properties');
+
+		this.lc=lc;
+		this.lp=lp;
+		this.pb=pb;
+		this.literalProbs=new Uint16Array(0x300 << (lc + lp));
+	};
+	LZMADecoder.prototype.resetState=function(){
+		this.state=0;
+		this.rep0=this.rep1=this.rep2=this.rep3=0;
+
+		const newProbs=function(size){
+			return new Uint16Array(size).fill(1024);
+		};
+		this.literalProbs.fill(1024);
+		this.isMatch=newProbs(NUM_STATES * POS_STATES_MAX);
+		this.isRep=newProbs(NUM_STATES);
+		this.isRepG0=newProbs(NUM_STATES);
+		this.isRepG1=newProbs(NUM_STATES);
+		this.isRepG2=newProbs(NUM_STATES);
+		this.isRep0Long=newProbs(NUM_STATES * POS_STATES_MAX);
+		this.posSlot=newProbs(4 * 64);
+		this.posSpecial=newProbs(1 + NUM_FULL_DISTANCES - END_POS_MODEL_INDEX);
+		this.align=newProbs(16);
+		this.lenProbs=newProbs(LEN_PROBS_SIZE);
+		this.repLenProbs=newProbs(LEN_PROBS_SIZE);
+	};
+	LZMADecoder.prototype.ensureHistory=function(extra){
+		var needed=this.historyLength + extra;
+		if(needed>this.history.length){
+			var bigger=new Uint8Array(Math.max(needed, this.history.length * 2));
+			bigger.set(this.history.subarray(0, this.historyLength));
+			this.history=bigger;
+		}
+	};
+	LZMADecoder.prototype.initRangeDecoder=function(input, pos){
+		if(input[pos]!==0)
+			throw new Error('secondary decoder invalid lzma range coder');
+		this.input=input;
+		this.range=0xffffffff;
+		this.code=((input[pos + 1] << 24) | (input[pos + 2] << 16) | (input[pos + 3] << 8) | input[pos + 4]) >>> 0;
+		this.inputPos=pos + 5;
+	};
+	LZMADecoder.prototype.normalize=function(){
+		if(this.range<0x1000000){
+			this.range=(this.range << 8) >>> 0;
+			this.code=((this.code << 8) | this.input[this.inputPos++]) >>> 0;
+		}
+	};
+	LZMADecoder.prototype.decodeBit=function(probs, index){
+		this.normalize();
+		var p=probs[index];
+		var bound=(this.range >>> 11) * p;
+		if(this.code<bound){
+			this.range=bound;
+			probs[index]=p + ((2048 - p) >> 5);
+			return 0;
+		}
+		this.range-=bound;
+		this.code-=bound;
+		probs[index]=p - (p >> 5);
+		return 1;
+	};
+	LZMADecoder.prototype.decodeDirectBits=function(numBits){
+		var result=0;
+		while(numBits--){
+			this.normalize();
+			this.range=this.range >>> 1;
+			if(this.code>=this.range){
+				this.code-=this.range;
+				result=result * 2 + 1;
+			}else{
+				result=result * 2;
+			}
+		}
+		return result;
+	};
+	LZMADecoder.prototype.decodeBitTree=function(probs, offset, numBits){
+		var m=1;
+		for(var i=0; i<numBits; i++)
+			m=(m << 1) + this.decodeBit(probs, offset + m);
+		return m - (1 << numBits);
+	};
+	LZMADecoder.prototype.decodeReverseBitTree=function(probs, offset, numBits){
+		var m=1, symbol=0;
+		for(var i=0; i<numBits; i++){
+			var bit=this.decodeBit(probs, offset + m);
+			m=(m << 1) + bit;
+			symbol|=bit << i;
+		}
+		return symbol;
+	};
+	LZMADecoder.prototype.decodeLength=function(probs, posState){
+		if(this.decodeBit(probs, LEN_CHOICE)===0)
+			return this.decodeBitTree(probs, LEN_LOW + posState * 8, 3);
+		if(this.decodeBit(probs, LEN_CHOICE2)===0)
+			return 8 + this.decodeBitTree(probs, LEN_MID + posState * 8, 3);
+		return 16 + this.decodeBitTree(probs, LEN_HIGH, 8);
+	};
+	LZMADecoder.prototype.decodeDistance=function(len){
+		var lenState=len<4 ? len : 3;
+		var slot=this.decodeBitTree(this.posSlot, lenState * 64, 6);
+		if(slot<4)
+			return slot;
+
+		var numDirectBits=(slot >> 1) - 1;
+		var dist=(2 | (slot & 1)) * Math.pow(2, numDirectBits);
+		if(slot<END_POS_MODEL_INDEX){
+			dist+=this.decodeReverseBitTree(this.posSpecial, dist - slot, numDirectBits);
+		}else{
+			dist+=this.decodeDirectBits(numDirectBits - 4) * 16;
+			dist+=this.decodeReverseBitTree(this.align, 0, 4);
+		}
+		return dist;
+	};
+	LZMADecoder.prototype.decodeChunk=function(input, inputPos, uncompressedSize){
+		this.initRangeDecoder(input, inputPos);
+
+		var hist=this.history;
+		var pos=this.historyLength;
+		var limit=pos + uncompressedSize;
+		var dictStart=this.dictStart;
+		var pbMask=(1 << this.pb) - 1;
+		var lpMask=(1 << this.lp) - 1;
+		var lc=this.lc;
+		var state=this.state;
+		var rep0=this.rep0, rep1=this.rep1, rep2=this.rep2, rep3=this.rep3;
+
+		while(pos<limit){
+			var dictPos=pos - dictStart;
+			var posState=dictPos & pbMask;
+
+			if(this.decodeBit(this.isMatch, (state << 4) + posState)===0){
+				/* literal */
+				var prevByte=dictPos>0 ? hist[pos - 1] : 0;
+				var litBase=0x300 * (((dictPos & lpMask) << lc) + (prevByte >> (8 - lc)));
+				var symbol=1;
+				if(state>=7){
+					var matchByte=hist[pos - rep0 - 1];
+					do{
+						var matchBit=(matchByte >> 7) & 1;
+						matchByte<<=1;
+						var bit=this.decodeBit(this.literalProbs, litBase + ((1 + matchBit) << 8) + symbol);
+						symbol=(symbol << 1) | bit;
+						if(matchBit!==bit)
+							break;
+					}while(symbol<0x100);
+				}
+				while(symbol<0x100)
+					symbol=(symbol << 1) | this.decodeBit(this.literalProbs, litBase + symbol);
+
+				hist[pos++]=symbol & 0xff;
+				state=state<4 ? 0 : (state<10 ? state - 3 : state - 6);
+				continue;
+			}
+
+			var len;
+			if(this.decodeBit(this.isRep, state)===0){
+				/* simple match */
+				rep3=rep2;
+				rep2=rep1;
+				rep1=rep0;
+				len=this.decodeLength(this.lenProbs, posState);
+				state=state<7 ? 7 : 10;
+				rep0=this.decodeDistance(len);
+			}else{
+				/* repeated match */
+				if(dictPos===0)
+					throw new Error('secondary decoder invalid lzma data');
+
+				if(this.decodeBit(this.isRepG0, state)===0){
+					if(this.decodeBit(this.isRep0Long, (state << 4) + posState)===0){
+						/* short rep */
+						if(rep0>=dictPos)
+							throw new Error('secondary decoder invalid lzma distance');
+						hist[pos]=hist[pos - rep0 - 1];
+						pos++;
+						state=state<7 ? 9 : 11;
+						continue;
+					}
+				}else{
+					var dist;
+					if(this.decodeBit(this.isRepG1, state)===0){
+						dist=rep1;
+					}else{
+						if(this.decodeBit(this.isRepG2, state)===0){
+							dist=rep2;
+						}else{
+							dist=rep3;
+							rep3=rep2;
+						}
+						rep2=rep1;
+					}
+					rep1=rep0;
+					rep0=dist;
+				}
+				len=this.decodeLength(this.repLenProbs, posState);
+				state=state<7 ? 8 : 11;
+			}
+
+			len+=MATCH_MIN_LEN;
+			if(rep0>=dictPos || pos + len>limit)
+				throw new Error('secondary decoder invalid lzma distance');
+			for(var i=0; i<len; i++, pos++)
+				hist[pos]=hist[pos - rep0 - 1];
+		}
+
+		this.state=state;
+		this.rep0=rep0;
+		this.rep1=rep1;
+		this.rep2=rep2;
+		this.rep3=rep3;
+		this.historyLength=pos;
+	};
+
+	LZMADecoder.prototype.decodeSection=function(u8array, offset, length){
+		var pos=offset;
+		var end=offset + length;
+
+		// uncompressed size
+		var outputSize=0, b;
+		do{
+			if(pos>=end)
+				throw new Error('secondary decoder end of input');
+			b=u8array[pos++];
+			outputSize=(outputSize * 128) + (b & 0x7f);
+		}while(b & 0x80);
+		if(outputSize===0)
+			throw new Error('secondary decoder invalid output size');
+
+		if(!this.headerParsed){
+			// xz stream header + block header
+			for(var i=0; i<XZ_MAGIC.length; i++){
+				if(u8array[pos + i]!==XZ_MAGIC[i])
+					throw new Error('secondary decoder invalid xz stream');
+			}
+			pos+=XZ_STREAM_HEADER_SIZE;
+			pos+=(u8array[pos] + 1) * 4;
+			this.headerParsed=true;
+		}
+
+		this.ensureHistory(outputSize);
+		var startLength=this.historyLength;
+		var targetLength=startLength + outputSize;
+
+		while(this.historyLength<targetLength){
+			if(pos>=end)
+				throw new Error('secondary decoder end of input');
+
+			var control=u8array[pos++];
+			if(control===0 || (control>2 && control<0x80))
+				throw new Error('secondary decoder invalid lzma2 chunk');
+
+			if(control<0x80){
+				/* uncompressed chunk */
+				if(control===1)
+					this.dictStart=this.historyLength;
+				var size=((u8array[pos] << 8) | u8array[pos + 1]) + 1;
+				pos+=2;
+				if(this.historyLength + size>targetLength || pos + size>end)
+					throw new Error('secondary decoder invalid lzma2 chunk');
+				this.history.set(u8array.subarray(pos, pos + size), this.historyLength);
+				this.historyLength+=size;
+				pos+=size;
+			}else{
+				/* lzma chunk */
+				var uncompressedSize=(((control & 0x1f) << 16) | (u8array[pos] << 8) | u8array[pos + 1]) + 1;
+				var compressedSize=((u8array[pos + 2] << 8) | u8array[pos + 3]) + 1;
+				pos+=4;
+				var resetMode=(control >> 5) & 3;
+				if(resetMode===3)
+					this.dictStart=this.historyLength;
+				if(resetMode>=2)
+					this.setProps(u8array[pos++]);
+				if(resetMode>=1)
+					this.resetState();
+
+				if(this.historyLength + uncompressedSize>targetLength || pos + compressedSize>end)
+					throw new Error('secondary decoder invalid lzma2 chunk');
+				this.decodeChunk(u8array, pos, uncompressedSize);
+				pos+=compressedSize;
+			}
+		}
+
+		return this.history.slice(startLength, targetLength);
+	};
+
+	return {
+		id:0x02,
+		name:'LZMA',
+		createSectionDecoders:function(){
+			return {
+				data: new LZMADecoder(),
+				inst: new LZMADecoder(),
+				addr: new LZMADecoder()
+			};
+		}
+	}
+}());
+
+const XDELTA_COMPATIBLE_SECONDARY_DECOMPRESSORS=[
+	XDELTA3_DJW,
+	XDELTA3_LZMA
+];
+
+/* ===== Web Worker glue (patch application) ===== */
+self.postMessage({ type: 'ready' });
+self.onmessage = function (e) {
+	var data = e.data || {};
+	if (data.cmd !== 'apply') return;
+	try {
+		var romFile = new BinFile(data.rom);
+		var patchFile = new BinFile(data.patch);
+		var patch = new VCDIFF(patchFile);
+		var out = patch.apply(romFile);
+		var u8 = out._u8array;
+		var buf = (u8.byteOffset === 0 && u8.buffer.byteLength === u8.byteLength)
+			? u8.buffer
+			: u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
+		self.postMessage({ type: 'done', buffer: buf }, [buf]);
+	} catch (err) {
+		self.postMessage({ type: 'error', message: (err && err.message) ? err.message : String(err) });
+	}
+};
+
+</script>
+
+<script>
+(function () {
+	'use strict';
+	var EXPECTED_SIZE = 536870912; /* 512 MB */
+	var EXPECTED_CODE = 'IMWE';
+	var PATCH_FILE = 'boundless-black-2-v1.0.9-jp-v20.xdelta';
+	var OUTPUT_NAME = 'bb2-jp-v20.nds';
+
+	var fileInput = document.getElementById('rom-file');
+	var dropZone = document.getElementById('drop-zone');
+	var applyBtn = document.getElementById('apply-btn');
+	var romInfo = document.getElementById('rom-info');
+	var errorBox = document.getElementById('error-box');
+	var progressBox = document.getElementById('progress-box');
+	var statusText = document.getElementById('status-text');
+	var elapsedText = document.getElementById('elapsed-text');
+	var barFill = document.getElementById('bar-fill');
+	var resultBox = document.getElementById('result-box');
+	var downloadLink = document.getElementById('download-link');
+
+	var selectedFile = null;
+	var busy = false;
+	var timerId = null;
+	var startTime = 0;
+	var lastObjectUrl = null;
+
+	function showError(msg) {
+		errorBox.textContent = msg || '';
+		errorBox.hidden = !msg;
+	}
+	function setStatus(msg) {
+		statusText.firstChild.textContent = msg;
+	}
+	function startTimer() {
+		startTime = Date.now();
+		elapsedText.textContent = '';
+		timerId = setInterval(function () {
+			var sec = Math.floor((Date.now() - startTime) / 1000);
+			elapsedText.textContent = '（経過 ' + sec + ' 秒）';
+		}, 250);
+	}
+	function stopTimer() {
+		if (timerId !== null) { clearInterval(timerId); timerId = null; }
+	}
+	function setBusy(b) {
+		busy = b;
+		applyBtn.disabled = b || !selectedFile;
+		fileInput.disabled = b;
+		if (b) {
+			progressBox.hidden = false;
+			barFill.classList.remove('done');
+			startTimer();
+		} else {
+			stopTimer();
+		}
+	}
+
+	function checkFile(file) {
+		selectedFile = null;
+		applyBtn.disabled = true;
+		resultBox.hidden = true;
+		progressBox.hidden = true;
+		showError('');
+		romInfo.textContent = '';
+		if (!file) return;
+		if (file.size !== EXPECTED_SIZE) {
+			showError('ファイルサイズが ' + file.size.toLocaleString('ja-JP') + ' バイトです。このパッチが対応するROMは 536,870,912 バイト（512 MB）です。本家 v1.0.9 を適用済みのROMを選んでください。');
+			return;
+		}
+		file.slice(0, 16).arrayBuffer().then(function (buf) {
+			var head = new Uint8Array(buf);
+			var code = String.fromCharCode(head[12], head[13], head[14], head[15]);
+			if (code !== EXPECTED_CODE) {
+				showError('ゲームコードが「' + code + '」です。本家 Boundless Black 2 v1.0.9 を適用済みのROMを選んでください（ゲームコード：IMWE）。バニラのROMには直接当てられません。先に本家公式パッチャーで v1.0.9 を適用してください。');
+				return;
+			}
+			selectedFile = file;
+			romInfo.textContent = 'OK：' + file.name + '（512 MB／ゲームコード IMWE）';
+			applyBtn.disabled = false;
+		}).catch(function (err) {
+			showError('ファイルの読み込みに失敗しました：' + (err && err.message ? err.message : err));
+		});
+	}
+
+	fileInput.addEventListener('change', function () {
+		checkFile(fileInput.files && fileInput.files[0]);
+	});
+	['dragover', 'dragenter'].forEach(function (ev) {
+		dropZone.addEventListener(ev, function (e) { e.preventDefault(); dropZone.classList.add('dragover'); });
+	});
+	['dragleave', 'drop'].forEach(function (ev) {
+		dropZone.addEventListener(ev, function (e) { e.preventDefault(); dropZone.classList.remove('dragover'); });
+	});
+	dropZone.addEventListener('drop', function (e) {
+		var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+		if (file) checkFile(file);
+	});
+
+	function applyMainThread(romBuf, patchBuf) {
+		return new Promise(function (resolve, reject) {
+			/* let the status text paint before the blocking call */
+			setTimeout(function () {
+				try {
+					var romFile = new BinFile(romBuf);
+					var patchFile = new BinFile(patchBuf);
+					var out = new VCDIFF(patchFile).apply(romFile);
+					var u8 = out._u8array;
+					var buf = (u8.byteOffset === 0 && u8.buffer.byteLength === u8.byteLength)
+						? u8.buffer
+						: u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
+					resolve(buf);
+				} catch (err) { reject(err); }
+			}, 60);
+		});
+	}
+
+	function tryWorker(romBuf, patchBuf) {
+		return new Promise(function (resolve, reject) {
+			var src = document.getElementById('patcher-worker-src').textContent;
+			var worker;
+			try {
+				worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+			} catch (e) { reject(e); return; }
+			var ready = false, settled = false;
+			function fail(err, fatal) {
+				if (settled) return;
+				settled = true;
+				clearTimeout(timer);
+				try { worker.terminate(); } catch (e) {}
+				if (fatal) err.fatal = true;
+				reject(err);
+			}
+			var timer = setTimeout(function () {
+				if (!ready) fail(new Error('worker did not start'));
+			}, 8000);
+			worker.onerror = function (ev) {
+				/* errors before 'ready' leave the buffers untouched, so a main-thread retry is safe */
+				fail(new Error(ev.message || 'worker error'), ready);
+			};
+			worker.onmessage = function (e) {
+				var m = e.data || {};
+				if (m.type === 'ready') {
+					ready = true;
+					clearTimeout(timer);
+					worker.postMessage({ cmd: 'apply', rom: romBuf, patch: patchBuf }, [romBuf, patchBuf]);
+				} else if (m.type === 'done') {
+					if (settled) return;
+					settled = true;
+					try { worker.terminate(); } catch (err) {}
+					resolve(m.buffer);
+				} else if (m.type === 'error') {
+					fail(new Error(m.message), true);
+				}
+			};
+		});
+	}
+
+	function applyPatch(romBuf, patchBuf) {
+		return tryWorker(romBuf, patchBuf).catch(function (err) {
+			if (err && err.fatal) throw err;
+			return applyMainThread(romBuf, patchBuf);
+		});
+	}
+
+	function startDownload(buf) {
+		var blob = new Blob([buf], { type: 'application/octet-stream' });
+		if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
+		lastObjectUrl = URL.createObjectURL(blob);
+		downloadLink.href = lastObjectUrl;
+		var a = document.createElement('a');
+		a.href = lastObjectUrl;
+		a.download = OUTPUT_NAME;
+		document.body.appendChild(a);
+		a.click();
+		a.remove();
+	}
+
+	applyBtn.addEventListener('click', function () {
+		if (!selectedFile || busy) return;
+		setBusy(true);
+		showError('');
+		resultBox.hidden = true;
+		setStatus('パッチファイルを読み込んでいます…');
+		fetch(PATCH_FILE).then(function (resp) {
+			if (!resp.ok) throw new Error('パッチファイルの読み込みに失敗しました（HTTP ' + resp.status + '）');
+			return resp.arrayBuffer();
+		}).then(function (patchBuf) {
+			setStatus('ROMを読み込んでいます…（512 MBあるので少し時間がかかります）');
+			return selectedFile.arrayBuffer().then(function (romBuf) {
+				setStatus('パッチを適用しています…');
+				return applyPatch(romBuf, patchBuf);
+			});
+		}).then(function (outBuf) {
+			setStatus('完了しました。ダウンロードを開始します。');
+			barFill.classList.add('done');
+			startDownload(outBuf);
+			resultBox.hidden = false;
+		}).catch(function (err) {
+			showError('エラーが発生しました：' + (err && err.message ? err.message : err) + '\nメモリ不足の場合は、他のタブを閉じてからPCでお試しください。');
+			setStatus('失敗しました。');
+		}).then(function () {
+			setBusy(false);
+		});
+	});
+})();
+</script>
+</body>
+</html>
