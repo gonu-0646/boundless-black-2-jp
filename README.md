@@ -23,35 +23,28 @@
 - **自分で吸い出した** US版『ポケットモンスター ブラック2』のROM
   - ファイルの CRC32 が **D4427FD1** であること（吸い出し直後の無改造ROM）
 
-| パッチファイル | 対象ROM |
-|---|---|
-| `boundless-black-2-v1.0.9-jp-v20.xdelta` | 本家 v1.0.9 パッチを適用済みのROM |
+これだけです。
 
-## 適用手順
+## やり方
 
-### Webパッチャー（かんたん）
+**手順1：まず本家パッチで、改造版 v1.0.9 のROMを作る**
 
-ブラウザだけで適用できます。ツールのインストールは要りません。
+下の本家公式パッチャーに US版ROMを入れると、Boundless Black 2 v1.0.9 のROMが作れます。
 
-- Webパッチャー：https://gonu-0646.github.io/boundless-black-2-jp/
+- 本家公式パッチャー：https://magickappy.github.io/boundless-black-2/download
 
-本家 v1.0.9 適用済みのROMを選んで「パッチを適用」を押すだけです。処理はすべてブラウザの中で行われ、ROMがどこかにアップロードされることはありません。512MBのROMを扱うので、スマホではメモリ不足で失敗することがあります。PC推奨です。
+**手順2：できたROMに、この日本語化パッチを当てる**
 
-### 手動で適用する場合
+当てる方法は2つあります。どちらでも結果は同じです。
 
-1. 本家公式パッチャーで、US版ROMに Boundless Black 2 v1.0.9 を適用します。
-   - 公式パッチャー：https://magickappy.github.io/boundless-black-2/download
-2. 生成されたROMに、このリポジトリの `boundless-black-2-v1.0.9-jp-v20.xdelta` を適用します。
+- **かんたんな方法（Webパッチャー）**：ブラウザだけでできます。手順1でできたROMを選んでボタンを押すだけです。処理はすべてブラウザの中で行われ、ROMがどこかにアップロードされることはありません。512MBのROMを扱うので、スマホではメモリ不足で失敗することがあります。PC推奨です。
+  - Webパッチャー：https://gonu-0646.github.io/boundless-black-2-jp/
+- **手動の方法**：Releases にある `boundless-black-2-v1.0.9-jp-v20.xdelta` を、手順1でできたROMに適用します。使えるツールは下のようなものです。
+  - **Delta Patcher**（Windows / Mac / Linux）：「Original file」に手順1でできたROM、「XDelta patch」にパッチファイルを指定して「Apply patch」
+  - **xdelta UI**（Windows）：同様に元ファイルとパッチを指定して適用
+  - コマンドラインの場合：`xdelta3 -d -s 手順1でできたROM パッチファイル 出力.nds`
 
-### xdelta パッチの適用方法（共通）
-
-xdelta 形式のパッチは、以下のようなツールで適用できます。
-
-- **Delta Patcher**（Windows / Mac / Linux）：「Original file」に元のROM、「XDelta patch」にパッチファイルを指定して「Apply patch」
-- **xdelta UI**（Windows）：同様に元ファイルとパッチを指定して適用
-- コマンドラインの場合：`xdelta3 -d -s 元のROM パッチファイル 出力.nds`
-
-適用後のROMは、エミュレータや実機環境で通常の .nds ファイルとして読み込めます。
+できあがったROMは、エミュレータや実機環境で通常の .nds ファイルとして読み込めます。
 
 ## セーブデータについて
 
