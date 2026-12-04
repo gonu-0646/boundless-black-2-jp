@@ -60,9 +60,6 @@
 
 ## クレジット
 
-- 『ポケットモンスター ブラック2』 © Nintendo・Creatures Inc.・GAME FREAK inc.
 - **Boundless Black 2** © magickappy
   - 公式サイト：https://pokemonboundlessblack2.com/
   - 公式パッチャー：https://magickappy.github.io/boundless-black-2/download
-- 本日本語化パッチはファンメイドの非公式翻訳です。任天堂株式会社・株式会社ポケモン・ゲームフリーク・クリーチャーズ、および Boundless Black 2 の作者とは関係ありません。
-- ROM本体の配布は行っていません。プレイには、ご自身が所有するカートリッジから吸い出したROMをご用意ください。
