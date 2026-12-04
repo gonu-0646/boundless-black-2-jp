@@ -58,3 +58,16 @@ the following open-source components, inlined into index.html.
    was produced with xdelta3 (Apache License 2.0, https://github.com/jmacd/xdelta)
    and contains only differences against the original game data.
    No game ROM data is distributed by this page.
+
+----------------------------------------------------------------
+6. Streaming patch-application layer (this page's own code)
+
+   The window-by-window streaming applier in index.html
+   (applyVcdiffStreaming) was written for this page. It drives the
+   RomPatcher.js core classes listed in section 1 (VCDIFF_Parser,
+   address cache, code table, secondary decompressors) but keeps the
+   source ROM as a File/Blob read via slice(), and accumulates the
+   output as Blob parts, so neither the full ROM nor the full output
+   is ever held in memory. No code from the Boundless Black 2 project
+   itself is used; its official patcher likewise relies on the stock
+   Rom Patcher JS library credited in section 1.
