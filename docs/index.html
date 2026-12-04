@@ -77,8 +77,8 @@
 	<div class="card">
 		<p class="step-label">手順1：本家 v1.0.9 適用済みのROM（.nds）を選択</p>
 		<div id="drop-zone">
-			<input type="file" id="rom-file" accept=".nds">
-			<div>ファイルをここにドラッグ＆ドロップしても選べます</div>
+			<input type="file" id="rom-file" accept=".nds" hidden>
+			<div>ファイルをここにドラッグ＆ドロップしてください</div>
 		</div>
 		<p id="rom-info"></p>
 		<div id="error-box" hidden></div>
@@ -99,7 +99,7 @@
 
 	<h2>注意事項</h2>
 	<ul class="notes">
-		<li><strong>ROM本体のアップロードは行われません。</strong>パッチ処理はすべてお使いのブラウザの中で完結します。</li>
+		<li><strong>ROM本体のアップロードは行われません。</strong></li>
 		<li>パッチ処理はROMを少しずつ読み込みながら行うため、<strong>スマートフォンでも動作するよう軽量化しています</strong>。ただし、機種やブラウザによってはメモリ不足で失敗することがあります。その場合は、他のタブやアプリを閉じてもう一度試すか、PCでお試しください。</li>
 		<li>対応するROMは、本家公式パッチャーで Boundless Black 2 v1.0.9 を適用したもの（ファイルサイズ 536,870,912 バイト／ゲームコード IMWE）です。バニラのROMには直接当てられません。</li>
 		<li>適用には数十秒かかることがあります。処理中はこのタブを閉じないでください。</li>
