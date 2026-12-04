@@ -29,6 +29,16 @@
 
 ## 適用手順
 
+### Webパッチャー（かんたん）
+
+ブラウザだけで適用できます。ツールのインストールは要りません。
+
+- Webパッチャー：https://gonu-0646.github.io/boundless-black-2-jp/
+
+本家 v1.0.9 適用済みのROMを選んで「パッチを適用」を押すだけです。処理はすべてブラウザの中で行われ、ROMがどこかにアップロードされることはありません。512MBのROMを扱うので、スマホではメモリ不足で失敗することがあります。PC推奨です。
+
+### 手動で適用する場合
+
 1. 本家公式パッチャーで、US版ROMに Boundless Black 2 v1.0.9 を適用します。
    - 公式パッチャー：https://magickappy.github.io/boundless-black-2/download
 2. 生成されたROMに、このリポジトリの `boundless-black-2-v1.0.9-jp-v20.xdelta` を適用します。
