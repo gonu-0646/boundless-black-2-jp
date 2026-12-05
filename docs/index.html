@@ -2096,6 +2096,15 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 		if (file) checkFile(file);
 	});
 
+	/* Count successful patch applications for the owner's private stats.
+	   Nothing is displayed on this page. Fire-and-forget: any failure here
+	   (network, API down, blocked) must never affect patching or download. */
+	function countPatchApplied() {
+		try {
+			fetch('https://abacus.jasoncameron.dev/hit/boundless-black-2-jp/patch-applied', { keepalive: true }).catch(function () {});
+		} catch (e) { /* ignore */ }
+	}
+
 	function startDownload(blob) {
 		if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
 		lastObjectUrl = URL.createObjectURL(blob);
@@ -2138,6 +2147,7 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 			setBarProgress(1);
 			startDownload(outBlob);
 			resultBox.hidden = false;
+			countPatchApplied();
 		}).catch(function (err) {
 			showError('エラーが発生しました：' + (err && err.message ? err.message : err) + '\n' + MEMORY_HINT);
 			setStatus('失敗しました。');
