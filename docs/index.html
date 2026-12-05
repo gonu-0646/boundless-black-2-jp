@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pokémon Boundless Black 2 日本語化 Webパッチャー</title>
-<meta name="description" content="Pokémon Boundless Black 2 v1.0.9 の非公式日本語化パッチ（jp-v21）をブラウザ上で適用するためのページです。">
+<meta name="description" content="Pokémon Boundless Black 2 v1.0.9 の非公式日本語化パッチ（jp-v20）をブラウザ上で適用するためのページです。">
 <style>
 	:root { color-scheme: light dark; }
 	* { box-sizing: border-box; }
@@ -70,7 +70,7 @@
 <main>
 	<h1>Pokémon Boundless Black 2 日本語化 Webパッチャー</h1>
 	<p class="lead">
-		本家 <strong>Boundless Black 2 v1.0.9</strong> を適用済みのROMに、日本語化パッチ（jp-v21）を当てるためのページです。
+		本家 <strong>Boundless Black 2 v1.0.9</strong> を適用済みのROMに、日本語化パッチ（jp-v20）を当てるためのページです。
 		パッチは自動で読み込まれます。あとはROMを選んでボタンを押すだけです。
 	</p>
 
@@ -93,7 +93,7 @@
 		</div>
 		<div id="result-box" hidden>
 			<p>完了しました。ダウンロードが始まらない場合は
-			<a id="download-link" href="#" download="bb2-jp-v21.nds">こちら</a> をクリックしてください。</p>
+			<a id="download-link" href="#" download="bb2-jp-v20.nds">こちら</a> をクリックしてください。</p>
 		</div>
 	</div>
 
@@ -103,7 +103,7 @@
 		<li>パッチ処理はROMを少しずつ読み込みながら行うため、<strong>スマートフォンでも動作するよう軽量化しています</strong>。ただし、機種やブラウザによってはメモリ不足で失敗することがあります。その場合は、他のタブやアプリを閉じてもう一度試すか、PCでお試しください。</li>
 		<li>対応するROMは、本家公式パッチャーで Boundless Black 2 v1.0.9 を適用したもの（ファイルサイズ 536,870,912 バイト／ゲームコード IMWE）です。バニラのROMには直接当てられません。</li>
 		<li>適用には数十秒かかることがあります。処理中はこのタブを閉じないでください。</li>
-		<li>セーブデータは本家 v1.0.9 と互換性があります。ダウンロードしたROM（bb2-jp-v21.nds）のファイル名を、お使いのセーブファイル名と揃えてください。念のため移行前にバックアップを取ってください。</li>
+		<li>セーブデータは本家 v1.0.9 と互換性があります。ダウンロードしたROM（bb2-jp-v20.nds）のファイル名を、お使いのセーブファイル名と揃えてください。念のため移行前にバックアップを取ってください。</li>
 	</ul>
 
 </main>
@@ -1995,8 +1995,8 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 	'use strict';
 	var EXPECTED_SIZE = 536870912; /* 512 MB */
 	var EXPECTED_CODE = 'IMWE';
-	var PATCH_FILE = 'boundless-black-2-v1.0.9-jp-v21.xdelta';
-	var OUTPUT_NAME = 'bb2-jp-v21.nds';
+	var PATCH_FILE = 'boundless-black-2-v1.0.9-jp-v20.xdelta';
+	var OUTPUT_NAME = 'bb2-jp-v20.nds';
 	var MEMORY_HINT = 'スマートフォンで失敗する場合は、メモリ不足の可能性があります。他のタブやアプリを閉じてもう一度試すか、PCでお試しください。';
 
 	var fileInput = document.getElementById('rom-file');
