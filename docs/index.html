@@ -54,6 +54,12 @@
 	#elapsed-text { color: #666; font-size: 0.9rem; margin-left: 8px; font-weight: normal; }
 	ul.notes { margin: 8px 0; padding-left: 1.4em; }
 	ul.notes li { margin: 4px 0; }
+	.report-fig { margin: 16px 0; }
+	.report-fig img {
+		max-width: 100%; height: auto; display: block;
+		border: 1px solid #ddd; border-radius: 8px;
+	}
+	.report-fig figcaption { font-size: 0.9rem; color: #555; margin-top: 6px; }
 	footer { margin-top: 36px; font-size: 0.85rem; color: #666; }
 	a { color: #4a7dc9; }
 	@media (prefers-color-scheme: dark) {
@@ -63,6 +69,8 @@
 		#error-box { background: #4a2320; color: #f2b8b2; border-color: #7a3a34; }
 		.bar { background: #444; }
 		footer { color: #999; }
+		.report-fig img { border-color: #444; }
+		.report-fig figcaption { color: #aaa; }
 	}
 </style>
 </head>
@@ -112,6 +120,26 @@
 		<li>適用には数十秒かかることがあります。処理中はこのタブを閉じないでください。</li>
 		<li>セーブデータは本家 v1.0.9 と互換性があります。ダウンロードしたROMのファイル名を、お使いのセーブファイル名と揃えてください。念のため移行前にバックアップを取ってください。</li>
 	</ul>
+
+	<h2>不具合の報告について</h2>
+	<p>
+		遊んでいて「表示がおかしい」「変なところで止まった」みたいなことがあったら、教えてもらえると助かります。
+		内容によっては直せるかもしれないので、気づいたことがあれば気軽に教えてください。
+	</p>
+	<p>
+		報告してもらうときは、その場面の<strong>スクリーンショット</strong>と、<strong>どんな場面でどうなったか</strong>（誰のセリフで、とか、どの画面で、とか）を一緒に送ってもらえると、原因を探しやすいです。
+		連絡は X からお願いします。
+	</p>
+	<p>X：<a href="https://x.com/gonu_0646" target="_blank" rel="noopener">@gonu_0646</a></p>
+	<p>今までに報告をもらって直した例です（どちらも jp-v29 で修正済みです）。こんな感じのスクショがあると、とても助かります。</p>
+	<figure class="report-fig">
+		<img src="img/report-example-overflow.jpg" alt="会話文が右端で切れている場面のスクリーンショット" loading="lazy">
+		<figcaption>会話文が右端で切れていた例</figcaption>
+	</figure>
+	<figure class="report-fig">
+		<img src="img/report-example-double.jpg" alt="ダブルバトルで相手を選ぶ画面が化けている場面のスクリーンショット" loading="lazy">
+		<figcaption>ダブルバトルで相手を選ぶ画面が化けていた例</figcaption>
+	</figure>
 
 </main>
 <noscript><p>このページの利用には JavaScript が必要です。</p></noscript>
