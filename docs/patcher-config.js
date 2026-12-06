@@ -4,6 +4,7 @@
 
    - versions : 本家 v1.0.9 のROMに当てるパッチ（先頭が最新＝既定）
    - updates  : 日本語化済みROMを最新版へ上げる差分パッチ（判別結果 → パッチ）
+   - direct   : 本家を通さず直接当てられるROM（日本版ブラック2）
    - probes   : ROMの種類を見分けるための「固定位置の 32 バイト」
                  kinds に並ぶ全種類で、全プローブが一致した種類だけを採用します。
                  新しい版を足したら clode/tools/make_probes.py で作り直してください。
@@ -31,10 +32,28 @@ window.PATCHER_CONFIG = {
 		v20: { to: 'v36', file: 'boundless-black-2-jp-ver1.1.0-to-ver1.2.0.xdelta', out: 'bb2-jp-ver1.2.0.nds' }
 	},
 
+	/* 本家 v1.0.9 を通さずに、直接 最新版を作れるROM（ゲームコード → パッチ）
+	   probes は固定位置の 32 バイト。全部一致したときだけ当てる（0x13583000 は出回っている不良ダンプと分けるため）。 */
+	direct: {
+		IREJ: {
+			kind: 'b2jp',
+			name: '日本版『ポケットモンスター ブラック2』',
+			to: 'v36',
+			file: 'boundless-black-2-jp-ver1.2.0-from-jp-black2.xdelta',
+			out: 'bb2-jp-ver1.2.0.nds',
+			sizeText: '約73MB',
+			probes: [
+				{ offset: 0x0,        hex: '504f4b454d4f4e20423200004952454a303102000c0000000000000003000100' },
+				{ offset: 0x8000000,  hex: '222126220000000000fc070000e000e480fe8000212622216aa9050000e400ea' },
+				{ offset: 0x13583000, hex: 'c9f4ce8e53594a05aa4f971166ad7ff86f0f261c6b4cfd97a56a4f2b0a5488ba' },
+				{ offset: 0x18000000, hex: 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff' }
+			]
+		}
+	},
+
 	/* 本家以外のROMを選んだときの案内に使うゲームコード */
 	knownCodes: {
 		IREO: 'US版『ポケットモンスター ブラック2』（無改造）',
-		IREJ: '日本版『ポケットモンスター ブラック2』',
 		IRDO: 'US版『ポケットモンスター ホワイト2』',
 		IRDJ: '日本版『ポケットモンスター ホワイト2』'
 	},
