@@ -7,6 +7,7 @@
 <meta name="description" content="Pokémon Boundless Black 2 v1.0.9 の非公式日本語化パッチ（jp-v29／旧版 jp-v20 も選択可）をブラウザ上で適用するためのページです。">
 <style>
 	:root { color-scheme: light dark; }
+	html { scroll-behavior: smooth; }
 	* { box-sizing: border-box; }
 	body {
 		margin: 0; padding: 24px 16px 48px;
@@ -16,7 +17,13 @@
 	main { max-width: 720px; margin: 0 auto; }
 	h1 { font-size: 1.45rem; margin: 0 0 8px; }
 	h2 { font-size: 1.1rem; margin: 28px 0 8px; }
-	.lead { margin: 0 0 20px; }
+	.lead { margin: 0 0 12px; }
+	.lead-nav { margin: 0 0 20px; }
+	.nav-btn {
+		display: inline-block; font-size: 1rem; padding: 10px 22px;
+		background: #4a7dc9; color: #fff; border-radius: 8px; text-decoration: none;
+	}
+	#bug-report { scroll-margin-top: 16px; }
 	.card {
 		background: #fff; border: 1px solid #ddd; border-radius: 10px;
 		padding: 20px; margin: 16px 0;
@@ -81,6 +88,9 @@
 		本家 <strong>Boundless Black 2 v1.0.9</strong> を適用済みのROMに、日本語化パッチ（jp-v29）を当てるためのページです。旧版（jp-v20）も手順2で選べます。
 		パッチは自動で読み込まれます。あとはROMを選んでボタンを押すだけです。
 	</p>
+	<p class="lead-nav">
+		<a class="nav-btn" href="#bug-report">不具合の報告</a>
+	</p>
 
 	<div class="card">
 		<p class="step-label">手順1：本家 v1.0.9 適用済みのROM（.nds）を選択</p>
@@ -121,7 +131,7 @@
 		<li>セーブデータは本家 v1.0.9 と互換性があります。ダウンロードしたROMのファイル名を、お使いのセーブファイル名と揃えてください。念のため移行前にバックアップを取ってください。</li>
 	</ul>
 
-	<h2>不具合の報告について</h2>
+	<h2 id="bug-report">不具合の報告について</h2>
 	<p>
 		遊んでいて「表示がおかしい」「変なところで止まった」みたいなことがあったら、教えてもらえると助かります。
 		内容によっては直せるかもしれないので、気づいたことがあれば気軽に教えてください。
