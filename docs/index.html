@@ -5,133 +5,405 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pokémon Boundless Black 2 日本語化 Webパッチャー</title>
 <meta name="description" content="Pokémon Boundless Black 2 v1.0.9 の非公式日本語化パッチ（jp-v29／旧版 jp-v20 も選択可）をブラウザ上で適用するためのページです。">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boundless Black 2 日本語化">
+<meta property="og:title" content="Pokémon Boundless Black 2 日本語化 Webパッチャー">
+<meta property="og:description" content="本家 v1.0.9 のROMを選んでボタンを押すだけ。ROMはアップロードされず、ブラウザの中で日本語化パッチを当てられます。">
+<meta property="og:url" content="https://gonu-0646.github.io/boundless-black-2-jp/">
+<meta property="og:image" content="https://gonu-0646.github.io/boundless-black-2-jp/img/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gonu-0646.github.io/boundless-black-2-jp/img/ogp.png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>
-	:root { color-scheme: light dark; }
+	:root {
+		color-scheme: light dark;
+		--bg: #eef1f6; --surface: #ffffff; --surface-2: #f4f6fa; --text: #18202d; --muted: #5a6476;
+		--border: #d8dee8; --accent: #2563c9; --accent-hover: #1d50a6; --accent-soft: #e7eefb; --on-accent: #fff;
+		--ok: #18794a; --ok-soft: #e4f4ea; --ok-border: #b5dfc5;
+		--info: #1f5fb8; --info-soft: #e7effb; --info-border: #bcd1f0;
+		--muted-soft: #eef0f4; --muted-border: #d3d8e1;
+		--danger: #b42318; --danger-soft: #fdecea; --danger-border: #f0c4c0;
+		--warn: #9a5b00; --warn-soft: #fff4dc; --warn-border: #f1d79c;
+		--shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 16px rgba(16, 24, 40, .06);
+		--radius: 14px;
+	}
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--bg: #0b0f16; --surface: #141a24; --surface-2: #1b2230; --text: #e8edf4; --muted: #9ba6b8;
+			--border: #273042; --accent: #4f8ff7; --accent-hover: #74a6fa; --accent-soft: #15233b; --on-accent: #fff;
+			--ok: #5fd197; --ok-soft: #10281d; --ok-border: #1f4d36;
+			--info: #7fb0ff; --info-soft: #13223a; --info-border: #24426e;
+			--muted-soft: #1b2230; --muted-border: #2f3a4d;
+			--danger: #ff9a90; --danger-soft: #34171a; --danger-border: #6a2b2b;
+			--warn: #ffc966; --warn-soft: #2e2410; --warn-border: #5c4718;
+			--shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px rgba(0, 0, 0, .25);
+		}
+	}
 	html { scroll-behavior: smooth; }
 	* { box-sizing: border-box; }
 	body {
-		margin: 0; padding: 24px 16px 48px;
-		font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
-		line-height: 1.7; background: #f6f6f4; color: #222;
+		margin: 0; padding: 0 0 56px;
+		font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+		line-height: 1.75; background: var(--bg); color: var(--text);
+		-webkit-text-size-adjust: 100%;
 	}
-	main { max-width: 720px; margin: 0 auto; }
-	h1 { font-size: 1.45rem; margin: 0 0 8px; }
-	h2 { font-size: 1.1rem; margin: 28px 0 8px; }
-	.lead { margin: 0 0 12px; }
-	.lead-nav { margin: 0 0 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+	a { color: var(--accent); }
+	a:hover { color: var(--accent-hover); }
+	:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+	.sr-only {
+		position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+		overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+	}
+	.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+	/* ---- ヘッダー ---- */
+	.hero {
+		background:
+			radial-gradient(1200px 300px at 85% -40%, rgba(79, 143, 247, .35), transparent 60%),
+			linear-gradient(160deg, #05070c 0%, #0b1220 55%, #10203d 100%);
+		color: #eef3fb; padding: 36px 0 30px; margin-bottom: 8px;
+		border-bottom: 1px solid #1d2a44;
+	}
+	.hero .eyebrow {
+		display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px;
+		font-size: .8rem; letter-spacing: .04em; color: #a9c4f5;
+	}
+	.badge {
+		display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700;
+		background: rgba(79, 143, 247, .18); color: #cfe0ff; border: 1px solid rgba(127, 176, 255, .45);
+	}
+	.hero h1 { font-size: clamp(1.35rem, 4.6vw, 1.9rem); line-height: 1.35; margin: 0 0 12px; }
+	.hero h1 small { display: block; font-size: .62em; font-weight: 600; color: #a9c4f5; margin-top: 4px; }
+	.hero .lead { margin: 0 0 18px; color: #d3def0; font-size: .97rem; }
+	.hero .lead strong { color: #fff; }
+	.lead-nav {
+		display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+		margin: 0; padding: 0; list-style: none; max-width: 620px;
+	}
 	.nav-btn {
-		display: inline-block; font-size: 1rem; padding: 10px 22px;
-		background: #4a7dc9; color: #fff; border-radius: 8px; text-decoration: none;
+		display: flex; align-items: center; justify-content: center; gap: 8px; height: 100%;
+		font-size: 1.02rem; font-weight: 800; padding: 13px 14px; border-radius: 12px; text-decoration: none;
+		background: #ffffff; color: #0b1220; border: 2px solid #ffffff;
+		box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+		transition: transform .1s ease, box-shadow .15s ease, background .15s ease;
 	}
-	#bug-report { scroll-margin-top: 16px; }
+	.nav-btn:hover { color: #0b1220; background: #e6eefb; border-color: #e6eefb; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+	.nav-btn svg { width: 20px; height: 20px; flex: none; }
+	.nav-btn.report {
+		background: #ffb020; border-color: #ffd06b; color: #1a1200;
+		box-shadow: 0 4px 18px rgba(255, 176, 32, .45);
+	}
+	.nav-btn.report:hover { background: #ffc24d; border-color: #ffe09a; color: #1a1200; box-shadow: 0 6px 22px rgba(255, 176, 32, .6); }
+
+	/* ---- 報告ボタン（不具合の報告セクション） ---- */
+	.report-cta {
+		display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 16px 0;
+	}
+	.report-cta p { margin: 0; flex: 1 1 260px; font-weight: 700; }
+	.report-cta .btn { width: auto; flex: 0 0 auto; background: #ffb020; color: #1a1200; font-size: 1rem; padding: 12px 22px; }
+	.report-cta .btn:hover { background: #ffc24d; color: #1a1200; }
+
+	/* ---- ステップ表示 ---- */
+	.stepper {
+		display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+		list-style: none; margin: 20px 0 4px; padding: 0; counter-reset: step;
+	}
+	.stepper li {
+		display: flex; align-items: center; gap: 8px; min-width: 0;
+		padding: 8px 10px; border-radius: 10px; font-size: .86rem; font-weight: 600; color: var(--muted);
+		background: var(--surface); border: 1px solid var(--border);
+	}
+	.stepper .num {
+		flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+		font-size: .8rem; background: var(--muted-soft); color: var(--muted); border: 1px solid var(--muted-border);
+	}
+	.stepper .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.stepper li.active { color: var(--text); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+	.stepper li.active .num { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+	.stepper li.done { color: var(--ok); }
+	.stepper li.done .num { background: var(--ok); color: #fff; border-color: var(--ok); font-size: 0; }
+	.stepper li.done .num::after { content: "✓"; font-size: .85rem; }
+
+	/* ---- カード ---- */
 	.card {
-		background: #fff; border: 1px solid #ddd; border-radius: 10px;
-		padding: 20px; margin: 16px 0;
+		background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+		padding: 20px; margin: 14px 0; box-shadow: var(--shadow);
 	}
-	.step-label { font-weight: bold; margin: 0 0 8px; }
+	.card-title { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; font-size: 1.05rem; }
+	.card-title .step-no { color: var(--accent); font-size: .85rem; font-weight: 700; white-space: nowrap; }
+	.card-sub { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
+
+	/* ---- ROM選択 ---- */
 	#drop-zone {
-		border: 2px dashed #bbb; border-radius: 8px; padding: 18px;
-		text-align: center; color: #555;
+		display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+		min-height: 150px; padding: 22px 16px; text-align: center; cursor: pointer;
+		border: 2px dashed var(--muted-border); border-radius: 12px; background: var(--surface-2); color: var(--muted);
+		transition: border-color .15s ease, background .15s ease, color .15s ease;
 	}
-	#drop-zone.dragover { border-color: #4a7dc9; color: #4a7dc9; }
-	#rom-info { margin: 10px 0 0; font-size: 0.92rem; color: #2e7d32; min-height: 1.4em; }
-	#error-box {
-		margin: 12px 0 0; padding: 10px 12px; border-radius: 6px;
-		background: #fdecea; color: #a12622; border: 1px solid #f0c4c0;
-		font-size: 0.92rem; white-space: pre-wrap;
+	#drop-zone:hover, #drop-zone.dragover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+	#drop-zone.disabled { cursor: not-allowed; opacity: .6; }
+	#drop-zone .dz-icon { width: 40px; height: 40px; color: var(--accent); }
+	#drop-zone .dz-main { font-weight: 700; color: var(--text); font-size: 1.02rem; }
+	#drop-zone .dz-sub { font-size: .88rem; }
+	#drop-zone .dz-file { font-size: .9rem; color: var(--text); word-break: break-all; }
+	#rom-file:focus-visible + #drop-zone { outline: 3px solid var(--accent); outline-offset: 2px; }
+	.trust {
+		display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; font-size: .86rem; color: var(--muted);
 	}
-	button {
-		font-size: 1.05rem; padding: 12px 28px; border: none; border-radius: 8px;
-		background: #4a7dc9; color: #fff; cursor: pointer;
+	.trust svg { width: 16px; height: 16px; flex: none; margin-top: 4px; color: var(--ok); }
+
+	/* ---- 判別結果・確認結果 ---- */
+	.status {
+		display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 0; padding: 12px 14px;
+		border-radius: 10px; border: 1px solid; font-size: .93rem;
 	}
-	button:disabled { background: #aaa; cursor: not-allowed; }
-	.bar {
-		height: 10px; background: #e3e3e3; border-radius: 5px; overflow: hidden; margin-top: 10px;
+	.status[hidden] { display: none; }
+	.status .s-icon { flex: none; width: 22px; height: 22px; margin-top: 2px; }
+	.status .s-title { margin: 0; font-weight: 700; }
+	.status .s-body { margin: 2px 0 0; white-space: pre-wrap; word-break: break-word; }
+	.status .s-body a { font-weight: 700; }
+	.status.ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+	.status.info { background: var(--info-soft); border-color: var(--info-border); color: var(--info); }
+	.status.muted { background: var(--muted-soft); border-color: var(--muted-border); color: var(--text); }
+	.status.error { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+	.status.warn { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+	.status.loading { background: var(--surface-2); border-color: var(--border); color: var(--muted); }
+	.status .s-body, .status .s-title { color: inherit; }
+	.status.ok .s-body, .status.info .s-body, .status.muted .s-body { color: var(--text); }
+
+	/* ---- バージョン選択・ボタン ---- */
+	.field { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 16px; }
+	.field label { font-weight: 600; font-size: .95rem; }
+	.select-wrap { position: relative; }
+	.select-wrap::after {
+		content: ""; position: absolute; right: 14px; top: 50%; width: 8px; height: 8px; pointer-events: none;
+		border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg);
 	}
+	select {
+		appearance: none; -webkit-appearance: none; font: inherit; font-size: .95rem;
+		padding: 8px 40px 8px 14px; border-radius: 10px; min-width: 200px;
+		background: var(--surface-2); color: var(--text); border: 1px solid var(--border); cursor: pointer;
+	}
+	select:disabled { opacity: .55; cursor: not-allowed; }
+	.field-note { width: 100%; margin: 0; font-size: .86rem; color: var(--info); }
+	.field-note[hidden] { display: none; }
+	.btn {
+		display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+		font: inherit; font-size: 1.08rem; font-weight: 700; padding: 14px 24px; border: none; border-radius: 12px;
+		background: var(--accent); color: var(--on-accent); cursor: pointer; text-decoration: none;
+		transition: background .15s ease, transform .05s ease;
+	}
+	.btn:hover { background: var(--accent-hover); color: var(--on-accent); }
+	.btn:active { transform: translateY(1px); }
+	.btn:disabled { background: var(--muted-border); color: var(--muted); cursor: not-allowed; transform: none; }
+	.btn svg { width: 20px; height: 20px; flex: none; }
+	.btn.success { background: var(--ok); }
+	.btn.success:hover { filter: brightness(1.08); background: var(--ok); }
+	@media (prefers-color-scheme: dark) { .btn.success { color: #08130d; } }
+
+	/* ---- 進行状況 ---- */
+	#progress-box { margin-top: 16px; }
+	#progress-box[hidden] { display: none; }
+	.progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+	#status-text { margin: 0; font-weight: 700; font-size: .95rem; }
+	#percent-text { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); }
+	#elapsed-text { margin: 4px 0 0; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.4em; }
+	.bar { height: 10px; background: var(--muted-soft); border-radius: 999px; overflow: hidden; margin-top: 8px; }
 	.bar-fill {
-		height: 100%; width: 0; background: #4a7dc9; border-radius: 5px;
-		transition: width 0.2s ease;
+		height: 100%; width: 0; border-radius: 999px; transition: width .25s ease;
+		background: linear-gradient(90deg, var(--accent), #7fb0ff);
 	}
-	.bar-fill.indeterminate {
-		width: 40%; transition: none;
-		animation: slide 1.2s ease-in-out infinite alternate;
+	.bar-fill.indeterminate { width: 35%; transition: none; animation: slide 1.2s ease-in-out infinite alternate; }
+	@keyframes slide { from { margin-left: 0; } to { margin-left: 65%; } }
+	@media (prefers-reduced-motion: reduce) { .bar-fill.indeterminate { animation: none; width: 100%; opacity: .5; } }
+
+	/* ---- 完了 ---- */
+	#result-box[hidden] { display: none; }
+	.result-head { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 1.1rem; font-weight: 700; color: var(--ok); }
+	.result-head svg { width: 26px; height: 26px; flex: none; }
+	.dl-meta { margin: 8px 0 0; font-size: .86rem; color: var(--muted); text-align: center; }
+	.next-steps { margin: 16px 0 0; padding: 14px 16px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
+	.next-steps p { margin: 0 0 6px; font-weight: 700; font-size: .93rem; }
+	.next-steps ol { margin: 0; padding-left: 1.4em; font-size: .92rem; }
+	.next-steps li { margin: 4px 0; }
+	code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; padding: 1px 6px; border-radius: 6px; background: var(--muted-soft); border: 1px solid var(--border); white-space: nowrap; }
+
+	/* ---- 折りたたみ（注意事項・よくある質問） ---- */
+	h2 { font-size: 1.15rem; margin: 34px 0 10px; scroll-margin-top: 16px; }
+	details.acc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin: 8px 0; }
+	details.acc > summary {
+		list-style: none; cursor: pointer; padding: 12px 44px 12px 16px; font-weight: 700; position: relative; border-radius: 12px;
 	}
-	@keyframes slide { from { margin-left: 0; } to { margin-left: 60%; } }
-	#status-text { margin: 12px 0 0; font-weight: bold; }
-	#elapsed-text { color: #666; font-size: 0.9rem; margin-left: 8px; font-weight: normal; }
-	ul.notes { margin: 8px 0; padding-left: 1.4em; }
-	ul.notes li { margin: 4px 0; }
+	details.acc > summary::-webkit-details-marker { display: none; }
+	details.acc > summary::after {
+		content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px;
+		border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+		transform: translateY(-70%) rotate(45deg); transition: transform .15s ease;
+	}
+	details.acc[open] > summary::after { transform: translateY(-30%) rotate(-135deg); }
+	details.acc > summary:hover { background: var(--surface-2); }
+	details.acc .acc-body { padding: 0 16px 14px; font-size: .94rem; }
+	details.acc .acc-body p { margin: 0 0 8px; }
+	details.acc .acc-body p:last-child { margin-bottom: 0; }
+	ul.notes { margin: 0; padding-left: 1.3em; }
+	ul.notes li { margin: 6px 0; }
+	.faq summary .q { color: var(--accent); margin-right: 6px; }
+
+	/* ---- 不具合の報告 ---- */
 	.report-fig { margin: 16px 0; }
-	.report-fig img {
-		max-width: 100%; height: auto; display: block;
-		border: 1px solid #ddd; border-radius: 8px;
-	}
-	.report-fig figcaption { font-size: 0.9rem; color: #555; margin-top: 6px; }
-	footer { margin-top: 36px; font-size: 0.85rem; color: #666; }
-	a { color: #4a7dc9; }
-	@media (prefers-color-scheme: dark) {
-		body { background: #1c1c1e; color: #eee; }
-		.card { background: #2a2a2d; border-color: #444; }
-		#drop-zone { color: #aaa; border-color: #555; }
-		#error-box { background: #4a2320; color: #f2b8b2; border-color: #7a3a34; }
-		.bar { background: #444; }
-		footer { color: #999; }
-		.report-fig img { border-color: #444; }
-		.report-fig figcaption { color: #aaa; }
+	.report-fig img { max-width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 10px; }
+	.report-fig figcaption { font-size: .88rem; color: var(--muted); margin-top: 6px; }
+
+	footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .84rem; color: var(--muted); }
+	footer p { margin: 0 0 6px; }
+
+	@media (max-width: 520px) {
+		.hero { padding: 26px 0 22px; }
+		.card { padding: 16px; }
+		.stepper li { flex-direction: column; gap: 4px; padding: 8px 4px; font-size: .78rem; text-align: center; }
+		.stepper .label { white-space: normal; }
+		.lead-nav { gap: 8px; }
+		.nav-btn { flex-direction: column; gap: 4px; padding: 10px 4px; font-size: .88rem; }
 	}
 </style>
 </head>
 <body>
-<main>
-	<h1>Pokémon Boundless Black 2 日本語化 Webパッチャー</h1>
-	<p class="lead">
-		本家 <strong>Boundless Black 2 v1.0.9</strong> を適用済みのROMに、日本語化パッチ（jp-v29）を当てるためのページです。旧版（jp-v20）も手順2で選べます。
-		パッチは自動で読み込まれます。あとはROMを選んでボタンを押すだけです。jp-v20 適用済みのROMを選んだ場合は、自動で判別されて jp-v29 へのアップデートパッチが当たります。
-	</p>
-	<p class="lead-nav">
-		<a class="nav-btn" href="https://github.com/gonu-0646/boundless-black-2-jp" target="_blank" rel="noopener">手順</a>
-		<a class="nav-btn" href="#bug-report">不具合の報告</a>
-	</p>
-
-	<div class="card">
-		<p class="step-label">手順1：ROM（.nds）を選択（本家 v1.0.9 適用済み、または jp-v20 適用済み）</p>
-		<div id="drop-zone">
-			<input type="file" id="rom-file" accept=".nds">
-			<div>ファイルをここにドラッグ＆ドロップ</div>
-		</div>
-		<p id="rom-info"></p>
-		<div id="error-box" hidden></div>
-	</div>
-
-	<div class="card">
-		<p class="step-label">手順2：パッチを適用</p>
-		<p>
-			<label for="patch-version">日本語化バージョン：</label>
-			<select id="patch-version">
-				<option value="v29" selected>jp-v29（最新）</option>
-				<option value="v20">jp-v20（旧版）</option>
-			</select>
+<header class="hero">
+	<div class="wrap">
+		<p class="eyebrow"><span class="badge">最新 jp-v29</span><span>本家 v1.0.9 対応・非公式</span></p>
+		<h1>Pokémon Boundless Black 2<small>日本語化 Webパッチャー</small></h1>
+		<p class="lead">
+			本家 <strong>Boundless Black 2 v1.0.9</strong> のROMに、日本語化パッチを当てるためのページです。ROMを選んでボタンを押すだけで、日本語で遊べるROMができあがります。<br>日本語化の旧バージョンのROMを持っている人は、そのROMファイルを入れてくれれば最新の jp-v29 にアップデートできます。
 		</p>
-		<button type="button" id="apply-btn" disabled>パッチを適用</button>
-		<div id="progress-box" hidden>
-			<p id="status-text">処理中です…<span id="elapsed-text"></span></p>
-			<div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
-		</div>
-		<div id="result-box" hidden>
-			<p>完了しました。ダウンロードが始まらない場合は
-			<a id="download-link" href="#" download="bb2-jp-v29.nds">こちら</a> をクリックしてください。</p>
-		</div>
+		<ul class="lead-nav">
+			<li><a class="nav-btn" href="https://github.com/gonu-0646/boundless-black-2-jp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>手順</a></li>
+			<li><a class="nav-btn" href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>よくある質問</a></li>
+			<li><a class="nav-btn report" href="#bug-report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>不具合の報告</a></li>
+		</ul>
 	</div>
+</header>
 
-	<h2>注意事項</h2>
-	<ul class="notes">
-		<li><strong>ROM本体のアップロードは行われません。</strong>パッチ処理はすべてお使いのブラウザの中で完結します。</li>
-		<li>パッチ処理はROMを少しずつ読み込みながら行うため、<strong>スマートフォンでも動作するよう軽量化しています</strong>。ただし、機種やブラウザによってはメモリ不足で失敗することがあります。その場合は、他のタブやアプリを閉じてもう一度試すか、PCでお試しください。</li>
-		<li>対応するROMは、本家公式パッチャーで Boundless Black 2 v1.0.9 を適用したもの（ファイルサイズ 536,870,912 バイト／ゲームコード IMWE）です。バニラのROMには直接当てられません。</li>
-		<li>jp-v20 適用済みのROMを選ぶと、自動で判別されて jp-v29 へのアップデートパッチが当たります。jp-v29 適用済みのROMは、そのままお使いください（パッチを当てる必要はありません）。</li>
-		<li>適用には数十秒かかることがあります。処理中はこのタブを閉じないでください。</li>
-		<li>セーブデータは本家 v1.0.9 と互換性があります。ダウンロードしたROMのファイル名を、お使いのセーブファイル名と揃えてください。念のため移行前にバックアップを取ってください。</li>
-	</ul>
+<main class="wrap">
+	<ol class="stepper" id="stepper" aria-label="進み具合">
+		<li data-step="1" class="active"><span class="num">1</span><span class="label">ROMを選ぶ</span></li>
+		<li data-step="2"><span class="num">2</span><span class="label">パッチを当てる</span></li>
+		<li data-step="3"><span class="num">3</span><span class="label">ダウンロード</span></li>
+	</ol>
+
+	<section class="card" aria-labelledby="step1-title">
+		<h2 class="card-title" id="step1-title" style="margin-top:0"><span class="step-no">手順1</span>ROM（.nds）を選択</h2>
+		<p class="card-sub">本家 v1.0.9 適用済み、または jp-v20 適用済みのROM</p>
+		<input type="file" id="rom-file" class="sr-only" accept=".nds">
+		<label id="drop-zone" for="rom-file">
+			<svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+			<span class="dz-main" id="dz-main">ここを押してROMを選ぶ</span>
+			<span class="dz-sub">またはファイルをここにドラッグ＆ドロップ</span>
+			<span class="dz-file" id="dz-file" hidden></span>
+		</label>
+		<p class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span><strong>ROM本体のアップロードは行われません。</strong>パッチ処理はすべてお使いのブラウザの中で完結します。</span></p>
+		<div id="rom-status" class="status" role="status" aria-live="polite" hidden></div>
+	</section>
+
+	<section class="card" aria-labelledby="step2-title">
+		<h2 class="card-title" id="step2-title" style="margin-top:0"><span class="step-no">手順2</span>パッチを適用</h2>
+		<p class="card-sub">適用には数十秒かかることがあります。処理中はこのタブを閉じないでください。</p>
+		<div class="field">
+			<label for="patch-version">日本語化バージョン</label>
+			<span class="select-wrap"><select id="patch-version"></select></span>
+			<p class="field-note" id="version-note" hidden></p>
+		</div>
+		<button type="button" class="btn" id="apply-btn" disabled>
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
+			<span id="apply-label">パッチを適用</span>
+		</button>
+		<div id="progress-box" hidden>
+			<div class="progress-head"><p id="status-text" role="status" aria-live="polite">処理中です…</p><span id="percent-text"></span></div>
+			<div class="bar" aria-hidden="true"><div class="bar-fill" id="bar-fill"></div></div>
+			<p id="elapsed-text"></p>
+		</div>
+		<div id="error-box" class="status error" role="alert" hidden></div>
+	</section>
+
+	<section class="card" id="result-box" aria-labelledby="step3-title" hidden>
+		<h2 class="result-head" id="step3-title" style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>完了しました</h2>
+		<a id="download-link" class="btn success" href="#" download="bb2-jp-v29.nds">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+			<span id="download-label">bb2-jp-v29.nds をダウンロード</span>
+		</a>
+		<p class="dl-meta" id="download-meta">ダウンロードが自動で始まらない場合は、上のボタンを押してください。</p>
+		<div id="verify-status" class="status" role="status" aria-live="polite" hidden></div>
+		<div class="next-steps">
+			<p>このあとやること</p>
+			<ol>
+				<li>ROMのファイル名を、お使いのセーブファイル名と揃えてください（例：ROMが <code id="ex-rom">bb2-jp-v29.nds</code> ならセーブは <code id="ex-sav">bb2-jp-v29.sav</code>／環境によって拡張子は異なります）。</li>
+				<li>念のため、移行前にセーブデータのバックアップを取ってください。</li>
+				<li>起動しないときは、下の<a href="#faq">よくある質問</a>を見てみてください。</li>
+				<li>遊んでいて表示がおかしいところを見つけたら、<a href="#bug-report">不具合の報告</a>から教えてもらえると助かります。</li>
+			</ol>
+		</div>
+	</section>
+
+	<h2 id="notes">注意事項</h2>
+	<details class="acc">
+		<summary>はじめに読んでください（6項目）</summary>
+		<div class="acc-body">
+			<ul class="notes">
+				<li><strong>ROM本体のアップロードは行われません。</strong>パッチ処理はすべてお使いのブラウザの中で完結します。</li>
+				<li>パッチ処理はROMを少しずつ読み込みながら行うため、<strong>スマートフォンでも動作するよう軽量化しています</strong>。ただし、機種やブラウザによってはメモリ不足で失敗することがあります。その場合は、他のタブやアプリを閉じてもう一度試すか、PCでお試しください。</li>
+				<li>対応するROMは、本家公式パッチャーで Boundless Black 2 v1.0.9 を適用したもの（ファイルサイズ 536,870,912 バイト／ゲームコード IMWE）です。バニラのROMには直接当てられません。</li>
+				<li>jp-v20 適用済みのROMを選ぶと、自動で判別されて jp-v29 へのアップデートパッチが当たります。jp-v29 適用済みのROMは、そのままお使いください（パッチを当てる必要はありません）。</li>
+				<li>適用には数十秒かかることがあります。処理中はこのタブを閉じないでください。</li>
+				<li>セーブデータは本家 v1.0.9 と互換性があります。ダウンロードしたROMのファイル名を、お使いのセーブファイル名と揃えてください。念のため移行前にバックアップを取ってください。</li>
+			</ul>
+		</div>
+	</details>
+
+	<h2 id="faq">よくある質問</h2>
+	<div class="faq">
+		<details class="acc">
+			<summary><span class="q">Q.</span>起動すると真っ白な画面のままです</summary>
+			<div class="acc-body">
+				<p>エミュレーターとの相性が悪いのかもしれません。Manic EMU や、PC の melonDS で試してみてください。</p>
+			</div>
+		</details>
+		<details class="acc">
+			<summary><span class="q">Q.</span>「バニラのROMには直接当てられません」と出ます</summary>
+			<div class="acc-body">
+				<p>このパッチは、本家 Boundless Black 2 v1.0.9 を当てたあとのROM用です。</p>
+				<p>先に<a href="https://magickappy.github.io/boundless-black-2/download" target="_blank" rel="noopener">本家公式パッチャー</a>で、吸い出したUS版ROM（CRC32 が D4427FD1 のもの）から v1.0.9 のROMを作ってから、ここに入れてください。</p>
+			</div>
+		</details>
+		<details class="acc">
+			<summary><span class="q">Q.</span>「このROMには対応していません」と出ます</summary>
+			<div class="acc-body">
+				<p>本家の v1.0.8 など、v1.0.9 以外のバージョンで作ったROMだとこうなります。本家公式パッチャーで v1.0.9 のROMを作り直してから試してみてください。</p>
+			</div>
+		</details>
+		<details class="acc">
+			<summary><span class="q">Q.</span>前のセーブデータで続きから遊べますか？</summary>
+			<div class="acc-body">
+				<p>遊べます。本家 v1.0.9・jp-v20・jp-v29 のセーブはそのまま使えます。ROMのファイル名をセーブファイル名と揃えてください。念のため、移す前にバックアップを取っておくと安心です。</p>
+				<p>ただ、英語版のときに捕まえたポケモンの名前は、英語のまま残ります。</p>
+			</div>
+		</details>
+		<details class="acc">
+			<summary><span class="q">Q.</span>スマホで途中で止まる・失敗します</summary>
+			<div class="acc-body">
+				<p>512MBのROMを扱うので、機種によってはメモリが足りなくなることがあります。他のタブやアプリを閉じてもう一度試すか、PCで試してみてください。</p>
+			</div>
+		</details>
+		<details class="acc">
+			<summary><span class="q">Q.</span>英語のまま残っているところがあります</summary>
+			<div class="acc-body">
+				<p>かんたん会話の単語リストと、スタッフクレジットは英語のままです。それ以外で英語が残っているところを見つけたら、教えてもらえると助かります。</p>
+			</div>
+		</details>
+	</div>
 
 	<h2 id="bug-report">不具合の報告について</h2>
 	<p>
@@ -142,7 +414,9 @@
 		報告してもらうときは、その場面の<strong>スクリーンショット</strong>と、<strong>どんな場面でどうなったか</strong>（誰のセリフで、とか、どの画面で、とか）を一緒に送ってもらえると、原因を探しやすいです。
 		連絡は X からお願いします。
 	</p>
-	<p>X：<a href="https://x.com/gonu_0646" target="_blank" rel="noopener">@gonu_0646</a></p>
+	<div class="report-cta">
+		<a class="btn" href="https://x.com/gonu_0646" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>X で報告する</a>
+	</div>
 	<p>今までに報告をもらって直した例です（どちらも jp-v29 で修正済みです）。こんな感じのスクショがあると、とても助かります。</p>
 	<figure class="report-fig">
 		<img src="img/report-example-overflow.jpg" alt="会話文が右端で切れている場面のスクリーンショット" loading="lazy">
@@ -153,8 +427,11 @@
 		<figcaption>ダブルバトルで相手を選ぶ画面が化けていた例</figcaption>
 	</figure>
 
+	<footer>
+		<p>Pokémon Boundless Black 2 は magickappy 氏が制作した改造ROMです（<a href="https://pokemonboundlessblack2.com/" target="_blank" rel="noopener">公式サイト</a>／<a href="https://magickappy.github.io/boundless-black-2/download" target="_blank" rel="noopener">公式パッチャー</a>）。この日本語化パッチは非公式のファンメイドです。</p>	</footer>
 </main>
-<noscript><p>このページの利用には JavaScript が必要です。</p></noscript>
+<noscript><p class="wrap">このページの利用には JavaScript が必要です。</p></noscript>
+<script src="patcher-config.js"></script>
 
 <script>
 /* ===== RomPatcher.js engine (BinFile + VCDIFF/xdelta decoder) — MIT License, see NOTICE ===== */
@@ -2037,55 +2314,26 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 }
 
 /* ===== ROM kind detection (this page's own code) =====
-   Tells apart the plain hack v1.0.9 ROM ('base'), a jp-v20 ROM ('v20') and
-   a jp-v29 ROM ('v29') by comparing six 32-byte probes at fixed offsets
-   (192 bytes read in total, via Blob.slice), so it stays cheap on phones —
-   no whole-file hashing. The offsets/bytes were measured from the three
-   real ROMs: at the first five probe offsets the three ROMs all hold
-   different bytes; the sixth sits in the bottom-screen window-frame maps
-   that were the only change after jp-v28 (base and v20 share the same
-   bytes there, v29 differs), so an unpublished v28 ROM is not mistaken
-   for v29. A kind is only accepted when all six probes match it.
-   Returns a Promise of 'base' | 'v20' | 'v29' | 'unknown'. */
-var ROM_PROBES = [
-	{ offset: 0x3644ec,
-		base: 'ac29ab04005a510638698006003af70640c3cd09002a8106fc43810600448106',
-		v20:  '00788d04005a510620246d06003af70640c3cd09002a8106fc43810600448106',
-		v29:  '34778d04f0788d04505ba904003af70640c3cd09002a8106fc43810600448106' },
-	{ offset: 0x44f8608,
-		base: 'aca35b0010000300425441468c0f0000f001000000000000ac0d0000ac0d0000',
-		v20:  '00f23d0010000300425441468c0f0000f001000000000000d0090000d0090000',
-		v29:  '34f13d0010000300425441468c0f0000f001000000000000d0090000d0090000' },
-	{ offset: 0x6515a08,
-		base: '380f2f001000030042544146741d0000ad030000000000009000000090000000',
-		v20:  '20ca1b001000030042544146741d0000ad030000000000005a0000005c000000',
-		v29:  '30ca1b001000030042544146741d0000ad030000000000005a0000005c000000' },
-	{ offset: 0xbced1a5,
-		base: '8888888988ffff8988efee8988ef888988ffef00000000000000009999999988',
-		v20:  'f8ffef89f8ffef89e8eeef898888ef898888ef00000000000000009999999988',
-		v29:  '89888800f9ffff00e9eefe008988f8008988f800000000000000009999999988' },
-	{ offset: 0x10a744a1,
-		base: '8888888988ffff8988efee8988ef888988ffef00000000000000009999999988',
-		v20:  'f8ffef89f8ffef89e8eeef898888ef898888ef00000000000000009999999988',
-		v29:  '89888800f9ffff00e9eefe008988f8008988f800000000000000009999999988' },
-	{ offset: 0x64722a0,
-		base: '0000000000000000000000000000146115611661166116611661166116611565',
-		v20:  '0000000000000000000000000000146115611661166116611661166116611565',
-		v29:  '0000000000000000000000000000c661c761c861c861c861c861c861c861c765' }
-];
+   Tells ROM kinds apart (patcher-config.js: kinds / probes) by comparing
+   32-byte probes at fixed offsets via Blob.slice, so it stays cheap on
+   phones — no whole-file hashing. A kind is only accepted when every probe
+   matches it. Returns a Promise of one of cfg.kinds, or 'unknown'. */
+var ROM_PROBES = null;
 function romProbeBytes(hex) {
 	var a = new Uint8Array(hex.length / 2);
 	for (var i = 0; i < a.length; i++) a[i] = parseInt(hex.substr(i * 2, 2), 16);
 	return a;
 }
-ROM_PROBES.forEach(function (p) {
-	p.base = romProbeBytes(p.base);
-	p.v20 = romProbeBytes(p.v20);
-	p.v29 = romProbeBytes(p.v29);
-});
-async function detectRomKind(romBlob) {
-	var kinds = ['base', 'v20', 'v29'];
-	var matched = { base: 0, v20: 0, v29: 0 };
+function prepareRomProbes(cfg) {
+	ROM_PROBES = cfg.probes.map(function (p) {
+		var q = { offset: p.offset };
+		cfg.kinds.forEach(function (k) { q[k] = romProbeBytes(p[k]); });
+		return q;
+	});
+}
+async function detectRomKind(romBlob, kinds) {
+	var matched = {};
+	kinds.forEach(function (k) { matched[k] = 0; });
 	for (var i = 0; i < ROM_PROBES.length; i++) {
 		var probe = ROM_PROBES[i];
 		var buf = new Uint8Array(await romBlob.slice(probe.offset, probe.offset + 32).arrayBuffer());
@@ -2109,61 +2357,181 @@ async function detectRomKind(romBlob) {
 <script>
 (function () {
 	'use strict';
-	var EXPECTED_SIZE = 536870912; /* 512 MB */
-	var EXPECTED_CODE = 'IMWE';
-	var PATCHES = {
-		'v29': { file: 'boundless-black-2-v1.0.9-jp-v29.xdelta', out: 'bb2-jp-v29.nds' },
-		'v20': { file: 'boundless-black-2-v1.0.9-jp-v20.xdelta', out: 'bb2-jp-v20.nds' }
-	};
-	/* applied automatically when the selected ROM turns out to be jp-v20 */
-	var UPDATE_PATCH = { file: 'boundless-black-2-jp-v20-to-v29.xdelta', out: 'bb2-jp-v29.nds' };
-	var PATCH_FILE = PATCHES['v29'].file;
-	var OUTPUT_NAME = PATCHES['v29'].out;
+	var cfg = window.PATCHER_CONFIG;
 	var MEMORY_HINT = 'スマートフォンで失敗する場合は、メモリ不足の可能性があります。他のタブやアプリを閉じてもう一度試すか、PCでお試しください。';
 
-	var fileInput = document.getElementById('rom-file');
-	var dropZone = document.getElementById('drop-zone');
-	var applyBtn = document.getElementById('apply-btn');
-	var romInfo = document.getElementById('rom-info');
-	var errorBox = document.getElementById('error-box');
-	var progressBox = document.getElementById('progress-box');
-	var statusText = document.getElementById('status-text');
-	var elapsedText = document.getElementById('elapsed-text');
-	var barFill = document.getElementById('bar-fill');
-	var resultBox = document.getElementById('result-box');
-	var downloadLink = document.getElementById('download-link');
-	var versionSelect = document.getElementById('patch-version');
+	var $ = function (id) { return document.getElementById(id); };
+	var fileInput = $('rom-file');
+	var dropZone = $('drop-zone');
+	var dzMain = $('dz-main');
+	var dzFile = $('dz-file');
+	var romStatus = $('rom-status');
+	var versionSelect = $('patch-version');
+	var versionNote = $('version-note');
+	var applyBtn = $('apply-btn');
+	var applyLabel = $('apply-label');
+	var progressBox = $('progress-box');
+	var statusText = $('status-text');
+	var percentText = $('percent-text');
+	var elapsedText = $('elapsed-text');
+	var barFill = $('bar-fill');
+	var errorBox = $('error-box');
+	var resultBox = $('result-box');
+	var downloadLink = $('download-link');
+	var downloadLabel = $('download-label');
+	var downloadMeta = $('download-meta');
+	var verifyStatus = $('verify-status');
+	var stepItems = document.querySelectorAll('#stepper li');
+
+	var ICONS = {
+		ok: '<path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/>',
+		info: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+		muted: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+		warn: '<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+		error: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+		loading: '<path d="M21 12a9 9 0 1 1-6.2-8.6"/>'
+	};
+
+	/* Fill a status box. body is an array of strings and {text, href} links. */
+	function setStatus(box, type, title, body) {
+		if (!type) { box.hidden = true; box.textContent = ''; return; }
+		box.className = 'status ' + type;
+		box.textContent = '';
+		var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+		svg.setAttribute('class', 's-icon');
+		svg.setAttribute('viewBox', '0 0 24 24');
+		svg.setAttribute('fill', 'none');
+		svg.setAttribute('stroke', 'currentColor');
+		svg.setAttribute('stroke-width', '2');
+		svg.setAttribute('stroke-linecap', 'round');
+		svg.setAttribute('stroke-linejoin', 'round');
+		svg.setAttribute('aria-hidden', 'true');
+		svg.innerHTML = ICONS[type] || ICONS.muted;
+		var text = document.createElement('div');
+		var t = document.createElement('p');
+		t.className = 's-title';
+		t.textContent = title;
+		text.appendChild(t);
+		if (body && body.length) {
+			var b = document.createElement('p');
+			b.className = 's-body';
+			body.forEach(function (part) {
+				if (typeof part === 'string') {
+					b.appendChild(document.createTextNode(part));
+				} else {
+					var a = document.createElement('a');
+					a.href = part.href;
+					a.textContent = part.text;
+					if (/^https?:/.test(part.href)) { a.target = '_blank'; a.rel = 'noopener'; }
+					b.appendChild(a);
+				}
+			});
+			text.appendChild(b);
+		}
+		box.appendChild(svg);
+		box.appendChild(text);
+		box.hidden = false;
+	}
+	function showError(msg) {
+		if (!msg) { setStatus(errorBox, null); return; }
+		setStatus(errorBox, 'error', 'エラーが発生しました', [msg]);
+	}
+
+	if (!cfg) {
+		setStatus(romStatus, 'error', '設定ファイルを読み込めませんでした', ['ページを再読み込みしてみてください。']);
+		fileInput.disabled = true;
+		return;
+	}
+	prepareRomProbes(cfg);
+
+	var versionsById = {};
+	cfg.versions.forEach(function (v) {
+		versionsById[v.id] = v;
+		var o = document.createElement('option');
+		o.value = v.id;
+		o.textContent = v.label;
+		versionSelect.appendChild(o);
+	});
+	versionSelect.value = cfg.latest;
 
 	var selectedFile = null;
-	var romKind = null; /* 'base' | 'v20' | 'v29' | 'unknown' for selectedFile */
+	var romKind = null;
 	var busy = false;
 	var timerId = null;
 	var startTime = 0;
+	var progressDone = 0;
+	var progressTotal = 0;
 	var lastObjectUrl = null;
+	var checkSeq = 0;
 
-	function showError(msg) {
-		errorBox.textContent = msg || '';
-		errorBox.hidden = !msg;
+	function versionName(id) { return 'jp-' + id; }
+
+	/* what applying will do for the current ROM: {file, out, target, update} */
+	function currentPlan() {
+		if (romKind && cfg.updates[romKind]) {
+			var u = cfg.updates[romKind];
+			return { file: u.file, out: u.out, target: u.to, update: true };
+		}
+		var v = versionsById[versionSelect.value] || versionsById[cfg.latest];
+		return { file: v.file, out: v.out, target: v.id, update: false };
 	}
-	function setStatus(msg) {
-		statusText.firstChild.textContent = msg;
+
+	function setStep(active, doneUpTo) {
+		for (var i = 0; i < stepItems.length; i++) {
+			var n = i + 1;
+			stepItems[i].classList.toggle('done', n <= doneUpTo);
+			stepItems[i].classList.toggle('active', n === active && n > doneUpTo);
+			if (n === active && n > doneUpTo) stepItems[i].setAttribute('aria-current', 'step');
+			else stepItems[i].removeAttribute('aria-current');
+		}
+	}
+
+	function refreshControls() {
+		var plan = currentPlan();
+		applyBtn.disabled = busy || !selectedFile;
+		fileInput.disabled = busy;
+		dropZone.classList.toggle('disabled', busy);
+		var isUpdate = !!(romKind && cfg.updates[romKind]);
+		versionSelect.disabled = busy || isUpdate;
+		if (isUpdate) {
+			versionNote.textContent = versionName(romKind) + ' 適用済みのROMなので、自動で ' + versionName(plan.target) + ' へのアップデートパッチを当てます。';
+			versionNote.hidden = false;
+		} else {
+			versionNote.hidden = true;
+		}
+		applyLabel.textContent = isUpdate ? versionName(plan.target) + ' にアップデート' : versionName(plan.target) + ' のパッチを適用';
+	}
+
+	function formatSec(s) {
+		s = Math.max(0, Math.round(s));
+		return s < 60 ? s + ' 秒' : Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒';
+	}
+	function updateElapsed() {
+		var sec = (Date.now() - startTime) / 1000;
+		var txt = '経過 ' + formatSec(Math.floor(sec));
+		if (progressDone >= 2 && progressDone < progressTotal) {
+			var remain = sec / progressDone * (progressTotal - progressDone);
+			txt += '／残り およそ ' + formatSec(remain);
+		}
+		elapsedText.textContent = txt;
 	}
 	function startTimer() {
 		startTime = Date.now();
+		progressDone = 0;
+		progressTotal = 0;
 		elapsedText.textContent = '';
-		timerId = setInterval(function () {
-			var sec = Math.floor((Date.now() - startTime) / 1000);
-			elapsedText.textContent = '（経過 ' + sec + ' 秒）';
-		}, 250);
+		timerId = setInterval(updateElapsed, 250);
 	}
 	function stopTimer() {
-		if (timerId !== null) { clearInterval(timerId); timerId = null; }
+		if (timerId !== null) {
+			clearInterval(timerId);
+			timerId = null;
+			elapsedText.textContent = 'かかった時間 ' + formatSec((Date.now() - startTime) / 1000);
+		}
 	}
 	function setBusy(b) {
 		busy = b;
-		applyBtn.disabled = b || !selectedFile;
-		fileInput.disabled = b;
-		versionSelect.disabled = b || romKind === 'v20';
+		refreshControls();
 		if (b) {
 			progressBox.hidden = false;
 			startTimer();
@@ -2171,57 +2539,106 @@ async function detectRomKind(romBlob) {
 			stopTimer();
 		}
 	}
+	function setProgressText(msg) { statusText.textContent = msg; }
 	function setBarIndeterminate() {
 		barFill.style.width = '';
 		barFill.classList.add('indeterminate');
+		percentText.textContent = '';
 	}
 	function setBarProgress(ratio) {
 		barFill.classList.remove('indeterminate');
-		barFill.style.width = Math.round(ratio * 100) + '%';
+		var pct = Math.round(ratio * 100);
+		barFill.style.width = pct + '%';
+		percentText.textContent = pct + '%';
+	}
+	function formatMB(bytes) {
+		return Math.round(bytes / 1048576).toLocaleString('ja-JP') + ' MB';
+	}
+
+	function officialPatcherLink() {
+		return { text: '本家公式パッチャーを開く', href: cfg.links.officialPatcher };
 	}
 
 	function checkFile(file) {
+		if (busy) return;
+		var seq = ++checkSeq;
 		selectedFile = null;
 		romKind = null;
-		applyBtn.disabled = true;
-		versionSelect.disabled = false;
 		resultBox.hidden = true;
 		progressBox.hidden = true;
 		showError('');
-		romInfo.textContent = '';
-		if (!file) return;
-		if (file.size !== EXPECTED_SIZE) {
-			showError('ファイルサイズが ' + file.size.toLocaleString('ja-JP') + ' バイトです。このパッチが対応するROMは 536,870,912 バイト（512 MB）です。本家 v1.0.9 を適用済みのROMを選んでください。');
+		setStatus(romStatus, null);
+		setStep(1, 0);
+		refreshControls();
+		if (!file) {
+			dzFile.hidden = true;
+			dzMain.textContent = 'ここを押してROMを選ぶ';
 			return;
 		}
+		dzMain.textContent = '別のROMにするときは、もう一度ここを押す';
+		dzFile.textContent = file.name;
+		dzFile.hidden = false;
+
+		if (file.size !== cfg.expectedSize) {
+			setStatus(romStatus, 'error', 'ファイルサイズが合いません', [
+				'ファイルサイズが ' + file.size.toLocaleString('ja-JP') + ' バイトです。このパッチが対応するROMは 536,870,912 バイト（512 MB）です。本家 v1.0.9 を適用済みのROMを選んでください。'
+			]);
+			return;
+		}
+		setStatus(romStatus, 'loading', 'ROMを確認しています…', null);
 		file.slice(0, 16).arrayBuffer().then(function (buf) {
+			if (seq !== checkSeq) return null;
 			var head = new Uint8Array(buf);
 			var code = String.fromCharCode(head[12], head[13], head[14], head[15]);
-			if (code !== EXPECTED_CODE) {
-				showError('ゲームコードが「' + code + '」です。本家 Boundless Black 2 v1.0.9 を適用済みのROMを選んでください（ゲームコード：IMWE）。バニラのROMには直接当てられません。先に本家公式パッチャーで v1.0.9 を適用してください。');
+			if (code !== cfg.expectedCode) {
+				var known = cfg.knownCodes[code];
+				if (known) {
+					setStatus(romStatus, 'error', 'これは' + known + 'のROMです', [
+						'このパッチは、本家 Boundless Black 2 v1.0.9 を適用したROM用です（ゲームコード：IMWE）。バニラのROMには直接当てられません。',
+						code === 'IREO' ? '\n先に本家公式パッチャーで、このROMから v1.0.9 のROMを作ってから、ここで選んでください（CRC32 が D4427FD1 の、吸い出したままのROMが必要です）。\n' : '\n本家 Boundless Black 2 は US版『ブラック2』（CRC32 が D4427FD1 のもの）から作ります。先に本家公式パッチャーで v1.0.9 のROMを作ってください。\n',
+						officialPatcherLink()
+					]);
+				} else {
+					setStatus(romStatus, 'error', 'ゲームコードが「' + code + '」です', [
+						'本家 Boundless Black 2 v1.0.9 を適用済みのROMを選んでください（ゲームコード：IMWE）。バニラのROMには直接当てられません。先に本家公式パッチャーで v1.0.9 を適用してください。\n',
+						officialPatcherLink()
+					]);
+				}
 				return null;
 			}
 			/* lightweight probe check (a few hundred bytes at most) */
-			return detectRomKind(file);
+			return detectRomKind(file, cfg.kinds);
 		}).then(function (kind) {
-			if (kind === null) return; /* error already shown above */
+			if (kind === null || kind === undefined || seq !== checkSeq) return;
 			romKind = kind;
 			if (kind === 'base') {
 				selectedFile = file;
-				romInfo.textContent = 'OK：' + file.name + '（512 MB／ゲームコード IMWE）';
-				applyBtn.disabled = false;
-			} else if (kind === 'v20') {
+				setStatus(romStatus, 'ok', 'OK：本家 v1.0.9 のROMです', [file.name + '（512 MB／ゲームコード IMWE）']);
+				setStep(2, 1);
+			} else if (cfg.updates[kind]) {
 				selectedFile = file;
-				romInfo.textContent = 'jp-v20 適用済みのROMですね。v29へのアップデートパッチを当てます：' + file.name;
-				versionSelect.disabled = true;
-				applyBtn.disabled = false;
-			} else if (kind === 'v29') {
-				romInfo.textContent = 'すでに最新の jp-v29 が適用済みです。パッチを当てる必要はありません：' + file.name;
+				setStatus(romStatus, 'info', versionName(kind) + ' 適用済みのROMですね', [
+					versionName(cfg.updates[kind].to) + ' へのアップデートパッチを当てます：' + file.name
+				]);
+				setStep(2, 1);
+			} else if (kind === cfg.latest) {
+				setStatus(romStatus, 'muted', 'すでに最新の ' + versionName(kind) + ' が適用済みです', [
+					'パッチを当てる必要はありません。そのままお使いください：' + file.name
+				]);
+			} else if (kind !== 'unknown') {
+				setStatus(romStatus, 'muted', versionName(kind) + ' 適用済みのROMです', [
+					'このROMから最新版へのアップデートパッチはありません。本家 v1.0.9 のROMに、最新版のパッチを当て直してください。'
+				]);
 			} else {
-				showError('このROMには対応していません。対応するROMは、本家 v1.0.9 を適用したものと、jp-v20 を適用したものです。');
+				setStatus(romStatus, 'error', 'このROMには対応していません', [
+					'対応するROMは、本家 v1.0.9 を適用したものと、jp-v20 を適用したものです。\n本家の v1.0.8 など、v1.0.9 以外のバージョンで作ったROMは使えません。本家公式パッチャーで v1.0.9 のROMを作り直してください。\n',
+					officialPatcherLink()
+				]);
 			}
+			refreshControls();
 		}).catch(function (err) {
-			showError('ファイルの読み込みに失敗しました：' + (err && err.message ? err.message : err));
+			if (seq !== checkSeq) return;
+			setStatus(romStatus, 'error', 'ファイルの読み込みに失敗しました', [String(err && err.message ? err.message : err)]);
 		});
 	}
 
@@ -2229,7 +2646,7 @@ async function detectRomKind(romBlob) {
 		checkFile(fileInput.files && fileInput.files[0]);
 	});
 	['dragover', 'dragenter'].forEach(function (ev) {
-		dropZone.addEventListener(ev, function (e) { e.preventDefault(); dropZone.classList.add('dragover'); });
+		dropZone.addEventListener(ev, function (e) { e.preventDefault(); if (!busy) dropZone.classList.add('dragover'); });
 	});
 	['dragleave', 'drop'].forEach(function (ev) {
 		dropZone.addEventListener(ev, function (e) { e.preventDefault(); dropZone.classList.remove('dragover'); });
@@ -2238,13 +2655,11 @@ async function detectRomKind(romBlob) {
 		var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
 		if (file) checkFile(file);
 	});
-
-	versionSelect.addEventListener('change', function () {
-		var p = PATCHES[versionSelect.value] || PATCHES['v29'];
-		PATCH_FILE = p.file;
-		OUTPUT_NAME = p.out;
-		downloadLink.setAttribute('download', OUTPUT_NAME);
+	dropZone.addEventListener('click', function (e) {
+		if (busy) e.preventDefault();
 	});
+
+	versionSelect.addEventListener('change', refreshControls);
 
 	/* Count successful patch applications for the owner's private stats.
 	   Nothing is displayed on this page. Fire-and-forget: any failure here
@@ -2255,63 +2670,100 @@ async function detectRomKind(romBlob) {
 		} catch (e) { /* ignore */ }
 	}
 
-	function startDownload(blob) {
+	function startDownload(blob, name, auto) {
 		if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
 		lastObjectUrl = URL.createObjectURL(blob);
 		downloadLink.href = lastObjectUrl;
+		downloadLink.setAttribute('download', name);
+		downloadLabel.textContent = name + ' をダウンロード';
+		$('ex-rom').textContent = name;
+		$('ex-sav').textContent = name.replace(/\.nds$/i, '') + '.sav';
+		if (!auto) return;
 		var a = document.createElement('a');
 		a.href = lastObjectUrl;
-		a.download = OUTPUT_NAME;
+		a.download = name;
 		document.body.appendChild(a);
 		a.click();
 		a.remove();
 	}
 
+	/* warn before leaving the page while a patch is being applied */
+	window.addEventListener('beforeunload', function (e) {
+		if (!busy) return;
+		e.preventDefault();
+		e.returnValue = '';
+		return '';
+	});
+
 	/* if something unexpected throws while applying, show it instead of failing silently */
 	window.addEventListener('error', function (ev) {
 		if (!busy) return;
-		showError('エラーが発生しました：' + (ev.message || '不明なエラー') + '\n' + MEMORY_HINT);
-		setStatus('失敗しました。');
+		showError((ev.message || '不明なエラー') + '\n' + MEMORY_HINT);
+		setProgressText('失敗しました。');
 		setBusy(false);
 	});
 
 	applyBtn.addEventListener('click', function () {
 		if (!selectedFile || busy) return;
-		/* a jp-v20 ROM always gets the v20 -> v29 update patch, whatever the
-		   version selector says (it is disabled in that case anyway) */
-		var cfg = (romKind === 'v20') ? UPDATE_PATCH : (PATCHES[versionSelect.value] || PATCHES['v29']);
-		PATCH_FILE = cfg.file;
-		OUTPUT_NAME = cfg.out;
-		downloadLink.setAttribute('download', OUTPUT_NAME);
-		var applyLabel = (romKind === 'v20') ? 'アップデートパッチを適用しています…' : 'パッチを適用しています…';
+		var plan = currentPlan();
+		var label = plan.update ? 'アップデートパッチを適用しています…' : 'パッチを適用しています…';
 		setBusy(true);
+		setStep(2, 1);
 		showError('');
 		resultBox.hidden = true;
+		setStatus(verifyStatus, null);
 		setBarIndeterminate();
-		setStatus('パッチファイルを読み込んでいます…');
-		fetch(PATCH_FILE).then(function (resp) {
+		setProgressText('パッチファイルを読み込んでいます…');
+		fetch(plan.file).then(function (resp) {
 			if (!resp.ok) throw new Error('パッチファイルの読み込みに失敗しました（HTTP ' + resp.status + '）');
 			return resp.arrayBuffer();
 		}).then(function (patchBuf) {
-			setStatus(applyLabel);
+			setProgressText(label);
 			/* the ROM File itself is passed; it is read window by window via slice() */
 			return applyVcdiffStreaming(selectedFile, patchBuf, function (done, total) {
+				progressDone = done;
+				progressTotal = total;
 				setBarProgress(done / total);
-				setStatus(applyLabel + '（' + done + ' / ' + total + '）');
+				setProgressText(label + '（' + done + ' / ' + total + '）');
 			});
 		}).then(function (outBlob) {
-			setStatus('完了しました。ダウンロードを開始します。');
+			setProgressText('できあがったROMを確認しています…');
 			setBarProgress(1);
-			startDownload(outBlob);
+			/* check the output the same cheap way as the input (a few hundred bytes) */
+			return detectRomKind(outBlob, cfg.kinds).then(function (kind) {
+				return { blob: outBlob, kind: kind };
+			}, function () {
+				return { blob: outBlob, kind: null };
+			});
+		}).then(function (r) {
+			var verified = r.kind === plan.target;
+			if (verified) {
+				setProgressText('完了しました。ダウンロードを開始します。');
+				setStatus(verifyStatus, 'ok', 'できあがったROMを確認しました', [
+					versionName(plan.target) + ' になっています。'
+				]);
+			} else {
+				setProgressText('完了しましたが、確認で問題が見つかりました。');
+				setStatus(verifyStatus, 'warn', 'できあがったROMの確認で、想定と違う内容が見つかりました', [
+					'パッチがうまく当たっていない可能性があるので、自動ダウンロードは止めました。もう一度試すか、PCで試してみてください。ダウンロードは上のボタンからできます。'
+				]);
+			}
+			/* auto-download only when the check passed; the button always works */
+			startDownload(r.blob, plan.out, verified);
+			downloadMeta.textContent = (verified ? 'ダウンロードが自動で始まらない場合は、上のボタンを押してください。' : 'ファイルサイズ') + '（' + formatMB(r.blob.size) + '）';
 			resultBox.hidden = false;
+			setStep(3, verified ? 3 : 2);
 			countPatchApplied();
+			if (resultBox.scrollIntoView) resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 		}).catch(function (err) {
-			showError('エラーが発生しました：' + (err && err.message ? err.message : err) + '\n' + MEMORY_HINT);
-			setStatus('失敗しました。');
+			showError((err && err.message ? err.message : err) + '\n' + MEMORY_HINT);
+			setProgressText('失敗しました。');
 		}).then(function () {
 			setBusy(false);
 		});
 	});
+
+	refreshControls();
 })();
 </script>
 </body>
