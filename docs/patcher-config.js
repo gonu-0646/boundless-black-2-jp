@@ -16,9 +16,12 @@ window.PATCHER_CONFIG = {
 	kinds: ['base', 'v20', 'v29'],
 	latest: 'v29',
 
+	/* 画面に出す版の呼び方（id → 表示名） */
+	names: { v20: 'ver1.1.0', v29: 'ver1.1.1' },
+
 	versions: [
-		{ id: 'v29', label: 'jp-v29（最新）', file: 'boundless-black-2-v1.0.9-jp-v29.xdelta', out: 'bb2-jp-v29.nds' },
-		{ id: 'v20', label: 'jp-v20（旧版）', file: 'boundless-black-2-v1.0.9-jp-v20.xdelta', out: 'bb2-jp-v20.nds' }
+		{ id: 'v29', label: 'ver1.1.1（最新）', file: 'boundless-black-2-v1.0.9-jp-v29.xdelta', out: 'bb2-jp-v29.nds' },
+		{ id: 'v20', label: 'ver1.1.0（旧版）', file: 'boundless-black-2-v1.0.9-jp-v20.xdelta', out: 'bb2-jp-v20.nds' }
 	],
 
 	updates: {
