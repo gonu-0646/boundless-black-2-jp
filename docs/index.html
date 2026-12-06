@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pokémon Boundless Black 2 日本語化 Webパッチャー</title>
-<meta name="description" content="Pokémon Boundless Black 2 v1.0.9 の非公式日本語化パッチ（jp-v20）をブラウザ上で適用するためのページです。">
+<meta name="description" content="Pokémon Boundless Black 2 v1.0.9 の非公式日本語化パッチ（jp-v29／旧版 jp-v20 も選択可）をブラウザ上で適用するためのページです。">
 <style>
 	:root { color-scheme: light dark; }
 	* { box-sizing: border-box; }
@@ -70,7 +70,7 @@
 <main>
 	<h1>Pokémon Boundless Black 2 日本語化 Webパッチャー</h1>
 	<p class="lead">
-		本家 <strong>Boundless Black 2 v1.0.9</strong> を適用済みのROMに、日本語化パッチ（jp-v20）を当てるためのページです。
+		本家 <strong>Boundless Black 2 v1.0.9</strong> を適用済みのROMに、日本語化パッチ（jp-v29）を当てるためのページです。旧版（jp-v20）も手順2で選べます。
 		パッチは自動で読み込まれます。あとはROMを選んでボタンを押すだけです。
 	</p>
 
@@ -86,6 +86,13 @@
 
 	<div class="card">
 		<p class="step-label">手順2：パッチを適用</p>
+		<p>
+			<label for="patch-version">日本語化バージョン：</label>
+			<select id="patch-version">
+				<option value="v29" selected>jp-v29（最新）</option>
+				<option value="v20">jp-v20（旧版）</option>
+			</select>
+		</p>
 		<button type="button" id="apply-btn" disabled>パッチを適用</button>
 		<div id="progress-box" hidden>
 			<p id="status-text">処理中です…<span id="elapsed-text"></span></p>
@@ -93,7 +100,7 @@
 		</div>
 		<div id="result-box" hidden>
 			<p>完了しました。ダウンロードが始まらない場合は
-			<a id="download-link" href="#" download="bb2-jp-v20.nds">こちら</a> をクリックしてください。</p>
+			<a id="download-link" href="#" download="bb2-jp-v29.nds">こちら</a> をクリックしてください。</p>
 		</div>
 	</div>
 
@@ -103,7 +110,7 @@
 		<li>パッチ処理はROMを少しずつ読み込みながら行うため、<strong>スマートフォンでも動作するよう軽量化しています</strong>。ただし、機種やブラウザによってはメモリ不足で失敗することがあります。その場合は、他のタブやアプリを閉じてもう一度試すか、PCでお試しください。</li>
 		<li>対応するROMは、本家公式パッチャーで Boundless Black 2 v1.0.9 を適用したもの（ファイルサイズ 536,870,912 バイト／ゲームコード IMWE）です。バニラのROMには直接当てられません。</li>
 		<li>適用には数十秒かかることがあります。処理中はこのタブを閉じないでください。</li>
-		<li>セーブデータは本家 v1.0.9 と互換性があります。ダウンロードしたROM（bb2-jp-v20.nds）のファイル名を、お使いのセーブファイル名と揃えてください。念のため移行前にバックアップを取ってください。</li>
+		<li>セーブデータは本家 v1.0.9 と互換性があります。ダウンロードしたROMのファイル名を、お使いのセーブファイル名と揃えてください。念のため移行前にバックアップを取ってください。</li>
 	</ul>
 
 </main>
@@ -1995,8 +2002,12 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 	'use strict';
 	var EXPECTED_SIZE = 536870912; /* 512 MB */
 	var EXPECTED_CODE = 'IMWE';
-	var PATCH_FILE = 'boundless-black-2-v1.0.9-jp-v20.xdelta';
-	var OUTPUT_NAME = 'bb2-jp-v20.nds';
+	var PATCHES = {
+		'v29': { file: 'boundless-black-2-v1.0.9-jp-v29.xdelta', out: 'bb2-jp-v29.nds' },
+		'v20': { file: 'boundless-black-2-v1.0.9-jp-v20.xdelta', out: 'bb2-jp-v20.nds' }
+	};
+	var PATCH_FILE = PATCHES['v29'].file;
+	var OUTPUT_NAME = PATCHES['v29'].out;
 	var MEMORY_HINT = 'スマートフォンで失敗する場合は、メモリ不足の可能性があります。他のタブやアプリを閉じてもう一度試すか、PCでお試しください。';
 
 	var fileInput = document.getElementById('rom-file');
@@ -2010,6 +2021,7 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 	var barFill = document.getElementById('bar-fill');
 	var resultBox = document.getElementById('result-box');
 	var downloadLink = document.getElementById('download-link');
+	var versionSelect = document.getElementById('patch-version');
 
 	var selectedFile = null;
 	var busy = false;
@@ -2039,6 +2051,7 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 		busy = b;
 		applyBtn.disabled = b || !selectedFile;
 		fileInput.disabled = b;
+		versionSelect.disabled = b;
 		if (b) {
 			progressBox.hidden = false;
 			startTimer();
@@ -2094,6 +2107,13 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 	dropZone.addEventListener('drop', function (e) {
 		var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
 		if (file) checkFile(file);
+	});
+
+	versionSelect.addEventListener('change', function () {
+		var p = PATCHES[versionSelect.value] || PATCHES['v29'];
+		PATCH_FILE = p.file;
+		OUTPUT_NAME = p.out;
+		downloadLink.setAttribute('download', OUTPUT_NAME);
 	});
 
 	/* Count successful patch applications for the owner's private stats.
