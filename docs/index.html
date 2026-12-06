@@ -86,7 +86,7 @@
 	<h1>Pokémon Boundless Black 2 日本語化 Webパッチャー</h1>
 	<p class="lead">
 		本家 <strong>Boundless Black 2 v1.0.9</strong> を適用済みのROMに、日本語化パッチ（jp-v29）を当てるためのページです。旧版（jp-v20）も手順2で選べます。
-		パッチは自動で読み込まれます。あとはROMを選んでボタンを押すだけです。
+		パッチは自動で読み込まれます。あとはROMを選んでボタンを押すだけです。jp-v20 適用済みのROMを選んだ場合は、自動で判別されて jp-v29 へのアップデートパッチが当たります。
 	</p>
 	<p class="lead-nav">
 		<a class="nav-btn" href="https://github.com/gonu-0646/boundless-black-2-jp" target="_blank" rel="noopener">手順</a>
@@ -94,7 +94,7 @@
 	</p>
 
 	<div class="card">
-		<p class="step-label">手順1：本家 v1.0.9 適用済みのROM（.nds）を選択</p>
+		<p class="step-label">手順1：ROM（.nds）を選択（本家 v1.0.9 適用済み、または jp-v20 適用済み）</p>
 		<div id="drop-zone">
 			<input type="file" id="rom-file" accept=".nds">
 			<div>ファイルをここにドラッグ＆ドロップ</div>
@@ -128,6 +128,7 @@
 		<li><strong>ROM本体のアップロードは行われません。</strong>パッチ処理はすべてお使いのブラウザの中で完結します。</li>
 		<li>パッチ処理はROMを少しずつ読み込みながら行うため、<strong>スマートフォンでも動作するよう軽量化しています</strong>。ただし、機種やブラウザによってはメモリ不足で失敗することがあります。その場合は、他のタブやアプリを閉じてもう一度試すか、PCでお試しください。</li>
 		<li>対応するROMは、本家公式パッチャーで Boundless Black 2 v1.0.9 を適用したもの（ファイルサイズ 536,870,912 バイト／ゲームコード IMWE）です。バニラのROMには直接当てられません。</li>
+		<li>jp-v20 適用済みのROMを選ぶと、自動で判別されて jp-v29 へのアップデートパッチが当たります。jp-v29 適用済みのROMは、そのままお使いください（パッチを当てる必要はありません）。</li>
 		<li>適用には数十秒かかることがあります。処理中はこのタブを閉じないでください。</li>
 		<li>セーブデータは本家 v1.0.9 と互換性があります。ダウンロードしたROMのファイル名を、お使いのセーブファイル名と揃えてください。念のため移行前にバックアップを取ってください。</li>
 	</ul>
@@ -2034,6 +2035,75 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 
 	return new Blob(parts, { type: 'application/octet-stream' });
 }
+
+/* ===== ROM kind detection (this page's own code) =====
+   Tells apart the plain hack v1.0.9 ROM ('base'), a jp-v20 ROM ('v20') and
+   a jp-v29 ROM ('v29') by comparing six 32-byte probes at fixed offsets
+   (192 bytes read in total, via Blob.slice), so it stays cheap on phones —
+   no whole-file hashing. The offsets/bytes were measured from the three
+   real ROMs: at the first five probe offsets the three ROMs all hold
+   different bytes; the sixth sits in the bottom-screen window-frame maps
+   that were the only change after jp-v28 (base and v20 share the same
+   bytes there, v29 differs), so an unpublished v28 ROM is not mistaken
+   for v29. A kind is only accepted when all six probes match it.
+   Returns a Promise of 'base' | 'v20' | 'v29' | 'unknown'. */
+var ROM_PROBES = [
+	{ offset: 0x3644ec,
+		base: 'ac29ab04005a510638698006003af70640c3cd09002a8106fc43810600448106',
+		v20:  '00788d04005a510620246d06003af70640c3cd09002a8106fc43810600448106',
+		v29:  '34778d04f0788d04505ba904003af70640c3cd09002a8106fc43810600448106' },
+	{ offset: 0x44f8608,
+		base: 'aca35b0010000300425441468c0f0000f001000000000000ac0d0000ac0d0000',
+		v20:  '00f23d0010000300425441468c0f0000f001000000000000d0090000d0090000',
+		v29:  '34f13d0010000300425441468c0f0000f001000000000000d0090000d0090000' },
+	{ offset: 0x6515a08,
+		base: '380f2f001000030042544146741d0000ad030000000000009000000090000000',
+		v20:  '20ca1b001000030042544146741d0000ad030000000000005a0000005c000000',
+		v29:  '30ca1b001000030042544146741d0000ad030000000000005a0000005c000000' },
+	{ offset: 0xbced1a5,
+		base: '8888888988ffff8988efee8988ef888988ffef00000000000000009999999988',
+		v20:  'f8ffef89f8ffef89e8eeef898888ef898888ef00000000000000009999999988',
+		v29:  '89888800f9ffff00e9eefe008988f8008988f800000000000000009999999988' },
+	{ offset: 0x10a744a1,
+		base: '8888888988ffff8988efee8988ef888988ffef00000000000000009999999988',
+		v20:  'f8ffef89f8ffef89e8eeef898888ef898888ef00000000000000009999999988',
+		v29:  '89888800f9ffff00e9eefe008988f8008988f800000000000000009999999988' },
+	{ offset: 0x64722a0,
+		base: '0000000000000000000000000000146115611661166116611661166116611565',
+		v20:  '0000000000000000000000000000146115611661166116611661166116611565',
+		v29:  '0000000000000000000000000000c661c761c861c861c861c861c861c861c765' }
+];
+function romProbeBytes(hex) {
+	var a = new Uint8Array(hex.length / 2);
+	for (var i = 0; i < a.length; i++) a[i] = parseInt(hex.substr(i * 2, 2), 16);
+	return a;
+}
+ROM_PROBES.forEach(function (p) {
+	p.base = romProbeBytes(p.base);
+	p.v20 = romProbeBytes(p.v20);
+	p.v29 = romProbeBytes(p.v29);
+});
+async function detectRomKind(romBlob) {
+	var kinds = ['base', 'v20', 'v29'];
+	var matched = { base: 0, v20: 0, v29: 0 };
+	for (var i = 0; i < ROM_PROBES.length; i++) {
+		var probe = ROM_PROBES[i];
+		var buf = new Uint8Array(await romBlob.slice(probe.offset, probe.offset + 32).arrayBuffer());
+		if (buf.length !== 32) return 'unknown';
+		for (var k = 0; k < kinds.length; k++) {
+			var expected = probe[kinds[k]];
+			var same = true;
+			for (var j = 0; j < 32; j++) {
+				if (buf[j] !== expected[j]) { same = false; break; }
+			}
+			if (same) matched[kinds[k]]++;
+		}
+	}
+	for (var k = 0; k < kinds.length; k++) {
+		if (matched[kinds[k]] === ROM_PROBES.length) return kinds[k];
+	}
+	return 'unknown';
+}
 </script>
 
 <script>
@@ -2045,6 +2115,8 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 		'v29': { file: 'boundless-black-2-v1.0.9-jp-v29.xdelta', out: 'bb2-jp-v29.nds' },
 		'v20': { file: 'boundless-black-2-v1.0.9-jp-v20.xdelta', out: 'bb2-jp-v20.nds' }
 	};
+	/* applied automatically when the selected ROM turns out to be jp-v20 */
+	var UPDATE_PATCH = { file: 'boundless-black-2-jp-v20-to-v29.xdelta', out: 'bb2-jp-v29.nds' };
 	var PATCH_FILE = PATCHES['v29'].file;
 	var OUTPUT_NAME = PATCHES['v29'].out;
 	var MEMORY_HINT = 'スマートフォンで失敗する場合は、メモリ不足の可能性があります。他のタブやアプリを閉じてもう一度試すか、PCでお試しください。';
@@ -2063,6 +2135,7 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 	var versionSelect = document.getElementById('patch-version');
 
 	var selectedFile = null;
+	var romKind = null; /* 'base' | 'v20' | 'v29' | 'unknown' for selectedFile */
 	var busy = false;
 	var timerId = null;
 	var startTime = 0;
@@ -2090,7 +2163,7 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 		busy = b;
 		applyBtn.disabled = b || !selectedFile;
 		fileInput.disabled = b;
-		versionSelect.disabled = b;
+		versionSelect.disabled = b || romKind === 'v20';
 		if (b) {
 			progressBox.hidden = false;
 			startTimer();
@@ -2109,7 +2182,9 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 
 	function checkFile(file) {
 		selectedFile = null;
+		romKind = null;
 		applyBtn.disabled = true;
+		versionSelect.disabled = false;
 		resultBox.hidden = true;
 		progressBox.hidden = true;
 		showError('');
@@ -2124,11 +2199,27 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 			var code = String.fromCharCode(head[12], head[13], head[14], head[15]);
 			if (code !== EXPECTED_CODE) {
 				showError('ゲームコードが「' + code + '」です。本家 Boundless Black 2 v1.0.9 を適用済みのROMを選んでください（ゲームコード：IMWE）。バニラのROMには直接当てられません。先に本家公式パッチャーで v1.0.9 を適用してください。');
-				return;
+				return null;
 			}
-			selectedFile = file;
-			romInfo.textContent = 'OK：' + file.name + '（512 MB／ゲームコード IMWE）';
-			applyBtn.disabled = false;
+			/* lightweight probe check (a few hundred bytes at most) */
+			return detectRomKind(file);
+		}).then(function (kind) {
+			if (kind === null) return; /* error already shown above */
+			romKind = kind;
+			if (kind === 'base') {
+				selectedFile = file;
+				romInfo.textContent = 'OK：' + file.name + '（512 MB／ゲームコード IMWE）';
+				applyBtn.disabled = false;
+			} else if (kind === 'v20') {
+				selectedFile = file;
+				romInfo.textContent = 'jp-v20 適用済みのROMですね。v29へのアップデートパッチを当てます：' + file.name;
+				versionSelect.disabled = true;
+				applyBtn.disabled = false;
+			} else if (kind === 'v29') {
+				romInfo.textContent = 'すでに最新の jp-v29 が適用済みです。パッチを当てる必要はありません：' + file.name;
+			} else {
+				showError('このROMには対応していません。対応するROMは、本家 v1.0.9 を適用したものと、jp-v20 を適用したものです。');
+			}
 		}).catch(function (err) {
 			showError('ファイルの読み込みに失敗しました：' + (err && err.message ? err.message : err));
 		});
@@ -2186,6 +2277,13 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 
 	applyBtn.addEventListener('click', function () {
 		if (!selectedFile || busy) return;
+		/* a jp-v20 ROM always gets the v20 -> v29 update patch, whatever the
+		   version selector says (it is disabled in that case anyway) */
+		var cfg = (romKind === 'v20') ? UPDATE_PATCH : (PATCHES[versionSelect.value] || PATCHES['v29']);
+		PATCH_FILE = cfg.file;
+		OUTPUT_NAME = cfg.out;
+		downloadLink.setAttribute('download', OUTPUT_NAME);
+		var applyLabel = (romKind === 'v20') ? 'アップデートパッチを適用しています…' : 'パッチを適用しています…';
 		setBusy(true);
 		showError('');
 		resultBox.hidden = true;
@@ -2195,11 +2293,11 @@ async function applyVcdiffStreaming(romBlob, patchArrayBuffer, onProgress) {
 			if (!resp.ok) throw new Error('パッチファイルの読み込みに失敗しました（HTTP ' + resp.status + '）');
 			return resp.arrayBuffer();
 		}).then(function (patchBuf) {
-			setStatus('パッチを適用しています…');
+			setStatus(applyLabel);
 			/* the ROM File itself is passed; it is read window by window via slice() */
 			return applyVcdiffStreaming(selectedFile, patchBuf, function (done, total) {
 				setBarProgress(done / total);
-				setStatus('パッチを適用しています…（' + done + ' / ' + total + '）');
+				setStatus(applyLabel + '（' + done + ' / ' + total + '）');
 			});
 		}).then(function (outBlob) {
 			setStatus('完了しました。ダウンロードを開始します。');
