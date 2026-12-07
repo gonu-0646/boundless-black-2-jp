@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundless Black 2 ポケモン入手場所図鑑（非公式）</title>
+<meta name="description" content="Pokémon Boundless Black 2 v1.0.9 で、どのポケモンがどこで手に入るかを日本語で調べられる非公式の図鑑です。名前やタイプで検索できます。">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+:root {
+	--red: #e3350d;
+	--red-dark: #b62a0a;
+	--ink: #212121;
+	--sub: #616161;
+	--line: #e0e0e0;
+	--bg: #f2f2f2;
+	--card: #ffffff;
+	--blue: #30a7d7;
+	--radius: 10px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+	margin: 0; background: var(--bg); color: var(--ink);
+	font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, "Yu Gothic", sans-serif;
+	font-size: 15px; line-height: 1.6;
+}
+a { color: var(--blue); }
+
+/* ヘッダー */
+.top {
+	background: var(--red); color: #fff;
+	border-bottom: 6px solid #212121;
+	position: relative; overflow: hidden;
+}
+.top::after { /* ボールの模様っぽい丸 */
+	content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px;
+	border-radius: 50%; border: 22px solid rgba(255,255,255,.14);
+}
+.top-inner { max-width: 1100px; margin: 0 auto; padding: 22px 20px 20px; position: relative; z-index: 1; }
+.top .eyebrow { margin: 0 0 4px; font-size: 13px; font-weight: 700; opacity: .9; letter-spacing: .04em; }
+.top h1 { margin: 0; font-size: clamp(22px, 4vw, 32px); line-height: 1.3; font-weight: 800; }
+.top p.lead { margin: 8px 0 0; font-size: 14px; opacity: .95; }
+.top nav { margin-top: 12px; display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+.top nav a { color: #fff; font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(255,255,255,.5); }
+.top nav a:hover { border-bottom-color: #fff; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+
+/* 検索 */
+.search {
+	background: var(--card); border-radius: var(--radius);
+	box-shadow: 0 1px 3px rgba(0,0,0,.12); padding: 18px 18px 14px; margin-bottom: 18px;
+}
+.search h2 { margin: 0 0 12px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.search h2::before { content: ""; width: 6px; height: 20px; background: var(--red); border-radius: 3px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .fields { grid-template-columns: 1fr; } }
+.field label { display: block; font-size: 13px; font-weight: 700; color: var(--sub); margin-bottom: 4px; }
+.field input[type=search] {
+	width: 100%; font-size: 16px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 8px;
+	background: #fafafa; color: var(--ink); outline: none;
+}
+.field input[type=search]:focus { border-color: var(--blue); background: #fff; }
+.types-label { margin: 14px 0 6px; font-size: 13px; font-weight: 700; color: var(--sub); }
+.types-label small { font-weight: 400; }
+.type-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.type-btn {
+	font: inherit; font-size: 13px; font-weight: 700; color: #fff; border: 0; border-radius: 6px;
+	padding: 5px 0; width: 84px; text-align: center; cursor: pointer; opacity: .45;
+	transition: opacity .12s, transform .12s;
+}
+.type-btn:hover { opacity: .75; }
+.type-btn[aria-pressed=true] { opacity: 1; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink); }
+.opts { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 14px; }
+.opts label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.opts select { font: inherit; padding: 4px 6px; border-radius: 6px; border: 1px solid #bdbdbd; background: #fff; }
+.reset {
+	margin-left: auto; font: inherit; font-size: 13px; font-weight: 700; background: #fff; color: var(--ink);
+	border: 2px solid var(--ink); border-radius: 999px; padding: 4px 16px; cursor: pointer;
+}
+.reset:hover { background: var(--ink); color: #fff; }
+.count { margin: 0 0 10px; font-size: 14px; color: var(--sub); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.count b { color: var(--ink); font-size: 18px; }
+
+/* カード */
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+@media (max-width: 380px) { .list { grid-template-columns: 1fr; } }
+.card {
+	background: var(--card); border-radius: var(--radius); box-shadow: 0 1px 3px rgba(0,0,0,.12);
+	overflow: hidden; display: flex; flex-direction: column;
+}
+.card-head { padding: 12px 14px 10px; border-bottom: 1px solid var(--line); }
+.no { font-size: 13px; font-weight: 700; color: #919191; }
+.name { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.35; }
+.form { display: block; font-size: 13px; font-weight: 700; color: var(--sub); }
+.badges { margin-top: 6px; display: flex; gap: 5px; }
+.badge { font-size: 12px; font-weight: 700; color: #fff; border-radius: 4px; padding: 1px 0; width: 74px; text-align: center; }
+.card-body { padding: 10px 14px 14px; font-size: 14px; }
+.sec { margin: 8px 0 0; }
+.sec:first-child { margin-top: 0; }
+.sec-title { font-size: 12px; font-weight: 800; color: #fff; background: #313131; display: inline-block; padding: 0 8px; border-radius: 4px; }
+.sec ul { margin: 4px 0 0; padding-left: 18px; }
+.sec li { margin: 2px 0; }
+.none { color: #9e9e9e; }
+details.loc { border: 1px solid var(--line); border-radius: 8px; margin-top: 6px; background: #fafafa; }
+details.loc > summary {
+	cursor: pointer; padding: 6px 10px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 8px;
+}
+details.loc > summary::-webkit-details-marker { display: none; }
+details.loc > summary::after { content: "＋"; color: var(--red); font-weight: 800; }
+details.loc[open] > summary::after { content: "－"; }
+details.loc > summary .meta { font-weight: 400; font-size: 12px; color: var(--sub); margin-left: auto; white-space: nowrap; }
+table.slots { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+table.slots th, table.slots td { border-top: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+table.slots th { background: #f5f5f5; font-size: 12px; color: var(--sub); font-weight: 700; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 4px; padding: 0 5px; margin-left: 4px; background: #fff3e0; color: #e65100; }
+.tag.season { background: #e8f5e9; color: #2e7d32; }
+.tag.form { background: #e3f2fd; color: #1565c0; }
+.more { display: block; margin: 20px auto 0; font: inherit; font-weight: 800; color: #fff; background: var(--blue); border: 0; border-radius: 999px; padding: 10px 40px; cursor: pointer; }
+.more:hover { background: #1b8cbb; }
+.more[hidden] { display: none; }
+.empty { text-align: center; color: var(--sub); padding: 40px 0; }
+
+footer { background: #313131; color: #ddd; font-size: 13px; }
+footer .inner { max-width: 1100px; margin: 0 auto; padding: 20px 16px 30px; }
+footer a { color: #fff; }
+footer p { margin: 6px 0; }
+
+/* タイプの色 */
+.t-ノーマル { background: #a4acaf; } .t-ほのお { background: #fd7d24; } .t-みず { background: #4592c4; }
+.t-くさ { background: #6aaf3d; } .t-でんき { background: #e8bd18; } .t-こおり { background: #51c4e7; }
+.t-かくとう { background: #d56723; } .t-どく { background: #b97fc9; } .t-じめん { background: #ab9842; }
+.t-ひこう { background: #5d9fd6; } .t-エスパー { background: #f366b9; } .t-むし { background: #729f3f; }
+.t-いわ { background: #a38c21; } .t-ゴースト { background: #7b62a3; } .t-ドラゴン { background: #5a6ee0; }
+.t-あく { background: #707070; } .t-はがね { background: #9eb7b8; } .t-フェアリー { background: #ee8fcf; }
+</style>
+<style>
+[hidden] { display: none !important; }
+/* 画面の切り替えタブ */
+.tabs { display: flex; gap: 0; margin: 0 0 16px; border-bottom: 3px solid var(--ink); }
+.tab {
+	font: inherit; font-weight: 800; font-size: 15px; padding: 10px 22px; border: 0; cursor: pointer;
+	background: #dcdcdc; color: var(--sub); border-radius: 10px 10px 0 0; margin-right: 4px;
+}
+.tab[aria-selected=true] { background: var(--ink); color: #fff; }
+.opts select { max-width: 100%; }
+.opts .grp { display: inline-flex; align-items: center; gap: 6px; }
+.dex-progress { margin-left: auto; font-size: 13px; color: var(--sub); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; }
+.dex-progress b { color: var(--red); font-size: 16px; }
+.filter-note { font-size: 12px; color: var(--sub); margin: 4px 0 0; }
+
+/* 捕まえた印（ボール） */
+.card-head { position: relative; padding-right: 56px; }
+.caught {
+	position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; border-radius: 50%;
+	border: 3px solid #bdbdbd; background: linear-gradient(#f5f5f5 0 46%, #bdbdbd 46% 54%, #fff 54%);
+	cursor: pointer; padding: 0;
+}
+.caught::after {
+	content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+	border-radius: 50%; background: #fff; border: 2px solid #bdbdbd;
+}
+.caught[aria-pressed=true] { border-color: var(--ink); background: linear-gradient(var(--red) 0 46%, var(--ink) 46% 54%, #fff 54%); }
+.caught[aria-pressed=true]::after { border-color: var(--ink); }
+.card.is-caught { box-shadow: 0 0 0 2px var(--red), 0 1px 3px rgba(0,0,0,.12); }
+
+/* 進化の流れ */
+.chain { margin: 4px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.chain li { margin: 2px 0; }
+.chain .arrow { color: var(--red); font-weight: 800; }
+.chain .cond { color: var(--sub); font-size: 12px; }
+.chain .now { font-weight: 800; background: #fff3e0; border-radius: 4px; padding: 0 3px; }
+.link { color: var(--blue); cursor: pointer; text-decoration: underline; background: none; border: 0; font: inherit; padding: 0; }
+
+/* 場所から探す */
+.place-layout { display: grid; grid-template-columns: 290px 1fr; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .place-layout { grid-template-columns: 1fr; } }
+.place-side { background: var(--card); border-radius: var(--radius); box-shadow: 0 1px 3px rgba(0,0,0,.12); padding: 12px; }
+.place-side input { width: 100%; font-size: 16px; padding: 8px 10px; border: 2px solid var(--line); border-radius: 8px; background: #fafafa; }
+.place-side h3 { margin: 12px 0 4px; font-size: 13px; color: #fff; background: var(--red); border-radius: 4px; padding: 1px 8px; }
+.place-list { max-height: 70vh; overflow: auto; margin-top: 6px; }
+@media (max-width: 760px) { .place-list { max-height: 40vh; } }
+.place-list button {
+	display: block; width: 100%; text-align: left; font: inherit; font-size: 14px; background: none; border: 0;
+	border-bottom: 1px solid var(--line); padding: 6px 6px; cursor: pointer; color: var(--ink);
+}
+.place-list button:hover { background: #f5f5f5; }
+.place-list button[aria-current=true] { background: #fff3e0; font-weight: 800; }
+.place-list button small { color: #9e9e9e; margin-left: 4px; }
+.place-main { background: var(--card); border-radius: var(--radius); box-shadow: 0 1px 3px rgba(0,0,0,.12); padding: 14px 16px 18px; min-height: 200px; }
+.place-main h2 { margin: 0 0 4px; font-size: 22px; }
+.place-main h4 { margin: 16px 0 6px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.place-main h4::before { content: ""; width: 6px; height: 18px; background: var(--blue); border-radius: 3px; }
+table.mons { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.mons th, table.mons td { border-top: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: middle; }
+table.mons th { background: #f5f5f5; font-size: 12px; color: var(--sub); }
+table.mons .mini { font-size: 11px; width: 56px; padding: 0; display: inline-block; text-align: center; border-radius: 3px; color: #fff; font-weight: 700; margin-right: 2px; }
+table.mons .got { color: var(--red); font-weight: 800; font-size: 12px; margin-left: 4px; }
+@media (max-width: 520px) { table.mons .types-col { display: none; } }
+
+/* 殿堂入り後のマーク */
+.mark-post {
+	display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: 4px;
+	border-radius: 50%; background: #f9a825; color: #fff; font-size: 11px; line-height: 1; vertical-align: 1px; cursor: help;
+}
+.legend { font-size: 12px; color: var(--sub); margin-left: 12px; }
+.legend .mark-post { margin: 0 2px 0 0; }
+.count .legend-pill { margin-left: 0; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; display: inline-flex; align-items: center; }
+
+/* 使い方 */
+.help-btn {
+	margin-left: auto; align-self: center; font: inherit; font-size: 14px; font-weight: 800; color: var(--ink);
+	background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 4px 14px 4px 6px; cursor: pointer;
+	display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px;
+}
+.help-btn::before {
+	content: "?"; width: 22px; height: 22px; border-radius: 50%; background: var(--red); color: #fff;
+	display: inline-flex; align-items: center; justify-content: center; font-size: 14px;
+}
+.help-btn:hover { background: #fff3e0; }
+@media (max-width: 520px) { .tab { padding: 10px 12px; font-size: 14px; } .help-btn { padding-right: 10px; } }
+dialog.help {
+	width: min(680px, calc(100vw - 24px)); max-height: calc(100vh - 40px); padding: 0; border: 0;
+	border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,.35); color: var(--ink);
+}
+dialog.help::backdrop { background: rgba(0,0,0,.5); }
+.help-head {
+	position: sticky; top: 0; background: var(--red); color: #fff; padding: 14px 18px;
+	display: flex; align-items: center; justify-content: space-between; border-bottom: 4px solid var(--ink);
+}
+.help-head h2 { margin: 0; font-size: 19px; }
+.help-close {
+	font: inherit; font-size: 22px; line-height: 1; width: 36px; height: 36px; border-radius: 50%; border: 0;
+	background: rgba(255,255,255,.2); color: #fff; cursor: pointer;
+}
+.help-close:hover { background: rgba(255,255,255,.35); }
+.help-body { padding: 6px 20px 20px; font-size: 14px; }
+.help-body h3 { margin: 18px 0 6px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.help-body h3::before { content: ""; width: 6px; height: 18px; background: var(--red); border-radius: 3px; }
+.help-body ul { margin: 4px 0; padding-left: 20px; }
+.help-body li { margin: 3px 0; }
+.help-body .ball {
+	display: inline-block; width: 16px; height: 16px; border-radius: 50%; vertical-align: -3px;
+	border: 2px solid var(--ink); background: linear-gradient(var(--red) 0 44%, var(--ink) 44% 56%, #fff 56%);
+}
+.help-body .ok { text-align: center; margin-top: 18px; }
+.help-body .ok button {
+	font: inherit; font-weight: 800; color: #fff; background: var(--blue); border: 0; border-radius: 999px;
+	padding: 9px 40px; cursor: pointer;
+}
+</style>
+</head>
+<body>
+<header class="top">
+	<div class="top-inner">
+		<p class="eyebrow">Pokémon Boundless Black 2 v1.0.9 ・ 非公式</p>
+		<h1>ポケモン入手場所図鑑</h1>
+		<p class="lead">どのポケモンが、どこで（どんな条件で）手に入るかを調べられます。</p>
+		<nav>
+			<a href="../">日本語化 Webパッチャー</a>
+			<a href="https://github.com/gonu-0646/boundless-black-2-jp">日本語化パッチの説明</a>
+		</nav>
+	</div>
+</header>
+
+<main>
+	<div class="tabs" role="tablist">
+		<button type="button" class="tab" role="tab" id="tab-mon" aria-selected="true">ポケモンから探す</button>
+		<button type="button" class="tab" role="tab" id="tab-place" aria-selected="false">場所から探す</button>
+		<button type="button" class="help-btn" id="help-open" aria-haspopup="dialog">使い方</button>
+	</div>
+
+	<dialog class="help" id="help" aria-labelledby="help-title">
+		<div class="help-head">
+			<h2 id="help-title">使い方</h2>
+			<button type="button" class="help-close" id="help-close" aria-label="閉じる">×</button>
+		</div>
+		<div class="help-body">
+			<h3>ポケモンから探す</h3>
+			<ul>
+				<li>名前（ひらがなOK）・図鑑番号・場所・タイプで探せます</li>
+				<li>場所の名前を押すと、Lvと出現率が出ます</li>
+			</ul>
+
+			<h3>場所から探す</h3>
+			<ul>
+				<li>場所を選ぶと、そこで出るポケモンが出やすい順に並びます</li>
+			</ul>
+
+			<h3>しぼり込み</h3>
+			<ul>
+				<li><strong>時期</strong>：そのころに手に入るポケモンだけ</li>
+				<li><strong>季節</strong>：その季節に出るポケモンだけ</li>
+				<li><strong>図鑑チェック</strong>：右上のボール <span class="ball"></span> を押すと「捕まえた」になります（このブラウザにだけ保存）</li>
+			</ul>
+
+			<h3>マーク</h3>
+			<ul>
+				<li><span class="mark-post">★</span>：殿堂入り後</li>
+				<li>季節の表示なし：一年中出ます</li>
+			</ul>
+			<p class="ok"><button type="button" id="help-ok">わかった</button></p>
+		</div>
+	</dialog>
+
+	<section class="search" aria-label="条件">
+		<div id="mon-fields">
+			<h2>ポケモンを探す</h2>
+			<div class="fields">
+				<div class="field">
+					<label for="q-name">名前・図鑑番号</label>
+					<input id="q-name" type="search" placeholder="例：ピカチュウ、ぴかちゅう、25" autocomplete="off">
+				</div>
+				<div class="field">
+					<label for="q-place">場所</label>
+					<input id="q-place" type="search" placeholder="例：ヤグルマの森、42ばんどうろ" autocomplete="off">
+				</div>
+			</div>
+			<p class="types-label">タイプ <small>（2つまで選べます。両方を持つポケモンにしぼります）</small></p>
+			<div class="type-buttons" id="types"></div>
+		</div>
+		<div class="opts">
+			<label class="grp" id="how-wrap">入手方法
+				<select id="q-how">
+					<option value="">すべて</option>
+					<option value="wild">野生で出る</option>
+					<option value="special">伝説・イベント・ワープライド</option>
+					<option value="evo">進化で手に入る</option>
+					<option value="nothing">入手方法がない</option>
+				</select>
+			</label>
+			<label class="grp">時期
+				<select id="q-period">
+					<option value="">すべて</option>
+					<option value="pre">殿堂入り前（イッシュ）</option>
+					<option value="post">殿堂入り後（イッシュ）</option>
+					<option value="johto">ジョウト</option>
+				</select>
+			</label>
+			<label class="grp">季節
+				<select id="q-season">
+					<option value="">すべて</option>
+					<option value="春">春</option>
+					<option value="夏">夏</option>
+					<option value="秋">秋</option>
+					<option value="冬">冬</option>
+				</select>
+			</label>
+			<label class="grp" id="caught-wrap">図鑑チェック
+				<select id="q-caught">
+					<option value="">すべて</option>
+					<option value="no">まだ捕まえていない</option>
+					<option value="yes">捕まえた</option>
+				</select>
+			</label>
+			<label class="grp" id="sort-wrap">並べ替え
+				<select id="q-sort">
+					<option value="no">図鑑番号順</option>
+					<option value="name">名前順</option>
+					<option value="lv">出現Lvが低い順</option>
+				</select>
+			</label>
+			<label class="grp" id="open-wrap"><input type="checkbox" id="q-open"> 出現場所を最初から開く</label>
+			<button type="button" class="reset" id="reset">リセット</button>
+		</div>
+		<p class="filter-note" id="filter-note" hidden>時期・季節を選んでいるときは、条件に合う出現だけを表示しています。進化で手に入るものは、進化前が条件に合えば表示します。</p>
+	</section>
+
+	<div id="view-mon">
+		<p class="count"><span id="count"></span><span class="legend legend-pill"><span class="mark-post">★</span>＝殿堂入り後</span><span class="dex-progress" id="progress"></span></p>
+		<div class="list" id="list"></div>
+		<button type="button" class="more" id="more" hidden>もっと見る</button>
+	</div>
+
+	<div id="view-place" hidden>
+		<div class="place-layout">
+			<div class="place-side">
+				<input id="q-loc" type="search" placeholder="場所の名前でしぼる" autocomplete="off" aria-label="場所の名前でしぼる">
+				<div class="place-list" id="place-list"></div>
+			</div>
+			<div class="place-main" id="place-main"></div>
+		</div>
+	</div>
+</main>
+
+<footer>
+	<div class="inner">
+		<p>このページはファンが作った非公式のものです。株式会社ポケモン・任天堂・ゲームフリーク、および Boundless Black 2 の作者とは関係ありません。</p>
+		<p>データは Boundless Black 2 公式 Wiki（<a href="https://pokemonboundlessblack2.com/wiki/">pokemonboundlessblack2.com</a>）の情報をもとに、日本語化パッチの言葉で書き直したものです。まちがいがあるかもしれません。</p>
+		<p>出現率はその出現方法の中での割合です。季節の表示がないものは、どの季節でも出ます。図鑑チェックはこのブラウザの中だけに保存されます。</p>
+	</div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+	'use strict';
+	var DATA = window.BB2_DEX || [];
+	var TYPES = ['ノーマル', 'ほのお', 'みず', 'くさ', 'でんき', 'こおり', 'かくとう', 'どく', 'じめん',
+		'ひこう', 'エスパー', 'むし', 'いわ', 'ゴースト', 'ドラゴン', 'あく', 'はがね', 'フェアリー'];
+	var PERIOD_NAME = { pre: '殿堂入り前', post: '殿堂入り後', johto: 'ジョウト' };
+	var PAGE = 60;
+	var STORE = 'bb2-jp-dex-caught';
+	var $ = function (id) { return document.getElementById(id); };
+	var qName = $('q-name'), qPlace = $('q-place'), qHow = $('q-how'), qOpen = $('q-open'),
+		qPeriod = $('q-period'), qSeason = $('q-season'), qCaught = $('q-caught'), qSort = $('q-sort'), qLoc = $('q-loc');
+	var list = $('list'), more = $('more'), count = $('count');
+	var selected = [], view = 'mon', currentLoc = '';
+	var shown = 0, results = [];
+
+	function esc(s) {
+		return String(s).replace(/[&<>"']/g, function (c) {
+			return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+		});
+	}
+	// ひらがな→カタカナ、全角英数→半角、小文字化（あいまい検索用）
+	function norm(s) {
+		return String(s)
+			.replace(/[ぁ-ゖ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); })
+			.replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+			.replace(/\s+/g, '').toLowerCase();
+	}
+	function key(e) { return e.no + ':' + e.form; }
+	function fullName(e) { return e.name + (e.form ? '（' + e.form + '）' : ''); }
+
+	// ---- 図鑑チェック（localStorage） ----
+	var caught = {};
+	try { caught = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (err) { caught = {}; }
+	function isCaught(e) { return !!caught[key(e)]; }
+	function setCaught(e, v) {
+		if (v) caught[key(e)] = 1; else delete caught[key(e)];
+		try { localStorage.setItem(STORE, JSON.stringify(caught)); } catch (err) { /* 保存できない環境 */ }
+	}
+
+	// ---- 前処理 ----
+	var children = {};
+	DATA.forEach(function (e) {
+		e._name = norm(e.name + (e.form || ''));
+		e._places = norm(e.wild.map(function (w) { return w.loc; }).concat(e.special.map(function (s) { return s.loc; })).join('|'));
+		e.evo.forEach(function (v) { (children[v.f] = children[v.f] || []).push({ id: e.id, cond: v.cond }); });
+	});
+
+	// 時期・季節の条件に合う出現か
+	function rowOk(r) {
+		if (qPeriod.value && r.pg !== qPeriod.value) return false;
+		if (qSeason.value && r.se && r.se.indexOf(qSeason.value) < 0) return false;
+		return true;
+	}
+	function specialOk(s) { return !qPeriod.value || s.pg === qPeriod.value; }
+	function wildOk(e) {
+		return e.wild.some(function (w) { return w.rows.some(rowOk); });
+	}
+	// 自分で出る、または進化前が条件に合う（進化前をたどる）
+	var memo = {};
+	function obtainable(e, seen) {
+		if (memo[e.id] !== undefined) return memo[e.id];
+		seen = seen || {};
+		if (seen[e.id]) return false;
+		seen[e.id] = true;
+		var ok = wildOk(e) || e.special.some(specialOk) ||
+			e.evo.some(function (v) { return obtainable(DATA[v.f], seen); });
+		memo[e.id] = ok;
+		return ok;
+	}
+	function filtering() { return !!(qPeriod.value || qSeason.value); }
+
+	function minLv(e) {
+		var lo = Infinity;
+		e.wild.forEach(function (w) { w.rows.forEach(function (r) { if (rowOk(r) && r.lv) lo = Math.min(lo, +r.lv.split('〜')[0]); }); });
+		e.special.forEach(function (s) { if (specialOk(s) && s.lv) lo = Math.min(lo, +s.lv.split('〜')[0]); });
+		return lo;
+	}
+
+	// ---- タイプボタン ----
+	TYPES.forEach(function (t) {
+		var b = document.createElement('button');
+		b.type = 'button'; b.className = 'type-btn t-' + t; b.textContent = t;
+		b.setAttribute('aria-pressed', 'false');
+		b.addEventListener('click', function () {
+			var i = selected.indexOf(t);
+			if (i >= 0) selected.splice(i, 1);
+			else { selected.push(t); if (selected.length > 2) selected.shift(); }
+			syncTypes(); run();
+		});
+		$('types').appendChild(b);
+	});
+	function syncTypes() {
+		[].forEach.call($('types').children, function (b) {
+			b.setAttribute('aria-pressed', selected.indexOf(b.textContent) >= 0 ? 'true' : 'false');
+		});
+	}
+
+	function matches(e) {
+		var n = norm(qName.value);
+		if (n) {
+			if (/^\d+$/.test(n)) { if (String(e.no) !== String(+n)) return false; }
+			else if (e._name.indexOf(n) < 0) return false;
+		}
+		var p = norm(qPlace.value);
+		if (p && e._places.indexOf(p) < 0) return false;
+		for (var i = 0; i < selected.length; i++) if (e.types.indexOf(selected[i]) < 0) return false;
+		switch (qHow.value) {
+			case 'wild': if (!wildOk(e)) return false; break;
+			case 'special': if (!e.special.some(specialOk)) return false; break;
+			case 'evo': if (!e.evo.length) return false; break;
+			case 'nothing': if (e.wild.length || e.special.length || e.evo.length) return false; break;
+		}
+		if (filtering() && qHow.value !== 'nothing' && !obtainable(e)) return false;
+		if (qCaught.value === 'yes' && !isCaught(e)) return false;
+		if (qCaught.value === 'no' && isCaught(e)) return false;
+		return true;
+	}
+
+	// ---- カード ----
+	function rowsHtml(rows) {
+		return '<table class="slots"><thead><tr><th>出現方法</th><th>Lv</th><th>出現率</th></tr></thead><tbody>' +
+			rows.map(function (r) {
+				return '<tr><td>' + esc(r.m) + tagsHtml(r) + '</td><td>' + esc(r.lv) + '</td><td>' + esc(r.r) + '</td></tr>';
+			}).join('') + '</tbody></table>';
+	}
+	function tagsHtml(r) {
+		var t = '';
+		if (r.note) t += '<span class="tag form">' + esc(r.note) + '</span>';
+		if (r.se) t += '<span class="tag season">' + esc(r.se) + '</span>';
+		t += phHtml(r.ph);
+		return t;
+	}
+	// 「殿堂入り後」は文字だと多すぎるので★マークにする
+	function phHtml(ph) {
+		if (!ph) return '';
+		if (ph === '殿堂入り後') return '<span class="mark-post" title="殿堂入り後" aria-label="殿堂入り後">★</span>';
+		return '<span class="tag">' + esc(ph) + '</span>';
+	}
+	function placeHit(loc) {
+		var p = norm(qPlace.value);
+		return p && norm(loc).indexOf(p) >= 0;
+	}
+	function lvRange(lvs) {
+		var nums = [];
+		lvs.forEach(function (s) { s.split('〜').forEach(function (x) { nums.push(+x); }); });
+		var lo = Math.min.apply(null, nums), hi = Math.max.apply(null, nums);
+		return lo === hi ? String(lo) : lo + '〜' + hi;
+	}
+
+	// 進化の流れ：いちばん前の進化前までさかのぼって、枝分かれを含めて全部出す
+	function chainHtml(e) {
+		var root = e, guard = 0;
+		while (root.evo.length && guard++ < 5) root = DATA[root.evo[0].f];
+		if (!children[root.id]) return '';
+		var out = [], seen = {};
+		(function walk(id, depth, cond) {
+			if (seen[id]) return;
+			seen[id] = true;
+			var x = DATA[id];
+			var name = '<button type="button" class="link" data-go="' + esc(x.name) + '">' + esc(fullName(x)) + '</button>';
+			if (x.id === e.id) name = '<span class="now">' + esc(fullName(x)) + '</span>';
+			out.push('<li style="padding-left:' + (depth * 16) + 'px">' + (depth ? '<span class="arrow">→</span> ' : '') + name +
+				(cond ? ' <span class="cond">' + esc(cond) + '</span>' : '') + '</li>');
+			(children[id] || []).forEach(function (c) { walk(c.id, depth + 1, c.cond); });
+		})(root.id, 0, '');
+		return '<div class="sec"><span class="sec-title">進化の流れ</span><ul class="chain">' + out.join('') + '</ul></div>';
+	}
+
+	function card(e) {
+		var f = filtering();
+		var got = isCaught(e);
+		var h = '<article class="card' + (got ? ' is-caught' : '') + '" data-id="' + e.id + '"><div class="card-head">' +
+			'<span class="no">No.' + ('000' + e.no).slice(-4) + '</span>' +
+			'<h3 class="name">' + esc(e.name) + (e.form ? '<span class="form">' + esc(e.form) + '</span>' : '') + '</h3>' +
+			'<div class="badges">' + e.types.map(function (t) { return '<span class="badge t-' + esc(t) + '">' + esc(t) + '</span>'; }).join('') + '</div>' +
+			'<button type="button" class="caught" aria-pressed="' + got + '" title="捕まえた" aria-label="' + esc(fullName(e)) + 'を捕まえた"></button>' +
+			'</div><div class="card-body">';
+		var any = false;
+		var wild = e.wild.map(function (w) {
+			return { loc: w.loc, rows: f ? w.rows.filter(rowOk) : w.rows };
+		}).filter(function (w) { return w.rows.length; });
+		if (wild.length) {
+			any = true;
+			h += '<div class="sec"><span class="sec-title">野生で出る場所</span>' + wild.map(function (w) {
+				var lv = w.rows.map(function (r) { return r.lv; }).filter(Boolean);
+				var open = qOpen.checked || placeHit(w.loc) || wild.length === 1;
+				return '<details class="loc"' + (open ? ' open' : '') + '><summary>' + esc(w.loc) +
+					'<span class="meta">' + (lv.length ? 'Lv ' + esc(lvRange(lv)) : '') + '</span></summary>' + rowsHtml(w.rows) + '</details>';
+			}).join('') + '</div>';
+		}
+		var sp = f ? e.special.filter(specialOk) : e.special;
+		if (sp.length) {
+			any = true;
+			h += '<div class="sec"><span class="sec-title">伝説・イベントなど</span><ul>' + sp.map(function (s) {
+				return '<li>' + esc(s.loc) + '<span class="tag form">' + esc(s.kind) + '</span>' +
+					(s.lv ? '　Lv ' + esc(s.lv) : '') + phHtml(s.ph) + '</li>';
+			}).join('') + '</ul></div>';
+		}
+		var ch = chainHtml(e);
+		if (ch) { any = any || e.evo.length > 0; h += ch; }
+		if (!any) h += '<p class="none">' + (f ? 'この条件では手に入りません。' : 'このゲームでの入手方法は見つかっていません。') + '</p>';
+		return h + '</div></article>';
+	}
+
+	function render(reset) {
+		if (reset) { list.innerHTML = ''; shown = 0; }
+		var next = results.slice(shown, shown + PAGE);
+		list.insertAdjacentHTML('beforeend', next.map(card).join(''));
+		shown += next.length;
+		more.hidden = shown >= results.length;
+		if (!results.length) list.innerHTML = '<p class="empty">見つかりませんでした。条件を変えてみてください。</p>';
+	}
+
+	function sortResults() {
+		var s = qSort.value;
+		if (s === 'name') results.sort(function (a, b) { return a.name.localeCompare(b.name, 'ja') || a.no - b.no || a.id - b.id; });
+		else if (s === 'lv') {
+			results.forEach(function (e) { e._lv = minLv(e); });
+			results.sort(function (a, b) { return a._lv - b._lv || a.no - b.no || a.id - b.id; });
+		}
+	}
+
+	function progress() {
+		var n = DATA.filter(isCaught).length;
+		$('progress').innerHTML = '捕まえた <b>' + n + '</b> / ' + DATA.length;
+	}
+
+	function run() {
+		memo = {};
+		$('filter-note').hidden = !filtering();
+		if (view === 'place') { renderPlaces(); saveUrl(); return; }
+		results = DATA.filter(matches);
+		sortResults();
+		count.innerHTML = '<b>' + results.length + '</b> 件';
+		progress();
+		render(true);
+		saveUrl();
+	}
+
+	// ---- 場所から探す ----
+	var PLACES = (function () {
+		var m = {};
+		function add(loc, pg) {
+			var p = m[loc] || (m[loc] = { loc: loc, wild: [], special: [], johto: 0, unova: 0 });
+			if (pg === 'johto') p.johto++; else p.unova++;
+			return p;
+		}
+		DATA.forEach(function (e) {
+			e.wild.forEach(function (w) {
+				w.rows.forEach(function (r) { add(w.loc, r.pg).wild.push({ e: e, r: r }); });
+			});
+			e.special.forEach(function (s) { add(s.loc, s.pg).special.push({ e: e, s: s }); });
+		});
+		var arr = Object.keys(m).map(function (k) { return m[k]; });
+		arr.forEach(function (p) { p.region = p.johto > p.unova ? 'ジョウト' : 'イッシュ'; p._n = norm(p.loc); });
+		var numKey = function (s) { return norm(s).replace(/\d+/g, function (d) { return ('0000' + d).slice(-4); }); };
+		arr.sort(function (a, b) { return numKey(a.loc).localeCompare(numKey(b.loc), 'ja'); });
+		return arr;
+	})();
+	var METHOD_ORDER = ['草むら', '濃い草むら', '揺れる草むら・砂煙・影', 'なみのり', 'なみのり（水面の泡）', 'つり', 'つり（水面の泡）', '隠し穴'];
+
+	function renderPlaces() {
+		var q = norm(qLoc.value);
+		var groups = { 'イッシュ': [], 'ジョウト': [] };
+		PLACES.forEach(function (p) {
+			if (q && p._n.indexOf(q) < 0) return;
+			var n = countAt(p);
+			if (!n) return;
+			groups[p.region].push('<button type="button" data-loc="' + esc(p.loc) + '"' + (p.loc === currentLoc ? ' aria-current="true"' : '') + '>' +
+				esc(p.loc) + '<small>' + n + '</small></button>');
+		});
+		var h = '';
+		Object.keys(groups).forEach(function (g) {
+			if (groups[g].length) h += '<h3>' + g + '</h3>' + groups[g].join('');
+		});
+		$('place-list').innerHTML = h || '<p class="none">見つかりませんでした。</p>';
+		renderPlace();
+	}
+	function countAt(p) {
+		var ids = {};
+		p.wild.forEach(function (x) { if (rowOk(x.r)) ids[x.e.id] = 1; });
+		p.special.forEach(function (x) { if (specialOk(x.s)) ids[x.e.id] = 1; });
+		return Object.keys(ids).length;
+	}
+	function monCell(e) {
+		return '<button type="button" class="link" data-go="' + esc(e.name) + '">' + esc(fullName(e)) + '</button>' +
+			(isCaught(e) ? '<span class="got">●捕まえた</span>' : '');
+	}
+	function typesCell(e) {
+		return e.types.map(function (t) { return '<span class="mini t-' + esc(t) + '">' + esc(t) + '</span>'; }).join('');
+	}
+	function renderPlace() {
+		var box = $('place-main');
+		var p = PLACES.filter(function (x) { return x.loc === currentLoc; })[0];
+		if (!p) { box.innerHTML = '<p class="none">左の一覧から場所を選んでください。</p>'; return; }
+		var h = '<h2>' + esc(p.loc) + '</h2><p class="filter-note">' + p.region + '<span class="legend"><span class="mark-post">★</span>＝殿堂入り後</span></p>';
+		var byMethod = {};
+		p.wild.forEach(function (x) { if (rowOk(x.r)) (byMethod[x.r.m] = byMethod[x.r.m] || []).push(x); });
+		var methods = Object.keys(byMethod).sort(function (a, b) {
+			var ia = METHOD_ORDER.indexOf(a), ib = METHOD_ORDER.indexOf(b);
+			return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+		});
+		methods.forEach(function (m) {
+			var rows = byMethod[m].slice().sort(function (a, b) {
+				return (parseFloat(b.r.r) || 0) - (parseFloat(a.r.r) || 0) || a.e.no - b.e.no;
+			});
+			h += '<h4>' + esc(m) + '</h4><table class="mons"><thead><tr><th>ポケモン</th><th class="types-col">タイプ</th><th>Lv</th><th>出現率</th></tr></thead><tbody>' +
+				rows.map(function (x) {
+					var t = '';
+					if (x.r.note) t += '<span class="tag form">' + esc(x.r.note) + '</span>';
+					if (x.r.se) t += '<span class="tag season">' + esc(x.r.se) + '</span>';
+					t += phHtml(x.r.ph);
+					return '<tr><td>' + monCell(x.e) + t + '</td><td class="types-col">' + typesCell(x.e) + '</td><td>' + esc(x.r.lv) + '</td><td>' + esc(x.r.r) + '</td></tr>';
+				}).join('') + '</tbody></table>';
+		});
+		var sp = p.special.filter(function (x) { return specialOk(x.s); });
+		if (sp.length) {
+			h += '<h4>伝説・イベントなど</h4><table class="mons"><thead><tr><th>ポケモン</th><th class="types-col">タイプ</th><th>Lv</th><th>条件</th></tr></thead><tbody>' +
+				sp.map(function (x) {
+					return '<tr><td>' + monCell(x.e) + '<span class="tag form">' + esc(x.s.kind) + '</span></td><td class="types-col">' + typesCell(x.e) +
+						'</td><td>' + esc(x.s.lv) + '</td><td>' + phHtml(x.s.ph) + '</td></tr>';
+				}).join('') + '</tbody></table>';
+		}
+		if (!methods.length && !sp.length) h += '<p class="none">この条件では出るポケモンがいません。</p>';
+		box.innerHTML = h;
+	}
+
+	// ---- 画面の切り替え ----
+	function setView(v) {
+		view = v;
+		$('tab-mon').setAttribute('aria-selected', v === 'mon');
+		$('tab-place').setAttribute('aria-selected', v === 'place');
+		$('view-mon').hidden = v !== 'mon';
+		$('view-place').hidden = v !== 'place';
+		['mon-fields', 'how-wrap', 'caught-wrap', 'sort-wrap', 'open-wrap'].forEach(function (id) { $(id).hidden = v !== 'mon'; });
+		run();
+	}
+
+	// ---- URL に条件を残す ----
+	function saveUrl() {
+		var p = new URLSearchParams();
+		if (view === 'place') { p.set('view', 'place'); if (currentLoc) p.set('loc', currentLoc); }
+		else {
+			if (qName.value) p.set('q', qName.value);
+			if (qPlace.value) p.set('place', qPlace.value);
+			if (selected.length) p.set('type', selected.join(','));
+			if (qHow.value) p.set('how', qHow.value);
+			if (qSort.value !== 'no') p.set('sort', qSort.value);
+		}
+		if (qPeriod.value) p.set('period', qPeriod.value);
+		if (qSeason.value) p.set('season', qSeason.value);
+		var s = p.toString();
+		history.replaceState(null, '', s ? '?' + s : location.pathname);
+	}
+	function pick(sel, v) {
+		for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) { sel.value = v; return; }
+		sel.value = sel.options[0].value;
+	}
+	function loadUrl() {
+		var p = new URLSearchParams(location.search);
+		qName.value = p.get('q') || '';
+		qPlace.value = p.get('place') || '';
+		selected = (p.get('type') || '').split(',').filter(function (t) { return TYPES.indexOf(t) >= 0; }).slice(0, 2);
+		pick(qHow, p.get('how') || '');
+		pick(qSort, p.get('sort') || 'no');
+		pick(qPeriod, p.get('period') || '');
+		pick(qSeason, p.get('season') || '');
+		currentLoc = p.get('loc') || '';
+		syncTypes();
+		return p.get('view') === 'place' ? 'place' : 'mon';
+	}
+
+	// ---- イベント ----
+	var timer;
+	function later() { clearTimeout(timer); timer = setTimeout(run, 120); }
+	qName.addEventListener('input', later);
+	qPlace.addEventListener('input', later);
+	qLoc.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(renderPlaces, 120); });
+	[qHow, qPeriod, qSeason, qCaught, qSort].forEach(function (s) { s.addEventListener('change', run); });
+	qOpen.addEventListener('change', function () { render(true); });
+	more.addEventListener('click', function () { render(false); });
+	$('tab-mon').addEventListener('click', function () { setView('mon'); });
+	$('tab-place').addEventListener('click', function () { setView('place'); });
+	// 使い方
+	var help = $('help');
+	function openHelp() { if (help.showModal) help.showModal(); else help.setAttribute('open', ''); }
+	function closeHelp() { if (help.close) help.close(); else help.removeAttribute('open'); }
+	$('help-open').addEventListener('click', openHelp);
+	$('help-close').addEventListener('click', closeHelp);
+	$('help-ok').addEventListener('click', closeHelp);
+	help.addEventListener('click', function (ev) { if (ev.target === help) closeHelp(); });
+
+	$('reset').addEventListener('click', function () {
+		qName.value = ''; qPlace.value = ''; qHow.value = ''; qPeriod.value = ''; qSeason.value = '';
+		qCaught.value = ''; qSort.value = 'no'; qLoc.value = ''; selected = []; syncTypes(); run();
+	});
+
+	list.addEventListener('click', function (ev) {
+		var b = ev.target.closest('.caught');
+		if (b) {
+			var cardEl = b.closest('.card'), e = DATA[+cardEl.getAttribute('data-id')];
+			var v = !isCaught(e);
+			setCaught(e, v);
+			b.setAttribute('aria-pressed', v);
+			cardEl.classList.toggle('is-caught', v);
+			progress();
+			return;
+		}
+		goTo(ev);
+	});
+	$('place-list').addEventListener('click', function (ev) {
+		var b = ev.target.closest('button[data-loc]');
+		if (!b) return;
+		currentLoc = b.getAttribute('data-loc');
+		[].forEach.call($('place-list').querySelectorAll('button[aria-current]'), function (x) { x.removeAttribute('aria-current'); });
+		b.setAttribute('aria-current', 'true');
+		renderPlace(); saveUrl();
+		if (window.innerWidth <= 760) $('place-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+	});
+	$('place-main').addEventListener('click', goTo);
+	// ポケモンの名前を押すと、そのポケモンを「ポケモンから探す」で出す
+	function goTo(ev) {
+		var b = ev.target.closest('[data-go]');
+		if (!b) return;
+		qName.value = b.getAttribute('data-go'); qPlace.value = ''; selected = []; syncTypes(); qHow.value = ''; qCaught.value = '';
+		setView('mon');
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	}
+
+	setView(loadUrl());
+})();
+</script>
+</body>
+</html>
