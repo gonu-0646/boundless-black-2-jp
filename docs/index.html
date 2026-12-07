@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pokémon Boundless Black 2 日本語化 Webパッチャー</title>
-<meta name="description" content="Pokémon Boundless Black 2 v1.0.9 の非公式日本語化パッチ（ver1.2.0／旧版 ver1.1.1・ver1.1.0 も選択可）をブラウザ上で適用するためのページです。">
+<meta name="description" content="Pokémon Boundless Black 2 v1.0.9 の非公式日本語化パッチ（ver1.2.1／旧版 ver1.2.0・ver1.1.1・ver1.1.0 も選択可）をブラウザ上で適用するためのページです。">
 <meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Boundless Black 2 日本語化">
@@ -275,7 +275,7 @@
 <body>
 <header class="hero">
 	<div class="wrap">
-		<p class="eyebrow"><span class="badge">最新 ver1.2.0</span><span>本家 v1.0.9 対応・非公式</span></p>
+		<p class="eyebrow"><span class="badge">最新 ver1.2.1</span><span>本家 v1.0.9 対応・非公式</span></p>
 		<h1>Pokémon Boundless Black 2<small>日本語化 Webパッチャー</small></h1>
 		<ul class="lead-nav">
 			<li><a class="nav-btn" href="https://github.com/gonu-0646/boundless-black-2-jp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>手順</a></li>
@@ -328,16 +328,16 @@
 
 	<section class="card" id="result-box" aria-labelledby="step3-title" hidden>
 		<h2 class="result-head" id="step3-title" style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>完了しました</h2>
-		<a id="download-link" class="btn success" href="#" download="bb2-jp-ver1.2.0.nds">
+		<a id="download-link" class="btn success" href="#" download="bb2-jp-ver1.2.1.nds">
 			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-			<span id="download-label">bb2-jp-ver1.2.0.nds をダウンロード</span>
+			<span id="download-label">bb2-jp-ver1.2.1.nds をダウンロード</span>
 		</a>
 		<p class="dl-meta" id="download-meta">ダウンロードが自動で始まらない場合は、上のボタンを押してください。</p>
 		<div id="verify-status" class="status" role="status" aria-live="polite" hidden></div>
 		<div class="next-steps">
 			<p>このあとやること</p>
 			<ol>
-				<li>ROMのファイル名を、お使いのセーブファイル名と揃えてください（例：ROMが <code id="ex-rom">bb2-jp-ver1.2.0.nds</code> ならセーブは <code id="ex-sav">bb2-jp-ver1.2.0.sav</code>／環境によって拡張子は異なります）。</li>
+				<li>ROMのファイル名を、お使いのセーブファイル名と揃えてください（例：ROMが <code id="ex-rom">bb2-jp-ver1.2.1.nds</code> ならセーブは <code id="ex-sav">bb2-jp-ver1.2.1.sav</code>／環境によって拡張子は異なります）。</li>
 				<li>念のため、移行前にセーブデータのバックアップを取ってください。</li>
 				<li>起動しない場合は、下の<a href="#faq">よくある質問</a>をご覧ください。</li>
 				<li>表示がおかしいところを見つけた場合は、<a href="#bug-report">不具合の報告</a>からお知らせください。</li>
@@ -353,8 +353,8 @@
 				<li><strong>ROM本体のアップロードは行われません。</strong>パッチ処理はすべてお使いのブラウザの中で完結します。</li>
 				<li>パッチ処理はROMを少しずつ読み込みながら行うため、<strong>スマートフォンでも動作するよう軽量化しています</strong>。ただし、機種やブラウザによってはメモリ不足で失敗することがあります。その場合は、他のタブやアプリを閉じてもう一度試すか、PCでお試しください。</li>
 				<li>対応するROMは、本家公式パッチャーで Boundless Black 2 v1.0.9 を適用したもの（ファイルサイズ 536,870,912 バイト／ゲームコード IMWE）です。US版のバニラROMには直接当てられません。</li>
-				<li><strong>日本版『ポケットモンスター ブラック2』のROMからも、直接 ver1.2.0 が作れます。</strong>本家パッチャーを使う必要はありません。対応しているのは Rev 1 の吸い出したままのROM（536,870,912 バイト／CRC32 29C68B2B）です。パッチが大きい（約73MB）ので、読み込みに少し時間がかかります。</li>
-				<li>旧バージョン（ver1.1.0・ver1.1.1）適用済みのROMを選ぶと、自動で判別されて ver1.2.0 へのアップデートパッチが当たります。ver1.2.0 適用済みのROMは、そのままお使いください（パッチを当てる必要はありません）。</li>
+				<li><strong>日本版『ポケットモンスター ブラック2』のROMからも、直接 ver1.2.1 が作れます。</strong>本家パッチャーを使う必要はありません。対応しているのは Rev 1 の吸い出したままのROM（536,870,912 バイト／CRC32 29C68B2B）です。パッチが大きい（約73MB）ので、読み込みに少し時間がかかります。</li>
+				<li>旧バージョン（ver1.1.0・ver1.1.1・ver1.2.0）適用済みのROMを選ぶと、自動で判別されて ver1.2.1 へのアップデートパッチが当たります。ver1.2.1 適用済みのROMは、そのままお使いください（パッチを当てる必要はありません）。</li>
 				<li>適用には数十秒かかることがあります。処理中はこのタブを閉じないでください。</li>
 				<li>セーブデータは本家 v1.0.9 と互換性があります。ダウンロードしたROMのファイル名を、お使いのセーブファイル名と揃えてください。念のため移行前にバックアップを取ってください。</li>
 			</ul>
@@ -372,7 +372,7 @@
 		<details class="acc">
 			<summary><span class="q">Q.</span>日本版の『ブラック2』から作れますか？</summary>
 			<div class="acc-body">
-				<p>作れます。日本版『ポケットモンスター ブラック2』のROMを選ぶだけで、直接 ver1.2.0 が作成されます。本家公式パッチャーを使う必要はありません。</p>
+				<p>作れます。日本版『ポケットモンスター ブラック2』のROMを選ぶだけで、直接 ver1.2.1 が作成されます。本家公式パッチャーを使う必要はありません。</p>
 				<p>対応しているのは Rev 1 の、吸い出したままのROM（512 MB／CRC32 が 29C68B2B のもの）です。</p>
 			</div>
 		</details>
@@ -398,7 +398,7 @@
 		<details class="acc">
 			<summary><span class="q">Q.</span>前のセーブデータで続きから遊べますか？</summary>
 			<div class="acc-body">
-				<p>遊べます。本家 v1.0.9・ver1.1.0・ver1.1.1・ver1.2.0 のセーブはそのまま使えます。ROMのファイル名をセーブファイル名と揃えてください。念のため、移行前にバックアップを取ってください。</p>
+				<p>遊べます。本家 v1.0.9・ver1.1.0・ver1.1.1・ver1.2.0・ver1.2.1 のセーブはそのまま使えます。ROMのファイル名をセーブファイル名と揃えてください。念のため、移行前にバックアップを取ってください。</p>
 				<p>ただし、英語版で捕まえたポケモンの名前は英語のまま残ります。</p>
 			</div>
 		</details>
