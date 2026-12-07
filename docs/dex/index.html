@@ -159,6 +159,15 @@ footer p { margin: 6px 0; }
 .opts-foot .reset { margin-left: auto; }
 .dex-progress { margin-left: auto; font-size: 13px; color: var(--sub); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; }
 .dex-progress b { color: var(--red); font-size: 16px; }
+.dex-progress { display: inline-flex; align-items: center; gap: 4px; }
+.mini-ball {
+	position: relative; display: inline-block; width: 18px; height: 18px; border-radius: 50%; margin-left: 4px; flex: none;
+	border: 2px solid var(--ink); background: linear-gradient(var(--red) 0 44%, var(--ink) 44% 56%, #fff 56%);
+}
+.mini-ball::after {
+	content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -4px 0 0 -4px;
+	border-radius: 50%; background: #fff; border: 1px solid var(--ink);
+}
 .filter-note { font-size: 12px; color: var(--sub); margin: 4px 0 0; }
 
 /* 捕まえた印（ボール） */
@@ -645,7 +654,7 @@ dialog.help::backdrop { background: rgba(0,0,0,.5); }
 
 	function progress() {
 		var n = DATA.filter(isCaught).length;
-		$('progress').innerHTML = '捕まえた <b>' + n + '</b> / ' + DATA.length;
+		$('progress').innerHTML = '捕まえた <b>' + n + '</b> / ' + DATA.length + '<span class="mini-ball" aria-hidden="true"></span>';
 	}
 
 	function run() {
