@@ -311,11 +311,11 @@ dialog.help::backdrop { background: rgba(0,0,0,.5); }
 			<div class="fields">
 				<div class="field">
 					<label for="q-name">名前・図鑑番号</label>
-					<input id="q-name" type="search" placeholder="例：ピカチュウ、ぴかちゅう、25" autocomplete="off">
+					<input id="q-name" type="search" enterkeyhint="search" placeholder="例：ピカチュウ、ぴかちゅう、25" autocomplete="off">
 				</div>
 				<div class="field">
 					<label for="q-place">場所</label>
-					<input id="q-place" type="search" placeholder="例：ヤグルマの森、42ばんどうろ" autocomplete="off">
+					<input id="q-place" type="search" enterkeyhint="search" placeholder="例：ヤグルマの森、42ばんどうろ" autocomplete="off">
 				</div>
 			</div>
 			<p class="types-label">タイプ <small>（2つまで選べます。両方を持つポケモンにしぼります）</small></p>
@@ -771,6 +771,18 @@ dialog.help::backdrop { background: rgba(0,0,0,.5); }
 	var timer;
 	function later() { clearTimeout(timer); timer = setTimeout(run, 120); }
 	qName.addEventListener('input', later);
+	// エンター（スマホの「検索」「改行」）で、すぐ検索して結果までスクロールする
+	function onEnter(ev) {
+		if (ev.key !== 'Enter' || ev.isComposing || ev.keyCode === 229) return;  // 変換の確定は除く
+		ev.preventDefault();
+		clearTimeout(timer);
+		run();
+		ev.target.blur();  // スマホのキーボードを閉じる
+		var top = document.querySelector('#view-mon .count').getBoundingClientRect().top + window.pageYOffset - 12;
+		window.scrollTo({ top: top, behavior: 'smooth' });
+	}
+	qName.addEventListener('keydown', onEnter);
+	qPlace.addEventListener('keydown', onEnter);
 	qPlace.addEventListener('input', later);
 	qLoc.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(renderPlaces, 120); });
 	[qHow, qPeriod, qSeason, qCaught, qSort].forEach(function (s) { s.addEventListener('change', run); });
