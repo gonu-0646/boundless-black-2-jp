@@ -145,8 +145,18 @@ footer p { margin: 6px 0; }
 	background: #dcdcdc; color: var(--sub); border-radius: 10px 10px 0 0; margin-right: 4px;
 }
 .tab[aria-selected=true] { background: var(--ink); color: #fff; }
-.opts select { max-width: 100%; }
-.opts .grp { display: inline-flex; align-items: center; gap: 6px; }
+.opts {
+	display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px 20px; align-items: center;
+}
+.opts .grp { display: grid; grid-template-columns: 6.5em 1fr; align-items: center; gap: 8px; margin: 0; }
+.opts .grp select {
+	width: 100%; max-width: none; height: 38px; padding: 0 10px; font-size: 15px;
+	border: 2px solid var(--line); border-radius: 8px; background-color: #fafafa; color: var(--ink);
+}
+.opts .grp select:focus { border-color: var(--blue); outline: none; background-color: #fff; }
+.opts-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+.opts-foot label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.opts-foot .reset { margin-left: auto; }
 .dex-progress { margin-left: auto; font-size: 13px; color: var(--sub); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; }
 .dex-progress b { color: var(--red); font-size: 16px; }
 .filter-note { font-size: 12px; color: var(--sub); margin: 4px 0 0; }
@@ -374,8 +384,10 @@ dialog.help::backdrop { background: rgba(0,0,0,.5); }
 					<option value="lv">出現Lvが低い順</option>
 				</select>
 			</label>
-			<label class="grp" id="open-wrap"><input type="checkbox" id="q-open"> 出現場所を最初から開く</label>
-			<button type="button" class="reset" id="reset">リセット</button>
+			<div class="opts-foot">
+				<label id="open-wrap"><input type="checkbox" id="q-open"> 出現場所を最初から開く</label>
+				<button type="button" class="reset" id="reset">リセット</button>
+			</div>
 		</div>
 		<p class="filter-note" id="filter-note" hidden>時期・季節を選んでいるときは、条件に合う出現だけを表示しています。進化で手に入るものは、進化前が条件に合えば表示します。</p>
 	</section>
