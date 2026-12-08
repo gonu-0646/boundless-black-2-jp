@@ -13,13 +13,12 @@ Xで不具合を報告してくれた方、ありがとうございます。報�
 
 ブラウザだけで当てられる **Webパッチャー** がかんたんです。ROMを選んでボタンを押すだけで、ROMがどこかにアップロードされることはありません。
 
-- Webパッチャー：https://gonu-0646.github.io/boundless-black-2-jp/
-
 持っているROMによって、やり方が少し変わります。
 
 ### 日本版『ブラック2』のROMを持っている人
 
 1. Webパッチャーに日本版のROMを入れて、ボタンを押す
+   - Webパッチャー：https://gonu-0646.github.io/boundless-black-2-jp/
 
 これだけです。本家のパッチャーはいりません。
 
@@ -28,6 +27,7 @@ Xで不具合を報告してくれた方、ありがとうございます。報�
 1. 本家公式パッチャーに US版のROMを入れて、Boundless Black 2 v1.0.9 のROMを作る
    - 本家公式パッチャー：https://magickappy.github.io/boundless-black-2/download
 2. できたROMを Webパッチャーに入れて、ボタンを押す
+   - Webパッチャー：https://gonu-0646.github.io/boundless-black-2-jp/
 
 ### 使えるROM
 
