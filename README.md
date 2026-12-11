@@ -8,7 +8,7 @@
 Xで不具合を報告してくれた方、ありがとうございます。報告をもとに少しずつ直しています。
 
 Discordサーバー「BB2 FOR JP」も作りました。不具合の報告や質問、雑談などはこちらでもどうぞ
-- https://discord.gg/Yg4rKQ2PsC
+- https://discord.gg/praDaE3XXb
 
 ## 当て方
 
