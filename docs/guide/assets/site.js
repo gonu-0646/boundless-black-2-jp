@@ -514,10 +514,12 @@
 		{ s: ['.quick', '.menubtn'], t: 'ページの移動', d: 'ストーリー攻略・野生ポケモンなど\n見たいページに移動できます' },
 		{ s: ['.aboutopen'], t: '作者', d: 'Discord サーバー「BB2 FOR JP」\nここから参加できます　気軽に来てください\n不具合や要望は Discord か X の DM で',
 			alt: 'Discord サーバー「BB2 FOR JP」\nページのいちばん下のボタンから参加できます\n不具合や要望は Discord か X の DM で', hl: 'Discord サーバー「BB2 FOR JP」' },
-		{ s: ['.howopen'], t: '使い方', d: 'このサイトの使い方は\nここからいつでも見直せます' },
-		{ s: ['.setopen'], t: '設定', d: '難易度・最初のポケモン・進み具合などを選ぶと\nサイト全体がもっと便利になります' },
+		{ s: ['.howopen'], t: '使い方', d: 'このサイトの使い方は\nここからいつでも見直せます', sp: 'このサイトの使い方は\n左上のメニューからいつでも見直せます' },
+		{ s: ['.setopen'], t: '設定', d: '難易度・最初のポケモン・進み具合などを選ぶと\nサイト全体がもっと便利になります',
+			sp: '左上のメニューの「設定」で\n難易度・最初のポケモン・進み具合などを選ぶと\nサイト全体がもっと便利になります' },
 		{ s: ['.capbtn'], t: '上限', d: 'いまのレベル上限です\n押すと進み具合を選べます' },
-		{ s: ['.themebtn'], t: 'モード', d: '押すと、ダークモードとライトモードを\n切り替えられます\n明るさのほかにも、何かが変わるかも…？' },
+		{ s: ['.tools .themebtn'], t: 'モード', d: '押すと、ダークモードとライトモードを\n切り替えられます\n明るさのほかにも、何かが変わるかも…？',
+			sp: '左上のメニューの「明るさ」で\nダークモードとライトモードを切り替えられます\n明るさのほかにも、何かが変わるかも…？' },
 		{ s: ['.mebtn'], t: 'アイコン', d: 'トレーナーカードを開きます\nアイコン・名前・手持ちを登録すると\nトレーナーとの相性がわかります', last: '設定する' }
 	];
 	/* ページごとの案内：そのページをはじめて開いたときに 1 回だけ */
@@ -594,7 +596,9 @@
 				if (all[n].getBoundingClientRect().width > 0 && !all[n].closest('[hidden]')) return all[n];
 			}
 		}
-		return null;
+		/* スマホでメニューの中に入っているボタンは、三本線のボタンを指す */
+		var mb = st.sp && document.querySelector('.menubtn');
+		return mb && mb.getBoundingClientRect().width > 0 ? mb : null;
 	}
 	function tourShow(i) {
 		if (!tour) return;
@@ -605,7 +609,7 @@
 			var rr = el.getBoundingClientRect();
 			if (rr.top < 90 || rr.bottom > innerHeight - 40) scrollTo({ top: Math.max(0, scrollY + rr.top - 110), behavior: 'instant' });
 		}
-		card.innerHTML = '<p class="tour-n">' + (i + 1) + ' / ' + steps.length + '</p><h3>' + esc(st.t) + '</h3><p>' + (!el && st.alt ? st.alt : st.d).split('\n').map(function (x) { x = esc(x); return st.hl ? x.split(esc(st.hl)).join('<b class="tour-hl">' + esc(st.hl) + '</b>') : x; }).join('<br>') + '</p>'
+		card.innerHTML = '<p class="tour-n">' + (i + 1) + ' / ' + steps.length + '</p><h3>' + esc(st.t) + '</h3><p>' + (!el && st.alt ? st.alt : st.sp && el && el.matches('.menubtn') ? st.sp : st.d).split('\n').map(function (x) { x = esc(x); return st.hl ? x.split(esc(st.hl)).join('<b class="tour-hl">' + esc(st.hl) + '</b>') : x; }).join('<br>') + '</p>'
 			+ (st.icons ? '<ul class="tour-icons">' + FMLIST.map(function (f) { return '<li><span class="fm fm-' + f[0] + '">' + f[1] + '</span>' + esc(f[2]) + '</li>'; }).join('') + '</ul>' : '')
 			+ '<div class="tour-btns">' + (i === steps.length - 1 ? '' : '<button type="button" class="tour-skip" data-tour="end">スキップ</button>') + '<span></span>'
 			+ (i ? '<button type="button" class="tour-back" data-tour="back">戻る</button>' : '')

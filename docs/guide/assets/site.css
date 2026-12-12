@@ -2158,6 +2158,34 @@ dialog.settings { position: fixed; inset: 0; height: fit-content; }
 @media (prefers-reduced-motion: reduce) { .dy-c, .dy-medal, .dy-card { animation: none; } .dy-c { display: none; } }
 .dy-medal { font-size: 46px; line-height: 1; }
 
+/* ---------- スマホのヘッダー：設定・使い方・明るさは引き出しのメニューへ（PC はそのまま） ---------- */
+.sidex, .sidebtns, .only-sp { display: none; }
+@media (max-width: 980px) {
+	/* 引き出しは画面の高さいっぱい（align-self: start のままだと、iPhone で高さがつぶれる） */
+	.side { align-self: stretch; height: 100vh; height: 100dvh; visibility: hidden; transition: transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s .3s; }
+	.menu-open .side { visibility: visible; transition: transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+	body:not(.menu-open) .side { box-shadow: none; }
+	.sidein { position: absolute; inset: 0; height: auto; max-height: none; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+		padding: calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom)); }
+	.sidex { display: grid; place-items: center; margin-left: auto; width: 36px; height: 36px; padding: 0; font-size: 20px; line-height: 1; cursor: pointer; color: var(--sub); background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+	.sideh { margin-bottom: 12px; }
+	.sidetop { padding: 10px 12px; }
+	.sg summary { padding: 12px 4px 12px 10px; }
+}
+@media (max-width: 640px) {
+	.only-sp { display: inline; }
+	.only-pc { display: none; }
+	.topin { gap: 10px; padding: 0 12px; }
+	.tools { gap: 8px; }
+	.tools .setopen, .tools .howopen, .tools .themebtn, .tools .tsep { display: none; }
+	.menubtn, .findbox, .tools .capbtn, .mebtn { height: 38px; }
+	.mebtn { flex-basis: 38px; width: 38px; }
+	.sidebtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+	.sidebtns button { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 11px; }
+	.sidebtns svg { width: 17px; height: 17px; flex: none; fill: currentColor; color: var(--accent); }
+	.sidebtns b { display: grid; place-items: center; width: 17px; height: 17px; flex: none; border-radius: 50%; font-size: 11px; color: var(--accent-ink); background: var(--accent); }
+}
+
 /* ネタバレ防止（pages.py の spoil_css で作る） */
 html[data-nospoil][data-stage="0"] :is([data-st="1"],[data-st="2"],[data-st="3"],[data-st="4"],[data-st="5"],[data-st="6"],[data-st="7"],[data-st="8"],[data-st="9"]):not(.unspoil),
 html[data-nospoil][data-stage="1"] :is([data-st="2"],[data-st="3"],[data-st="4"],[data-st="5"],[data-st="6"],[data-st="7"],[data-st="8"],[data-st="9"]):not(.unspoil),
