@@ -1,15 +1,24 @@
 /* Boundless Black 2 日本語攻略ガイド：切り替えとしぼりこみ */
 (function () {
 
+	/* スマホの幅か（PC の表示は変えない） */
+	function sp() { return matchMedia('(max-width: 640px)').matches; }
+	/* スマホでは検索欄の案内を、切れない長さにする */
+	if (sp()) Array.prototype.forEach.call(document.querySelectorAll('input.q'), function (i) {
+		var t = i.placeholder.replace(/（.*$/, '');
+		i.placeholder = t.length > 16 ? t.replace(/の名前で検索$/, '') : t;
+	});
+
 	/* 札（キョダイマックス・地方のすがた・メガなど）は押すと名前を出す（カードの中でも、カードは開かない） */
 	var fmPop = null;
 	document.addEventListener('click', function (ev) {
-		var b = ev.target.closest && ev.target.closest('.fm');
+		var b = ev.target.closest && ev.target.closest('.fm') || (sp() && ev.target.closest && ev.target.closest('.sset'));
 		if (fmPop) { fmPop.remove(); fmPop = null; }
-		if (!b || !b.dataset.l) return;
+		var say = b && (b.dataset.l || (b.matches('.sset') && b.title.replace('：', '\n')));
+		if (!say) return;
 		ev.preventDefault(); ev.stopPropagation();
 		fmPop = document.createElement('div');
-		fmPop.className = 'fm-pop'; fmPop.setAttribute('role', 'tooltip'); fmPop.textContent = b.dataset.l;
+		fmPop.className = 'fm-pop'; fmPop.setAttribute('role', 'tooltip'); fmPop.textContent = say;
 		document.body.appendChild(fmPop);
 		var r = b.getBoundingClientRect(), w = fmPop.offsetWidth;
 		fmPop.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px';
@@ -286,7 +295,7 @@
 		finder = document.createElement('div');
 		finder.className = 'finder';
 		finder.innerHTML = '<div class="box" role="dialog" aria-label="サイト内検索"><div class="in"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
-			'<input type="search" placeholder="ポケモン・場所・トレーナー・道具の名前" autocomplete="off"><kbd>Esc</kbd></div>' +
+			'<input type="search" placeholder="' + (sp() ? 'ポケモン・場所・道具など' : 'ポケモン・場所・トレーナー・道具の名前') + '" autocomplete="off"><kbd>Esc</kbd></div>' +
 			'<div class="tabs">' + KINDS.map(function (k) { return '<button type="button" data-kind="' + k[0] + '" aria-pressed="' + (k[0] === fkind) + '">' + k[1] + '</button>'; }).join('') + '</div>' +
 			'<ul role="listbox"></ul><div class="hint"><span>↑↓ でえらぶ</span><span>Enter でひらく</span><span>/ でいつでも検索</span></div></div>';
 		document.body.appendChild(finder);
@@ -294,7 +303,7 @@
 		var inp = finder.querySelector('input');
 		inp.addEventListener('input', function () { fsel = 0; renderFind(); });
 		finder.addEventListener('click', function (e) {
-			if (e.target === finder) return closeFind();
+			if (e.target === finder || (sp() && e.target.closest('.in kbd'))) return closeFind();
 			var t = e.target.closest('[data-kind]');
 			if (t) { fkind = t.dataset.kind; $$('[data-kind]', finder).forEach(function (b) { b.setAttribute('aria-pressed', b === t); }); fsel = 0; renderFind(); inp.focus(); }
 		});

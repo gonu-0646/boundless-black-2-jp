@@ -2200,6 +2200,147 @@ dialog.settings { position: fixed; inset: 0; height: fit-content; }
 	.sidebtns b { display: grid; place-items: center; width: 17px; height: 17px; flex: none; border-radius: 50%; font-size: 11px; color: var(--accent-ink); background: var(--accent); }
 }
 
+/* ---------- スマホの見やすさ（ここは 640px 以下だけ。PC の表示は変えない） ---------- */
+@media (max-width: 640px) {
+	/* 現在地は 1 行 */
+	.crumbs { white-space: nowrap; overflow: hidden; }
+	.crumbs a, .crumbs span { flex: none; }
+	.crumbs b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+	/* ページの頭：? は右上の列に置き、見出しと説明を言葉の切れ目で折る */
+	.ph-in { width: 100%; padding-right: 136px; }
+	.pagehead h1 { font-size: 22px; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; padding-right: 0; }
+	.pagehead h1 .h1sub { display: block; margin: 2px 0 0 -.1em; font-size: 15px; color: var(--sub); }
+	.pagehead h1 .hwrap { position: absolute; z-index: 3; left: calc(100% - 160px); top: -4px; margin: 0; }
+	/* ? の説明が長いときに、枠の下で切れないように */
+	.pagehead:has(.hbtn[aria-expanded="true"]) { overflow: visible; z-index: 20; }
+	.pagehead:has(.hbtn[aria-expanded="true"])::after { border-radius: 18px 0 0 18px; }
+	.pagehead:has(.hbtn[aria-expanded="true"]) .ph-in { z-index: 5; }
+	.pagehead .htip { word-break: normal; font-size: 12.5px; }
+	.ph-desc { font-size: 13px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+
+	/* しぼりこみ：横幅いっぱいに、ボタンは同じ幅で並べる */
+	.q { font-size: 16px; text-overflow: ellipsis; }
+	.searchbar { gap: 8px; }
+	.searchbar .q { flex: 1 1 0; min-width: 0; max-width: none; }
+	.searchbar .hits { flex: 1 0 100%; }
+	.searchbar .hits:empty { display: none; }
+	.filters { overflow: visible; }
+	.filters .bar, .tierbar { display: flex; width: 100%; flex-wrap: nowrap; gap: 2px; }
+	.filters .bar { --lab: 90px; }
+	.tierbar { --lab: 68px; }
+	.filters .bar .chip, .tierbar .vchip { flex: 1 1 auto; padding: 5px 2px; text-align: center; white-space: nowrap; }
+	.tierbar .vchip { font-size: 11.5px; }
+	/* ボタンが多いとき（バトルサブウェイなど）は、ラベルを上にして 2 列 */
+	.tierbar:has(> .vchip:nth-of-type(5)) { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 0 5px 5px; }
+	.tierbar:has(> .vchip:nth-of-type(5)) > span:first-child { position: static; grid-column: 1 / -1; width: auto; padding-left: 5px; }
+	.tierbar:has(> .vchip:nth-of-type(5)) .vchip { font-size: 12px; padding: 6px 4px; }
+	.tierbar:has(> .vchip:nth-of-type(5)) .vchip:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+	.tall { width: 100%; margin: 0; padding: 8px 14px; border-radius: 10px; }
+
+	/* 図鑑のしぼりこみ：ラベルを上、ボタンを横幅いっぱいに */
+	.dexbar { gap: 12px; }
+	.dexbar .q { flex: 1 1 calc(100% - 60px); max-width: none; }
+	.dsort { order: 1; flex: 1 1 130px; min-width: 0; padding: 0 8px; }
+	.dsort select { width: 100%; min-width: 0; font-size: 14px; }
+	.dorder { order: 2; }
+	.dexbar .hits { order: 3; min-width: 0; padding: 0 2px; white-space: nowrap; }
+	.dexbar-row .dorder + .hwrap { order: 4; }
+	.dgroup { padding-left: 0; min-height: 0; }
+	.dgroup .glab { position: static; width: auto; height: 22px; margin-bottom: 6px; padding-left: 2px; font-size: 12px; font-weight: 700; color: var(--sub); }
+	.dgroups { gap: 12px; }
+	.dgroup .tchips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; padding: 0; }
+	.tchips .tgrid { display: contents; }
+	.tchips .tchip { padding: 8px 0; font-size: 12px; letter-spacing: -.02em; }
+	.tchips .tc-all { grid-column: span 2; align-self: stretch; }
+	.dgroup > .dkind, .dgroup > .dcaught { display: grid; width: 100%; gap: 3px; }
+	.dgroup > .dkind { grid-template-columns: 1fr 1fr; }
+	.dgroup > .dcaught { grid-template-columns: repeat(3, 1fr); }
+	.dkind .chip, .dcaught .chip { padding: 6px 2px; text-align: center; }
+	.dcaught-n { position: absolute; right: 2px; top: 0; padding: 0; line-height: 22px; }
+
+	/* 図鑑のくわしい画面：技の表を横スクロールなしで収める */
+	.dmoves { font-size: 12px; }
+	.dmoves th, .dmoves td { padding: 5px 3px; }
+	.dmoves .type { font-size: 10px; padding: 1px 5px; }
+
+	/* トップ */
+	.bigfind kbd { display: none; }
+	.pg-sel { flex: 1; }
+	.pg-sel select { flex: 1; min-width: 0; padding: 8px 10px; }
+	.tile.page .tt { word-break: keep-all; overflow-wrap: anywhere; }
+	.tiles.mons > :nth-child(n+16) { display: none; }
+	.tiles.facs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.tiles.facs .tile { flex-direction: row; justify-content: flex-start; text-align: left; gap: 8px; padding: 6px 10px; }
+	.tiles.facs .ti { flex: 0 0 42px; width: 42px; height: 46px; align-items: center; }
+	.tiles.facs .ti img { max-width: 42px; max-height: 44px; }
+	.tiles.facs .tt { flex: 1; font-size: 12.5px; letter-spacing: -.02em; text-align: left; }
+	.foot nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; width: 100%; }
+	.foot-r { width: 100%; }
+	.foot-r > * { flex: 1 1 auto; justify-content: center; }
+
+	/* 道具の種類は 9 個なので 3 列 */
+	.cattabs, .tiles.cats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+	.cattab, .tiles.cats .tile { flex-direction: column; justify-content: flex-start; text-align: center; gap: 3px; padding: 9px 3px 8px; }
+	.cattab b, .tiles.cats .tt { flex: 0 0 auto; font-size: 11.5px; line-height: 1.35; letter-spacing: -.03em; word-break: keep-all; overflow-wrap: anywhere; max-width: 100%; text-align: center; }
+	.tiles.cats .ti { width: 44px; height: 44px; flex: 0 0 44px; }
+	.tiles.cats .tile::after { right: 0; top: auto; width: auto; height: 3px; transform: scaleX(.3); }
+
+	/* 野生ポケモン：捕獲の印はカードの右上に。タブは見出しから離す */
+	.wtabs { padding-top: 10px; }
+	.wmons li { position: relative; }
+	.wmons .wi { position: static; }
+	.wball { left: auto; right: 7px; top: 7px; width: 22px; height: 22px; opacity: .75; }
+	.wball::after { width: 6px; height: 6px; }
+	.wn { text-wrap: balance; }
+
+	/* トレーナー：開いたカードの中身は右端まで使う */
+	.tf:not(.fold) { padding-right: 12px; }
+	.tf:not(.fold) .who { padding-right: 36px; }
+	.tf.fold .who .cap { margin-left: 0; }
+	.bosscard .vsme { margin: 0 0 10px; }
+
+	/* バトル施設 */
+	.tdb-list { grid-template-columns: 1fr 1fr; }
+	.vt { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 8px; padding: 7px 8px; }
+	.vt-img { grid-row: 1 / 3; width: 40px; height: 40px; }
+	.vt b { align-self: end; font-size: 12.5px; letter-spacing: -.02em; }
+	.vt i { align-self: start; }
+	.subtable { width: 100%; }
+	.subtable th, .subtable td { padding: 6px 8px; font-size: 12px; }
+	.subtable td:first-child { word-break: keep-all; }
+
+	/* 伝説：「匹」が下に落ちないように、数を名前の下へ */
+	.lj { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 0 8px; padding: 8px; }
+	.lj img { grid-row: 1 / 3; width: 46px; height: 46px; }
+	.lj span { align-self: end; font-size: 13px; letter-spacing: -.03em; line-height: 1.3; }
+	.lj b { align-self: start; margin: 0; font-size: 18px; line-height: 1.2; white-space: nowrap; }
+
+	/* 攻略チャート */
+	.chart-toc ol { flex: 1 1 100%; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.chart-toc li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+	.chart-toc li + li::before { display: none; }
+	.chart-toc li { min-width: 0; }
+	.chart-toc a { width: 100%; min-width: 0; padding: 7px 10px; border-radius: 10px; font-size: 12.5px; }
+	.chart-toc a b { flex: none; }
+	.cnext { display: grid; }
+	.cnext a { padding: 10px 12px; text-align: center; }
+	.cmons:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.cmons:has(> li:nth-child(3):last-child) li { flex-direction: column; justify-content: center; gap: 2px; padding: 6px 2px; text-align: center; }
+
+	/* 検索：キーボードの案内は出さず、Esc のかわりに × */
+	.finder .hint { display: none; }
+	.finder .in kbd { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; flex: none; font-size: 0; cursor: pointer; }
+	.finder .in kbd::after { content: "×"; font-size: 20px; line-height: 1; }
+
+	/* トレーナーカード：世代ごとの率は 9 個なので 3 列 */
+	.dx-reg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.dx-reg li { padding: 8px; }
+	.dx-reg li > span { font-size: 11.5px; letter-spacing: -.02em; }
+	.dx-reg li > b { font-size: 12px; }
+	.fm-pop { max-width: min(300px, 88vw); line-height: 1.6; white-space: pre-line; }
+}
+
 /* ネタバレ防止（pages.py の spoil_css で作る） */
 html[data-nospoil][data-stage="0"] :is([data-st="1"],[data-st="2"],[data-st="3"],[data-st="4"],[data-st="5"],[data-st="6"],[data-st="7"],[data-st="8"],[data-st="9"]):not(.unspoil),
 html[data-nospoil][data-stage="1"] :is([data-st="2"],[data-st="3"],[data-st="4"],[data-st="5"],[data-st="6"],[data-st="7"],[data-st="8"],[data-st="9"]):not(.unspoil),
