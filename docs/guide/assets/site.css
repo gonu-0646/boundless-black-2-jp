@@ -259,15 +259,20 @@ details.items summary i { font-style: normal; font-size: 11px; color: var(--sub)
 .facts { margin: 0; display: flex; flex-direction: column; font-size: 12px; color: var(--sub); line-height: 1.45; }
 .held { color: var(--ink); }
 .held::before { content: "持ち物 "; color: var(--faint); font-size: 11px; }
-.piv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin: 6px 0 0; padding: 5px 0 0; border-top: 1px dashed var(--line); font-size: 12px; line-height: 1.5; color: var(--sub); }
+.piv { margin: 6px 0 0; padding: 6px 0 0; border-top: 1px dashed var(--line); font-size: 12px; line-height: 1.5; color: var(--sub); }
 .piv[hidden] { display: none; }
-.piv .nat { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; }
-.piv b { color: var(--ink); font-weight: 700; }
+.piv p { margin: 0; }
+.piv .nat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+.piv .nat::after { content: "個体値"; margin-left: auto; font-size: 10px; color: var(--faint); }
+.piv .nat b { color: var(--ink); font-weight: 700; }
 .piv .nup, .piv .ndn { font-size: 10.5px; white-space: nowrap; }
-.piv .nup { color: #e0533d; }
-.piv .ndn { color: #3f86e0; }
-.piv .ivn { margin-left: auto; white-space: nowrap; font-size: 11px; }
-.piv .ivn i { font-style: normal; font-weight: 700; font-size: 12.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.piv .nup, .ivs .up { color: #e0533d; }
+.piv .ndn, .ivs .dn { color: #3f86e0; }
+.piv .ivs { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 4px; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.ivs i { font-style: normal; text-align: center; font-size: 10px; font-weight: 700; line-height: 1.3; padding: 2px 0 3px; }
+.ivs i + i { border-left: 1px solid var(--line); }
+.ivs b { display: block; font-size: 13px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ivs b.mx { color: var(--accent); }
 .pmoves { list-style: none; margin: 6px 0 0; padding: 6px 0 0; border-top: 1px dashed var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 1px 6px; font-size: 12px; }
 .pmoves li { display: flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dot { width: 8px; height: 8px; border-radius: 3px; background: var(--t); flex: 0 0 8px; }
