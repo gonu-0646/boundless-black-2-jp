@@ -2,7 +2,7 @@
 
 **Pokémon Boundless Black 2**（magickappy 氏が制作した『ポケットモンスター ブラック2』の改造ROM）の非公式日本語化パッチです。自分が日本語で遊びたくて作ったので、せっかくなので置いておきます。
 
-- 最新版：**ver1.2.2**（本家 Boundless Black 2 **v1.0.9** 対応）
+- 最新版：**ver1.3.0**（本家 Boundless Black 2 **v1.0.10** 対応）
 - 配布しているのはパッチファイル（.xdelta）だけです。ROM本体は入っていません
 
 Xで不具合を報告してくれた方、ありがとうございます。報告をもとに少しずつ直しています。
@@ -25,7 +25,7 @@ Discordサーバー「BB2 FOR JP」も作りました。不具合の報告や質
 
 ### US版『ブラック2』のROMを持っている人
 
-1. 本家公式パッチャーに US版のROMを入れて、Boundless Black 2 v1.0.9 のROMを作る
+1. 本家公式パッチャーに US版のROMを入れて、Boundless Black 2 v1.0.10 のROMを作る
    - 本家公式パッチャー：https://magickappy.github.io/boundless-black-2/download
 2. できたROMを Webパッチャーに入れて、ボタンを押す
    - Webパッチャー：https://gonu-0646.github.io/boundless-black-2-jp/
@@ -51,8 +51,9 @@ Discordサーバー「BB2 FOR JP」も作りました。不具合の報告や質
 
 | 当てるROM | パッチファイル |
 |---|---|
-| 日本版『ブラック2』 | `boundless-black-2-jp-ver1.2.2-from-jp-black2.xdelta` |
-| 本家 Boundless Black 2 v1.0.9 | `boundless-black-2-v1.0.9-jp-ver1.2.2.xdelta` |
+| 日本版『ブラック2』 | `boundless-black-2-jp-ver1.3.0-from-jp-black2.xdelta` |
+| 本家 Boundless Black 2 v1.0.10 | `boundless-black-2-v1.0.10-jp-ver1.3.0.xdelta` |
+| 本家 Boundless Black 2 v1.0.9 | `boundless-black-2-v1.0.9-jp-ver1.3.0.xdelta` |
 
 使えるツールの例
 
@@ -66,8 +67,8 @@ Discordサーバー「BB2 FOR JP」も作りました。不具合の報告や質
 
 前のバージョンを当てたROMを Webパッチャーに入れると、自動で最新版にアップデートされます。
 
-- セーブデータはそのまま使えます（本家 v1.0.9 のセーブとも互換性があります）
-- エミュレータはROMと同じ名前のセーブを読み込むので、**ROMとセーブのファイル名をそろえてください**（例：`bb2-jp-ver1.2.2.nds` と `bb2-jp-ver1.2.2.sav`）
+- セーブデータはそのまま使えます（本家 v1.0.10・v1.0.9 のセーブとも互換性があります）
+- エミュレータはROMと同じ名前のセーブを読み込むので、**ROMとセーブのファイル名をそろえてください**（例：`bb2-jp-ver1.3.0.nds` と `bb2-jp-ver1.3.0.sav`）
 - 念のため、セーブのバックアップを取ってからにしてください
 
 旧バージョンのパッチも [Releases](https://github.com/gonu-0646/boundless-black-2-jp/releases) と Webパッチャーに残してあります。
@@ -76,7 +77,7 @@ Discordサーバー「BB2 FOR JP」も作りました。不具合の報告や質
 
 - スタッフクレジットは英語のままです
 - 一部の言葉は、ひらがなのまま残っています
-- 本家 **v1.0.9 専用**です。本家がアップデートされたら、そのバージョンには当てられません
+- 本家 **v1.0.10・v1.0.9 専用**です。本家がアップデートされたら、そのバージョンには当てられません
 
 変な翻訳や表示のおかしいところが残っているかもしれません。見つけたら教えてもらえると直せるかもしれません。
 
@@ -87,6 +88,18 @@ Discordサーバー「BB2 FOR JP」も作りました。不具合の報告や質
 - https://gonu-0646.github.io/boundless-black-2-jp/dex/
 
 ## 更新履歴
+
+<details>
+<summary>ver1.3.0</summary>
+
+- 本家 **v1.0.10** に対応しました
+- バトルのルールを変えられるようになりました（レベル上限・道具の制限・入れ替えの制限を、自分の部屋の Wii で「あり」「なし」から選べます。どの難易度でも使えて、何も選ばなければ今まで通りです）
+- バッグの「なまえじゅん」が、ちゃんとあいうえお順に並ぶようになりました
+- ライブキャスターで博士に進化を教えてもらったとき、一部のポケモンで違う進化方法が出ていたのが直りました
+- バトル画面に残っていた英語（TERRAIN・WEATHER）を「フィールド」「てんき」にしました
+- 「しんかいのキバ」などの誤字を直しました
+
+</details>
 
 <details>
 <summary>ver1.2.2</summary>
