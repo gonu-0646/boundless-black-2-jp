@@ -276,7 +276,7 @@
 		};
 		if (window.BB2_SEARCH) return done();
 		var sc = document.createElement('script');
-		sc.src = 'assets/search.js';
+		sc.src = 'assets/search.js?v=f7bc5b69';
 		sc.onload = done;
 		sc.onerror = function () { INDEX = []; cb(); };
 		document.head.appendChild(sc);
@@ -764,15 +764,15 @@
 		};
 	}
 	var D = null, L = null;
-	var needMons = lazy('assets/mons.js', function () {
+	var needMons = lazy('assets/mons.js?v=26752e90', function () {
 		D = window.BB2_DATA; D.by = {}; D.tn = {};
 		D.mons.forEach(function (m) { D.by[m[0]] = m; });
 		D.types.forEach(function (t, i) { D.tn[t[0]] = i; });
 		return D;
 	});
-	var needLearn = lazy('assets/learn.js', function () { L = window.BB2_LEARN; return L; });
+	var needLearn = lazy('assets/learn.js?v=c00d7d84', function () { L = window.BB2_LEARN; return L; });
 	var I = null;
-	var needItems = lazy('assets/items.js', function () { I = { list: window.BB2_ITEMS, by: {} }; I.list.forEach(function (x) { I.by[x[0]] = x; }); return I; });
+	var needItems = lazy('assets/items.js?v=052937c2', function () { I = { list: window.BB2_ITEMS, by: {} }; I.list.forEach(function (x) { I.by[x[0]] = x; }); return I; });
 	function needEdit(cb) { needLearn(function () { needItems(cb); }); }
 
 	/* ---------- 図鑑のコンプリート率：捕まえたポケモンの種類（すがた違いはまとめて 1 種類）を全国と世代ごとに ---------- */
@@ -840,7 +840,7 @@
 	}
 	/* 色違い：ふつうの絵の色を、ROM の色違いのパレットの色に置きかえる（assets/shiny.js は色違いを使うときだけ） */
 	var SH = null, shCache = {};
-	var needShiny = lazy('assets/shiny.js', function () { SH = window.BB2_SHINY || {}; return SH; });
+	var needShiny = lazy('assets/shiny.js?v=eaaa4f28', function () { SH = window.BB2_SHINY || {}; return SH; });
 	function shinySrc(k, cb) {
 		if (shCache[k]) return cb(shCache[k]);
 		needShiny(function () {
