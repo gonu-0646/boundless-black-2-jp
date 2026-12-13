@@ -87,12 +87,6 @@ Discordサーバー「BB2 FOR JP」も作りました。不具合の報告や質
 
 - https://gonu-0646.github.io/boundless-black-2-jp/guide/
 
-## ポケモン入手場所図鑑
-
-どのポケモンがどこで手に入るかを、日本語で調べられるページも作りました。名前・場所・タイプで探せます。
-
-- https://gonu-0646.github.io/boundless-black-2-jp/dex/
-
 ## 更新履歴
 
 <details>
