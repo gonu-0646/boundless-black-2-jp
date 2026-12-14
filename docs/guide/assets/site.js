@@ -1903,7 +1903,7 @@
 	if (document.getElementById('faq')) {
 		openFaq();
 		addEventListener('hashchange', openFaq);
-		$$('.fq-toc a, .railnav a, .side a[href*="faq.html#"]').forEach(function (a) { a.addEventListener('click', function () { setTimeout(openFaq, 0); }); });
+		$$('.railnav a, .side a[href*="faq.html#"]').forEach(function (a) { a.addEventListener('click', function () { setTimeout(openFaq, 0); }); });
 	}
 	syncRail();
 })();
