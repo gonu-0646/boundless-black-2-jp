@@ -2,7 +2,7 @@
 
 **Pokémon Boundless Black 2**（magickappy 氏が制作した『ポケットモンスター ブラック2』の改造ROM）の非公式日本語化パッチです。自分が日本語で遊びたくて作ったので、せっかくなので置いておきます。
 
-- 最新版：**ver1.3.0**（本家 Boundless Black 2 **v1.0.10** 対応）
+- 最新版：**ver1.4.0**（本家 Boundless Black 2 **v1.1.0** 対応）
 - 配布しているのはパッチファイル（.xdelta）だけです。ROM本体は入っていません
 
 Xで不具合を報告してくれた方、ありがとうございます。報告をもとに少しずつ直しています。
@@ -25,7 +25,7 @@ Discordサーバー「BB2 FOR JP」も作りました。不具合の報告や質
 
 ### US版『ブラック2』のROMを持っている人
 
-1. 本家公式パッチャーに US版のROMを入れて、Boundless Black 2 v1.0.10 のROMを作る
+1. 本家公式パッチャーに US版のROMを入れて、Boundless Black 2 v1.1.0 のROMを作る
    - 本家公式パッチャー：https://magickappy.github.io/boundless-black-2/download
 2. できたROMを Webパッチャーに入れて、ボタンを押す
    - Webパッチャー：https://gonu-0646.github.io/boundless-black-2-jp/
@@ -51,9 +51,10 @@ Discordサーバー「BB2 FOR JP」も作りました。不具合の報告や質
 
 | 当てるROM | パッチファイル |
 |---|---|
-| 日本版『ブラック2』 | `boundless-black-2-jp-ver1.3.0-from-jp-black2.xdelta` |
-| 本家 Boundless Black 2 v1.0.10 | `boundless-black-2-v1.0.10-jp-ver1.3.0.xdelta` |
-| 本家 Boundless Black 2 v1.0.9 | `boundless-black-2-v1.0.9-jp-ver1.3.0.xdelta` |
+| 日本版『ブラック2』 | `boundless-black-2-jp-ver1.4.0-from-jp-black2.xdelta` |
+| 本家 Boundless Black 2 v1.1.0 | `boundless-black-2-v1.1.0-jp-ver1.4.0.xdelta` |
+| 本家 Boundless Black 2 v1.0.10 | `boundless-black-2-v1.0.10-jp-ver1.4.0.xdelta` |
+| 本家 Boundless Black 2 v1.0.9 | `boundless-black-2-v1.0.9-jp-ver1.4.0.xdelta` |
 
 使えるツールの例
 
@@ -67,8 +68,8 @@ Discordサーバー「BB2 FOR JP」も作りました。不具合の報告や質
 
 前のバージョンを当てたROMを Webパッチャーに入れると、自動で最新版にアップデートされます。
 
-- セーブデータはそのまま使えます（本家 v1.0.10・v1.0.9 のセーブとも互換性があります）
-- エミュレータはROMと同じ名前のセーブを読み込むので、**ROMとセーブのファイル名をそろえてください**（例：`bb2-jp-ver1.3.0.nds` と `bb2-jp-ver1.3.0.sav`）
+- セーブデータはそのまま使えます（本家 v1.1.0・v1.0.10・v1.0.9 のセーブとも互換性があります）
+- エミュレータはROMと同じ名前のセーブを読み込むので、**ROMとセーブのファイル名をそろえてください**（例：`bb2-jp-ver1.4.0.nds` と `bb2-jp-ver1.4.0.sav`）
 - 念のため、セーブのバックアップを取ってからにしてください
 
 旧バージョンのパッチも [Releases](https://github.com/gonu-0646/boundless-black-2-jp/releases) と Webパッチャーに残してあります。
@@ -77,7 +78,7 @@ Discordサーバー「BB2 FOR JP」も作りました。不具合の報告や質
 
 - スタッフクレジットは英語のままです
 - 一部の言葉は、ひらがなのまま残っています
-- 本家 **v1.0.10・v1.0.9 専用**です。本家がアップデートされたら、そのバージョンには当てられません
+- 本家 **v1.1.0・v1.0.10・v1.0.9 専用**です。本家がアップデートされたら、そのバージョンには当てられません
 
 変な翻訳や表示のおかしいところが残っているかもしれません。見つけたら教えてもらえると直せるかもしれません。
 
@@ -88,6 +89,18 @@ Discordサーバー「BB2 FOR JP」も作りました。不具合の報告や質
 - https://gonu-0646.github.io/boundless-black-2-jp/guide/
 
 ## 更新履歴
+
+<details>
+<summary>ver1.4.0</summary>
+
+- 本家 **v1.1.0** に対応しました（全ポケモンの技の見直し、わざマシン75個の追加など）
+- もらえる経験値の量を変えられるようになりました（100%・75%・50%・25%。自分の家の Wii の「バトルのルール」から選べます）
+- がくしゅうそうちをオン・オフできるようになりました（オフにすると、戦ったポケモンだけが経験値をもらえます）
+- 回復アイテムを全種類持てるようになりました（種類が増えると、買ったり拾ったりできなくなることがありました）
+- もらえるポケモンの親の名前が英語だったのを「アデク」「リーリエ」に直しました
+- 6番道路のガルーラナイトの場所で、何もないのにダウジングマシンが反応していたのを直しました
+
+</details>
 
 <details>
 <summary>ver1.3.0</summary>
