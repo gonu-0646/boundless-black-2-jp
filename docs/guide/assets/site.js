@@ -1688,6 +1688,7 @@
 			else if (e.target.closest('[data-close-settings]')) closeSettings();
 		});
 		if (location.hash === '#settings') openSettings();
+		else if (PKEY === 'faq' || PKEY === 'urls') { /* Discord などから直接来た人には、最初の案内や設定を出さない */ }
 		else if (!load('tour')) startTour();
 		else if (!load('setup')) openSettings();
 		else setTimeout(function () { pageTour(); }, 400);
