@@ -127,6 +127,10 @@ kbd { font: 11px/1 ui-monospace, Consolas, monospace; border: 1px solid var(--li
 .sg summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--faint); border-bottom: 2px solid var(--faint); transform: rotate(-45deg); transition: transform .25s; margin-right: 6px; }
 .sg[open] summary::after { transform: rotate(45deg); }
 .sg summary:hover { background: var(--card); }
+.sg.sglink a { display: flex; align-items: center; justify-content: space-between; padding: 9px 4px 9px 10px; font-size: 13px; font-weight: 800; color: var(--ink); border-radius: 8px; }
+.sg.sglink a::before { content: none; }
+.sg.sglink a::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--faint); border-bottom: 2px solid var(--faint); transform: rotate(-45deg); margin-right: 6px; }
+.sg.sglink a:hover { padding-left: 10px; }
 .sg ul { list-style: none; margin: 0 0 8px; padding: 0; }
 .sg a { display: block; padding: 4px 10px 4px 18px; font-size: 13px; color: var(--sub); border-radius: 7px; position: relative; transition: color .15s, background .15s, padding .2s; }
 .sg a::before { content: ""; position: absolute; left: 8px; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: var(--line2); transform: translateY(-50%); transition: background .2s; }
