@@ -3063,7 +3063,6 @@ async function detectRomKind(romBlob, kinds) {
 	document.addEventListener('click', function (e) {
 		if (e.target.closest && e.target.closest('[data-start-tour]')) { e.preventDefault(); start(); }
 	});
-	if (!seen() && !location.hash) setTimeout(start, 700);
 })();
 </script>
 </body>
