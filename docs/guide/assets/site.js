@@ -1894,5 +1894,16 @@
 		phase('all', true);
 		if (location.hash) { var tg = document.getElementById(location.hash.slice(1)); if (tg) setTimeout(function () { tg.scrollIntoView(); }, 0); }
 	}
+	/* ---------- よくある質問：目次やメニューから来たら、その質問を開く ---------- */
+	function openFaq() {
+		var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+		var d = t && t.matches && t.matches('.fq') && t.querySelector('details');
+		if (d) { d.open = true; t.scrollIntoView(); }
+	}
+	if (document.getElementById('faq')) {
+		openFaq();
+		addEventListener('hashchange', openFaq);
+		$$('.fq-toc a, .railnav a, .side a[href*="faq.html#"]').forEach(function (a) { a.addEventListener('click', function () { setTimeout(openFaq, 0); }); });
+	}
 	syncRail();
 })();
