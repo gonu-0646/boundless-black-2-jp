@@ -118,24 +118,25 @@
 	.ha-k2 { left: 8%; bottom: 22%; width: 7px; height: 7px; animation-delay: 1.5s; } .ha-k3 { right: 22%; bottom: 8%; animation-delay: 2s; }
 
 	.lead-nav {
-		display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+		display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
 		margin: 0; padding: 0; list-style: none;
 	}
 	.lead-nav li { animation: rise .55s cubic-bezier(.2, .8, .2, 1) both; }
 	.lead-nav li:nth-child(1) { animation-delay: .15s; } .lead-nav li:nth-child(2) { animation-delay: .22s; }
-	.lead-nav li:nth-child(3) { animation-delay: .29s; } .lead-nav li:nth-child(4) { animation-delay: .36s; }
+	.lead-nav li:nth-child(3) { animation-delay: .29s; } .lead-nav li:nth-child(4) { animation-delay: .36s; } .lead-nav li:nth-child(5) { animation-delay: .43s; }
 	.nav-btn {
 		--c: var(--cyan);
-		display: flex; align-items: center; justify-content: center; gap: 8px; height: 100%;
-		font-size: .98rem; font-weight: 800; padding: 12px 12px; border-radius: 12px; text-decoration: none;
+		display: flex; align-items: center; justify-content: center; gap: 6px; height: 100%;
+		font-size: .92rem; font-weight: 800; padding: 12px 6px; border-radius: 12px; white-space: nowrap; text-decoration: none;
 		background: var(--surface-2); color: var(--text); border: 1px solid var(--border-2);
 		transition: transform .18s cubic-bezier(.3, 1.4, .5, 1), box-shadow .2s ease, border-color .2s ease, background .2s ease;
 	}
-	.nav-btn svg { width: 20px; height: 20px; flex: none; color: var(--c); transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+	.nav-btn svg { width: 18px; height: 18px; flex: none; color: var(--c); transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
 	.nav-btn:hover { color: var(--text); transform: translateY(-2px); border-color: var(--c); box-shadow: 0 8px 20px color-mix(in srgb, var(--c) 22%, transparent); background: color-mix(in srgb, var(--c) 8%, var(--surface-2)); }
 	.nav-btn:hover svg { transform: scale(1.15) rotate(-6deg); }
 	.nav-btn.report { --c: var(--accent); }
 	.nav-btn.dex { --c: #ff6a47; }
+	.nav-btn.discord { --c: #5865f2; }
 
 	/* ---- 報告ボタン（不具合の報告セクション） ---- */
 	.report-cta {
@@ -391,6 +392,7 @@
 		.stepper li { flex-direction: column; gap: 4px; padding: 8px 4px; font-size: .78rem; text-align: center; }
 		.stepper .label { white-space: normal; }
 		.lead-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+		.lead-nav li:last-child { grid-column: 1 / -1; }
 		.nav-btn { padding: 11px 6px; font-size: .9rem; }
 	}
 	/* ---- 使い方の案内（はじめて開いたときだけ） ---- */
@@ -439,6 +441,7 @@
 			<li><a class="nav-btn" href="https://github.com/gonu-0646/boundless-black-2-jp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>手順</a></li>
 			<li><a class="nav-btn" href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>よくある質問</a></li>
 			<li><a class="nav-btn report" href="#bug-report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>不具合の報告</a></li>
+			<li><a class="nav-btn discord" href="https://discord.gg/praDaE3XXb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Discord</a></li>
 			<li><a class="nav-btn dex" href="guide/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>攻略サイト</a></li>
 		</ul>
 		</div>
