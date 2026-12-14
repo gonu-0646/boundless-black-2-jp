@@ -15,15 +15,15 @@ window.PATCHER_CONFIG = {
 	expectedCode: 'IMWE',         /* 本家 Boundless Black 2 のゲームコード */
 
 	/* 判別結果の種類。base11 = 本家 v1.1.0、base10 = 本家 v1.0.10、base = 本家 v1.0.9（どれも日本語化なし） */
-	kinds: ['base11', 'base10', 'base', 'v20', 'v29', 'v35', 'v36', 'v40', 'v55', 'v65', 'v71', 'v74'],
-	latest: 'v74',
+	kinds: ['base11', 'base10', 'base', 'v20', 'v29', 'v35', 'v36', 'v40', 'v55', 'v65', 'v71', 'v74', 'v76'],
+	latest: 'v76',
 	bases: { base11: { name: 'v1.1.0', latestOnly: true }, base10: { name: 'v1.0.10', latestOnly: true }, base: { name: 'v1.0.9' } },
 
 	/* 画面に出す版の呼び方（id → 表示名） */
-	names: { v20: 'ver1.1.0', v29: 'ver1.1.1', v35: 'ver1.2.0（修正前）', v36: 'ver1.2.0', v40: 'ver1.2.1', v55: 'ver1.2.2', v65: 'ver1.3.0', v71: 'ver1.4.0', v74: 'ver1.4.1' },
+	names: { v20: 'ver1.1.0', v29: 'ver1.1.1', v35: 'ver1.2.0（修正前）', v36: 'ver1.2.0', v40: 'ver1.2.1', v55: 'ver1.2.2', v65: 'ver1.3.0', v71: 'ver1.4.0', v74: 'ver1.4.1（修正前）', v76: 'ver1.4.1' },
 
 	versions: [
-		{ id: 'v74', label: 'ver1.4.1（最新）', file: 'boundless-black-2-v1.1.0-jp-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds',
+		{ id: 'v76', label: 'ver1.4.1（最新）', file: 'boundless-black-2-v1.1.0-jp-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds',
 		  fileByBase: { base10: 'boundless-black-2-v1.0.10-jp-ver1.4.1.xdelta', base: 'boundless-black-2-v1.0.9-jp-ver1.4.1.xdelta' } },
 		{ id: 'v71', label: 'ver1.4.0（旧版）', file: 'boundless-black-2-v1.1.0-jp-ver1.4.0.xdelta', out: 'bb2-jp-ver1.4.0.nds',
 		  fileByBase: { base10: 'boundless-black-2-v1.0.10-jp-ver1.4.0.xdelta', base: 'boundless-black-2-v1.0.9-jp-ver1.4.0.xdelta' } },
@@ -36,14 +36,15 @@ window.PATCHER_CONFIG = {
 	],
 
 	updates: {
-		v71: { to: 'v74', file: 'boundless-black-2-jp-ver1.4.0-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
-		v65: { to: 'v74', file: 'boundless-black-2-jp-ver1.3.0-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
-		v55: { to: 'v74', file: 'boundless-black-2-jp-ver1.2.2-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
-		v40: { to: 'v74', file: 'boundless-black-2-jp-ver1.2.1-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
-		v36: { to: 'v74', file: 'boundless-black-2-jp-ver1.2.0-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
-		v35: { to: 'v74', file: 'boundless-black-2-jp-ver1.2.0-old-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
-		v29: { to: 'v74', file: 'boundless-black-2-jp-ver1.1.1-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
-		v20: { to: 'v74', file: 'boundless-black-2-jp-ver1.1.0-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' }
+		v74: { to: 'v76', file: 'boundless-black-2-jp-ver1.4.1-old-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
+		v71: { to: 'v76', file: 'boundless-black-2-jp-ver1.4.0-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
+		v65: { to: 'v76', file: 'boundless-black-2-jp-ver1.3.0-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
+		v55: { to: 'v76', file: 'boundless-black-2-jp-ver1.2.2-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
+		v40: { to: 'v76', file: 'boundless-black-2-jp-ver1.2.1-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
+		v36: { to: 'v76', file: 'boundless-black-2-jp-ver1.2.0-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
+		v35: { to: 'v76', file: 'boundless-black-2-jp-ver1.2.0-old-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
+		v29: { to: 'v76', file: 'boundless-black-2-jp-ver1.1.1-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' },
+		v20: { to: 'v76', file: 'boundless-black-2-jp-ver1.1.0-to-ver1.4.1.xdelta', out: 'bb2-jp-ver1.4.1.nds' }
 	},
 
 	/* 本家を通さずに、直接 最新版を作れるROM（ゲームコード → パッチ）
@@ -52,7 +53,7 @@ window.PATCHER_CONFIG = {
 		IREJ: {
 			kind: 'b2jp',
 			name: '日本版『ポケットモンスター ブラック2』',
-			to: 'v74',
+			to: 'v76',
 			file: 'boundless-black-2-jp-ver1.4.1-from-jp-black2.xdelta',
 			out: 'bb2-jp-ver1.4.1.nds',
 			sizeText: '約73MB',
@@ -87,7 +88,8 @@ window.PATCHER_CONFIG = {
 	   v40 は 7 個目（タイトル画面の版の表記）で v36 や未公開の v37〜v39 と分かれる。
 	   v55 は 1 個目で、未公開の v41〜v54 とも分かれる（タイトルが ver1.2.2 になった後のビルドとも確認済み）。
 	   10 個目はタイトル画面の版の表記で、未公開の v64 を v65 と、未公開の v66〜v70 を v71 と取り違えないためのもの。
-	   2 個目は a/0/0/2 の NARC サイズ欄なので、本家 v1.0.8 など別バージョンのROMはここで弾かれる。 */
+	   2 個目は a/0/0/2 の NARC サイズ欄なので、本家 v1.0.8 など別バージョンのROMはここで弾かれる。
+	   最後の 1 個は手持ち画面（overlay 165）の中で、v74 と v76（ver1.4.1 の差し替え版）を分けるためのもの。 */
 	probes: [
 		{ offset: 0x3644e0,
 			base: '00568b05d4298c0500864f04ac29ab04005a510638698006003af70640c3cd09',
@@ -101,7 +103,8 @@ window.PATCHER_CONFIG = {
 			v65:  '00568b05d4298c0500864f0484ca8d0490ca8d0498b9a904003af70640c3cd09',
 			base11: '00568b05d4298c0500864f047041ad04005a510680778006003af70640c3cd09',
 			v71:  '00568b05d4298c0500864f0428378e0430378e04d42faa04003af70640c3cd09',
-			v74:  '00568b05d4298c0500864f0428378e0430378e04142faa04003af70640c3cd09' },
+			v74:  '00568b05d4298c0500864f0428378e0430378e04142faa04003af70640c3cd09',
+			v76:  '00568b05d4298c0500864f0428378e0430378e04142faa04003af70640c3cd09' },
 		{ offset: 0x44f8600,
 			base: '4e415243feff0001aca35b0010000300425441468c0f0000f001000000000000',
 			v20:  '4e415243feff000100f23d0010000300425441468c0f0000f001000000000000',
@@ -114,7 +117,8 @@ window.PATCHER_CONFIG = {
 			v65:  '4e415243feff000184443e0010000300425441468c0f0000f001000000000000',
 			base11: '4e415243feff000170bb5d0010000300425441468c0f0000f001000000000000',
 			v71:  '4e415243feff000128b13e0010000300425441468c0f0000f001000000000000',
-			v74:  '4e415243feff000128b13e0010000300425441468c0f0000f001000000000000' },
+			v74:  '4e415243feff000128b13e0010000300425441468c0f0000f001000000000000',
+			v76:  '4e415243feff000128b13e0010000300425441468c0f0000f001000000000000' },
 		{ offset: 0x4504260,
 			base: '819d00ef477b59dbbbd9d6cec577d2bdebed8a6c1f67fb3bbbdeabf611b6d2b3',
 			v20:  '0100380018080000000000001000000018080000c40100000c000000dc010000',
@@ -127,7 +131,8 @@ window.PATCHER_CONFIG = {
 			v65:  '5e020000110000008002000010000000a002000012000000c40200000d000000',
 			base11: '819d00ef477b59dbbbd9d6cec577d2bdebed8a6c1f67fb3bbbdeabf611b6d2b3',
 			v71:  '5e020000110000008002000010000000a002000012000000c40200000d000000',
-			v74:  '5e020000110000008002000010000000a002000012000000c40200000d000000' },
+			v74:  '5e020000110000008002000010000000a002000012000000c40200000d000000',
+			v76:  '5e020000110000008002000010000000a002000012000000c40200000d000000' },
 		{ offset: 0x4600000,
 			base: 'f6089046a23531acad604b047823e11a28d666b015828c11408d246b03583ac1',
 			v20:  '9da2cab7429fda045c8ac59b006ebdc231a79a9ac3f5d0502649c5fb413b9dda',
@@ -140,7 +145,8 @@ window.PATCHER_CONFIG = {
 			v65:  '7892d3b25268a48dc4db09795ce9d67bb1cec0c51e9c315481151d1fef5a6df6',
 			base11: 'f109ad4c62667c32f790a984172601337d9924c8074246136e66e5cc54645621',
 			v71:  'edf566af334bcdf978ef09857f22d8dac0c3fe85d59ddafb2f455b9b183f84e6',
-			v74:  'edf566af334bcdf978ef09857f22d8dac0c3fe85d59ddafb2f455b9b183f84e6' },
+			v74:  'edf566af334bcdf978ef09857f22d8dac0c3fe85d59ddafb2f455b9b183f84e6',
+			v76:  'edf566af334bcdf978ef09857f22d8dac0c3fe85d59ddafb2f455b9b183f84e6' },
 		{ offset: 0x4700000,
 			base: '88aca467593e2df1e18a5256ccb3156fad4667c5c0d4b459fccf337cdde2bf15',
 			v20:  '040000006a4b000004000000724b0000050000007c4b000006000000884b0000',
@@ -153,7 +159,8 @@ window.PATCHER_CONFIG = {
 			v65:  '2f5c2b56f707258807f692068e4c64a77d8d87dedc43b3a930fb1a6ef8c76b89',
 			base11: '792ba25a23d638b2d192c99516addb944a5934c9b24a9256f0b5f0acce640425',
 			v71:  'ef064c8a73e41d948adaf7d467109d35711bbea13a3d335cbb56fe00267fc407',
-			v74:  'ef064c8a73e41d948adaf7d467109d35711bbea13a3d335cbb56fe00267fc407' },
+			v74:  'ef064c8a73e41d948adaf7d467109d35711bbea13a3d335cbb56fe00267fc407',
+			v76:  'ef064c8a73e41d948adaf7d467109d35711bbea13a3d335cbb56fe00267fc407' },
 		{ offset: 0x64722a0,
 			base: '0000000000000000000000000000146115611661166116611661166116611565',
 			v20:  '0000000000000000000000000000146115611661166116611661166116611565',
@@ -166,7 +173,8 @@ window.PATCHER_CONFIG = {
 			v65:  '0000000000000000000000000000c661c761c861c861c861c861c861c861c765',
 			base11: '0000000000000000000000000000146115611661166116611661166116611565',
 			v71:  '0000000000000000000000000000c661c761c861c861c861c861c861c861c765',
-			v74:  '0000000000000000000000000000c661c761c861c861c861c861c861c861c765' },
+			v74:  '0000000000000000000000000000c661c761c861c861c861c861c861c861c765',
+			v76:  '0000000000000000000000000000c661c761c861c861c861c861c861c861c765' },
 		{ offset: 0x10bc31a0,
 			base: 'fff0fef110f122f134f146f158f16a617c000100020003000400400501900700',
 			v20:  'fff0fef110f122f134f146f158f16a617c000100020003000400400501900700',
@@ -179,7 +187,8 @@ window.PATCHER_CONFIG = {
 			v65:  '0000000000000000000000000000000000000000000000000000000000000000',
 			base11: '3c001400f90119005d021e005b0125005e002e0069013700ffffffff05020100',
 			v71:  '3c001400f90119005d021e005b0125005e002e0069013700ffffffff05020100',
-			v74:  '3c001400f90119005d021e005b0125005e002e0069013700ffffffff05020100' },
+			v74:  '3c001400f90119005d021e005b0125005e002e0069013700ffffffff05020100',
+			v76:  '3c001400f90119005d021e005b0125005e002e0069013700ffffffff05020100' },
 		{ offset: 0x48d78e0,
 			base: '0621da0b685d0bea3752cd90b585d72e01757fa92f4893423b17febae2d40ea4',
 			v20:  'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff',
@@ -192,7 +201,8 @@ window.PATCHER_CONFIG = {
 			v65:  '135ec24679832eac1319fea0a4b52d1efc45ba99bf781972ade8798a9be121bf',
 			base11: '7488d442501575a9f34843443d21e40afb5462a47822c6103e85212a01526c91',
 			v71:  '05000000aa15000005000000b415000005000000be15000005000000c8150000',
-			v74:  '05000000aa15000005000000b415000005000000be15000005000000c8150000' },
+			v74:  '05000000aa15000005000000b415000005000000be15000005000000c8150000',
+			v76:  '05000000aa15000005000000b415000005000000be15000005000000c8150000' },
 		{ offset: 0x4a5d000,
 			base: '82190000080000009219000008000000a219000008000000b219000008000000',
 			v20:  'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff',
@@ -205,7 +215,8 @@ window.PATCHER_CONFIG = {
 			v65:  '2fde4f453b998879a67ed847ed8ac4e4ee547499a93bb722a2da8b627ca377ad',
 			base11: '461600000f00000064160000110000008616000011000000a81600000e000000',
 			v71:  '76d46d1a6d600cb1543aebc27fc1328883602af55197814af4ab3890c932a824',
-			v74:  'bc95bf1a0f706ca1aaf5761c6ca51498c570a6351b19ea7a0a641f90de322424' },
+			v74:  'bc95bf1a0f706ca1aaf5761c6ca51498c570a6351b19ea7a0a641f90de322424',
+			v76:  'bc95bf1a0f706ca1aaf5761c6ca51498c570a6351b19ea7a0a641f90de322424' },
 		{ offset: 0x13cc0,
 			base: '149517205f385d147076252b161d0088fedd1ebb202c6501d11510281c311ca0',
 			v20:  '149517205f385d147076252b161d0088fedd1ebb202c6501d11510281c311ca0',
@@ -218,6 +229,21 @@ window.PATCHER_CONFIG = {
 			v65:  'cc0d00005f385d147076252b161d00884e415243feff0001605e000010000300',
 			base11: '149517205f385d147076252b161d0088fedd1ebb202c6501d11510281c311ca0',
 			v71:  'cc0d00005f385d147076252b161d00884e415243feff0001585e000010000300',
-			v74:  'cc0d00005f385d147076252b161d00884e415243feff00014c5e000010000300' }
+			v74:  'cc0d00005f385d147076252b161d00884e415243feff00014c5e000010000300',
+			v76:  'cc0d00005f385d147076252b161d00884e415243feff00014c5e000010000300' },
+		{ offset: 0x17be70,
+			base: '00e9250020210d912c2cb520002437180c0420251c45433868400019800f40d7',
+			v20: '00e9250020210d912c2cb520002437180c0420251c45433868400019800f40d7',
+			v29: '00e9250020210d912c2cb520002437180c0420251c45433868400019800f40d7',
+			v35: '00e9250020210d912c2cb520002437180c0420251c45433868400019800f40d7',
+			v36: '00e9250020210d912c2cb520002437180c0420251c45433868400019800f40d7',
+			v40: '00e9250020210d912c2cb520002437180c0420251c45433868400019800f40d7',
+			v55: '00e9250020210d912c2cb520002437180c0420251c45433868400019800f40d7',
+			base10: '00e925002022210d2c2cb52000243718090c20251c45433868004019800f40d7',
+			v65: '00e925002022210d2c2cb52000243718090c20251c45433868004019800f40d7',
+			base11: '00f09af900e9250020210d2c482cb520002437180c2002251c45433868401900',
+			v71: '00f09af900e9250020210d2c482cb520002437180c2002251c45433868401900',
+			v74: '00f09af900e9250020210d2c482cb520002437180c2002251c45433868401900',
+			v76: '00f09af9002802d103b00020f0bd002c2cd1a3208000002437180c20251c4543' }
 	]
 };
