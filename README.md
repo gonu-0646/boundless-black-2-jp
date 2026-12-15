@@ -2,7 +2,7 @@
 
 **Pokémon Boundless Black 2**（magickappy 氏が制作した『ポケットモンスター ブラック2』の改造ROM）の非公式日本語化パッチです。自分が日本語で遊びたくて作ったので、せっかくなので置いておきます。
 
-- 最新版：**ver1.4.1**（本家 Boundless Black 2 **v1.1.0** 対応）
+- 最新版：**ver1.4.2**（本家 Boundless Black 2 **v1.1.0** 対応）
 - 配布しているのはパッチファイル（.xdelta）だけです。ROM本体は入っていません
 
 Xで不具合を報告してくれた方、ありがとうございます。報告をもとに少しずつ直しています。
@@ -51,10 +51,10 @@ Discordサーバー「BB2 FOR JP」も作りました。不具合の報告や質
 
 | 当てるROM | パッチファイル |
 |---|---|
-| 日本版『ブラック2』 | `boundless-black-2-jp-ver1.4.1-from-jp-black2.xdelta` |
-| 本家 Boundless Black 2 v1.1.0 | `boundless-black-2-v1.1.0-jp-ver1.4.1.xdelta` |
-| 本家 Boundless Black 2 v1.0.10 | `boundless-black-2-v1.0.10-jp-ver1.4.1.xdelta` |
-| 本家 Boundless Black 2 v1.0.9 | `boundless-black-2-v1.0.9-jp-ver1.4.1.xdelta` |
+| 日本版『ブラック2』 | `boundless-black-2-jp-ver1.4.2-from-jp-black2.xdelta` |
+| 本家 Boundless Black 2 v1.1.0 | `boundless-black-2-v1.1.0-jp-ver1.4.2.xdelta` |
+| 本家 Boundless Black 2 v1.0.10 | `boundless-black-2-v1.0.10-jp-ver1.4.2.xdelta` |
+| 本家 Boundless Black 2 v1.0.9 | `boundless-black-2-v1.0.9-jp-ver1.4.2.xdelta` |
 
 使えるツールの例
 
@@ -89,6 +89,14 @@ Discordサーバー「BB2 FOR JP」も作りました。不具合の報告や質
 - https://gonu-0646.github.io/boundless-black-2-jp/guide/
 
 ## 更新履歴
+
+<details>
+<summary>ver1.4.2</summary>
+
+- メガシンカのときの文を、本家ポケモンと同じ言い回しにしました（「〇〇の　〇〇ナイトと　トレーナー名の　キーストーンが　反応した！」）
+- わざ忘れの画面とつよさ画面で、名前と性別マークやタイプ札が重なっていたのを直しました
+
+</details>
 
 <details>
 <summary>ver1.4.1</summary>
