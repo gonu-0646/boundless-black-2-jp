@@ -133,21 +133,46 @@
 		}).join('') + '</ul>';
 	}
 
+	/* Definitive Edition で増えた技（m の一覧に足して、印を付ける） */
+	var DEFNEW = {};
+	(D.defnew || []).forEach(function (i) { DEFNEW[i] = 1; });
+	function dmark(id) {
+		var l = DEFNEW[id] ? 'Definitive Edition で追加された技' : 'Definitive Edition で覚えるようになった技';
+		return '<span class="fm fm-def" data-l="' + l + '" title="' + l + '"><span class="vh"> ' + l + '</span></span>';
+	}
+	function plus(list, add, ord) {
+		add = (add || []).map(function (x) { return [x[0], x[1], 1]; });
+		return (list || []).concat(add).map(function (x, i) { return [ord(x), i, x]; })
+			.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+	}
+	function tmOrd(x) { return +x[0].slice(2) + (x[0].slice(0, 2) === 'HM' ? 1000 : 0); }
+	function lvCell(x) { return x || '進化'; }
+	function defPanel(k, box) {
+		function put() { box.innerHTML = moveTable((window.BB2_DEF || {})[k] || [], 'Lv', lvCell); }
+		if (window.BB2_DEF) return put();
+		var s = document.createElement('script');
+		s.src = 'assets/def.js?v=421c1eb1'; s.onload = put;
+		s.onerror = function () { box.innerHTML = '<p class="ds-note">読み込めませんでした</p>'; };
+		document.head.appendChild(s);
+	}
 	function moveTable(list, head, cell) {
 		return '<div class="dscroll"><table class="dmoves"><thead><tr><th>' + head + '</th><th>技</th><th>タイプ</th><th>分類</th><th class="n">威力</th><th class="n">命中</th><th class="n">PP</th></tr></thead><tbody>' +
 			list.map(function (x) {
 				var v = D.moves[x[1]];
 				if (!v) return '';
-				return '<tr><td class="mc">' + cell(x[0]) + '</td><td class="mn">' + e(v[0]) + '</td><td>' + chip(v[1]) + '</td><td><span class="cat c' + v[2] + '">' + (D.cats[v[2]] || '') + '</span></td>' +
+				return '<tr><td class="mc">' + cell(x[0]) + '</td><td class="mn">' + e(v[0]) + (x[2] ? dmark(x[1]) : '') + '</td><td>' + chip(v[1]) + '</td><td><span class="cat c' + v[2] + '">' + (D.cats[v[2]] || '') + '</span></td>' +
 					'<td class="n">' + (v[3] || '—') + '</td><td class="n">' + (v[4] && v[4] <= 100 ? v[4] : '—') + '</td><td class="n">' + v[5] + '</td></tr>';
 			}).join('') + '</tbody></table></div>';
 	}
 	function moves(m) {
 		var src = m.same && by[m.same] ? by[m.same] : m, tabs = [];
-		if (src.lv && src.lv.length) tabs.push(['レベル', moveTable(src.lv, 'Lv', function (x) { return x || '進化'; })]);
-		if (src.tm && src.tm.length) tabs.push(['わざマシン', moveTable(src.tm, 'No.', function (x) { return x.replace('TM', 'わざ').replace('HM', 'ひでん'); })]);
+		var df = (D.def || {})[src.k] || {}, lv = plus(src.lv, df.lv, function (x) { return x[0]; }), tm = plus(src.tm, df.tm, tmOrd);
+		if (lv.length) tabs.push(['レベル', moveTable(lv, 'Lv', lvCell)]);
+		if (tm.length) tabs.push(['わざマシン', moveTable(tm, 'No.', function (x) { return x.replace('TM', 'わざ').replace('HM', 'ひでん'); })]);
 		if (src.mt && src.mt.length) tabs.push(['技教え', moveTable(src.mt, '場所', function (x) { return e(D.places[x]); })]);
-		if (src.egg && src.egg.length) tabs.push(['タマゴ', moveTable(src.egg.map(function (id) { return ['', id]; }), '', function () { return ''; })]);
+		var egg = (src.egg || []).map(function (id) { return ['', id]; }).concat((df.egg || []).map(function (id) { return ['', id, 1]; }));
+		if (egg.length) tabs.push(['タマゴ', moveTable(egg, '', function () { return ''; })]);
+		if (src.lv && src.lv.length) tabs.push([dmark(-1).replace(/ (data-l|title)="[^"]*"/g, '').replace(/<span class="vh">.*?<\/span>/, '') + ' Definitive', '<p class="ds-note">Definitive Edition でレベルアップで覚える技の一覧です　印の付いた技が増えた技です</p><div data-def="' + src.k + '"><p class="ds-note">読み込み中</p></div>']);
 		if (!tabs.length) return '<p class="ds-note">データがありません</p>';
 		var note = src !== m ? '<p class="ds-note">' + e(src.n) + 'と同じ技を覚えます</p>' : '';
 		return note + '<div class="mtabs" role="tablist">' + tabs.map(function (t, i) {
@@ -179,7 +204,7 @@
 		h += '<section class="ds-sec"><h3>進化' + help('ポケモンを押すと、そのポケモンの情報に切り替わります') + '</h3>' + evo(m) + '</section>';
 		h += costumes(m);
 		h += '<section class="ds-sec"><h3>出現場所' + help('野生で出現する場所です　押すと野生ポケモンのページの、その場所を開きます') + '</h3>' + where(m) + '</section>';
-		h += '<section class="ds-sec ds-wide"><h3>覚える技' + help('タブで、レベル・わざマシン・技教え・タマゴ技を切り替えます') + '</h3>' + moves(m) + '</section>';
+		h += '<section class="ds-sec ds-wide"><h3>覚える技' + help('タブで、レベル・わざマシン・技教え・タマゴ技を切り替えます　金色の「D」の印は、Definitive Edition で増えた技です') + '</h3>' + moves(m) + '</section>';
 		return h + '</div>';
 	}
 
@@ -325,7 +350,11 @@
 		if (b.dataset.go) return step(+b.dataset.go);
 		if (b.dataset.mt) {
 			$$('.mtab', sheet).forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-			$$('.mpanel', sheet).forEach(function (p) { p.hidden = p.dataset.mp !== b.dataset.mt; });
+			$$('.mpanel', sheet).forEach(function (p) {
+				p.hidden = p.dataset.mp !== b.dataset.mt;
+				var box = !p.hidden && p.querySelector('[data-def]');
+				if (box) { defPanel(box.dataset.def, box); }
+			});
 		}
 	});
 	sheet.addEventListener('keydown', function (ev) {

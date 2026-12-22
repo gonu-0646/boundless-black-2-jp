@@ -2396,6 +2396,46 @@ dialog.settings { position: fixed; inset: 0; height: fit-content; }
 .fu-g { --ac: #3ecf8e; } .fu-p { --ac: #f5b942; } .fu-o { --ac: #5eb5f7; } .fu-d { --ac: #7b86ff; } .fu-h { --ac: #b8c0cc; } .fu-x { --ac: #e6e6e6; }
 @media (max-width: 640px) { .fq-urls ul { grid-template-columns: 1fr; gap: 10px; } .fu { padding: 14px 40px 14px 16px; } }
 
+/* ---------- Definitive Edition の印とページ ---------- */
+.fm-def { background: url("def.svg") center / 100% 100% no-repeat; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.mn .fm-def, .mtab .fm-def, .mv-list .fm-def { font-size: 11px; vertical-align: -.25em; }
+.it summary .fm-def { font-size: 13px; margin: 0; }
+.dfm h3 .fm-def, .dft .fm-def { font-size: 13px; }
+.dfbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.dfbar .dfq { flex: 1 1 220px; max-width: 420px; }
+.dfbar .dfq, .dfbar select { min-height: 40px; padding: 0 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--card); border: 1px solid var(--line2); border-radius: 10px; }
+.dfhits { color: var(--sub); font-size: 13px; }
+.dfgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; align-items: start; }
+.dfm { min-width: 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--t); border-radius: 12px; }
+.dfm[hidden] { display: none; }
+.dfm h3 { display: flex; align-items: center; margin: 0 0 6px; font-size: 16px; }
+.dfm-m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 6px; font-size: 12px; color: var(--sub); }
+.dfm-m b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.dfm-d { margin: 0 0 8px; font-size: 13px; line-height: 1.7; }
+.dfm-w summary { cursor: pointer; font-size: 13px; font-weight: 700; padding: 4px 0; }
+.dfm-w summary i { font-style: normal; font-weight: 400; color: var(--sub); margin-left: 8px; }
+.dfm-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 4px; max-height: 300px; overflow-y: auto; }
+.dfm-l a { display: grid; grid-template-columns: 36px 1fr; align-items: center; column-gap: 6px; padding: 3px 6px; border-radius: 8px; background: var(--card2); color: var(--ink); font-size: 12px; }
+.dfm-l img { grid-row: 1 / 3; width: 36px; height: 36px; object-fit: contain; image-rendering: pixelated; }
+.dfm-l b { min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
+.dfm-l i { font-style: normal; font-size: 11px; color: var(--sub); }
+.dfm-none, .dfnote { margin: 0 0 8px; font-size: 13px; color: var(--sub); }
+.dftm { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 8px; margin: 0 0 12px; }
+.dft { display: flex; align-items: center; gap: 6px; padding: 8px 12px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--t); border-radius: 12px; }
+.dft:hover { border-color: var(--t); text-decoration: none; }
+.dft img { width: 28px; height: 28px; image-rendering: pixelated; }
+.dft .tmno { min-width: 0; margin: 0; }
+.dft > i { margin-left: auto; font-style: normal; font-size: 12px; color: var(--sub); white-space: nowrap; }
+.dffs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 10px; align-items: start; }
+.dff { padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.dff h3 { margin: 0 0 8px; font-size: 15px; }
+.dff dl { margin: 0; font-size: 13px; }
+.dff dt { font-weight: 700; }
+.dff dd { margin: 0 0 8px; color: var(--sub); }
+.ph-art .ph-mon[src$="def.svg"] { width: 80px; height: 80px; margin: -40px 0 0 -40px; transform: none; }
+@media (max-width: 640px) { .ph-art .ph-mon[src$="def.svg"] { width: 54px; height: 54px; margin: -27px 0 0 -27px; } }
+.quick a img[src$="def.svg"] { width: 22px; height: 22px; margin: 4px; }
+
 /* ネタバレ防止（pages.py の spoil_css で作る） */
 html[data-nospoil][data-stage="0"] :is([data-st="1"],[data-st="2"],[data-st="3"],[data-st="4"],[data-st="5"],[data-st="6"],[data-st="7"],[data-st="8"],[data-st="9"]):not(.unspoil),
 html[data-nospoil][data-stage="1"] :is([data-st="2"],[data-st="3"],[data-st="4"],[data-st="5"],[data-st="6"],[data-st="7"],[data-st="8"],[data-st="9"]):not(.unspoil),

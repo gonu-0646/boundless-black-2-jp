@@ -285,7 +285,7 @@
 		};
 		if (window.BB2_SEARCH) return done();
 		var sc = document.createElement('script');
-		sc.src = 'assets/search.js?v=f7bc5b69';
+		sc.src = 'assets/search.js?v=5d686a8a';
 		sc.onload = done;
 		sc.onerror = function () { INDEX = []; cb(); };
 		document.head.appendChild(sc);
@@ -779,7 +779,7 @@
 		D.types.forEach(function (t, i) { D.tn[t[0]] = i; });
 		return D;
 	});
-	var needLearn = lazy('assets/learn.js?v=c00d7d84', function () { L = window.BB2_LEARN; return L; });
+	var needLearn = lazy('assets/learn.js?v=f2897838', function () { L = window.BB2_LEARN; return L; });
 	var I = null;
 	var needItems = lazy('assets/items.js?v=052937c2', function () { I = { list: window.BB2_ITEMS, by: {} }; I.list.forEach(function (x) { I.by[x[0]] = x; }); return I; });
 	function needEdit(cb) { needLearn(function () { needItems(cb); }); }
@@ -1009,7 +1009,7 @@
 			return v && p.m.indexOf(id) < 0 && (!q || kata(v[0]).indexOf(q) >= 0 || D.types[v[1]][0] === mvbox.querySelector('.mv-q').value.trim());
 		});
 		/* タイプごとに分ける（自分のタイプが先）　中はレベルで覚える技をレベル順、ほかの技はその下にあいうえお順 */
-		var me = D.by[p.k][2], all = L.learn[p.k] || [], lv = (L.lvs && L.lvs[p.k]) || [], lvOf = {};
+		var me = D.by[p.k][2], all = L.learn[p.k] || [], lv = (L.lvs && L.lvs[p.k]) || [], dfs = (L.def && L.def[p.k]) || [], lvOf = {};
 		lv.forEach(function (l, n) { lvOf[all[n]] = l; });
 		var order = me.concat(D.types.map(function (t, n) { return n; }).filter(function (n) { return me.indexOf(n) < 0; }));
 		var groups = {};
@@ -1028,7 +1028,7 @@
 			h += '<li class="mv-grp" style="--t:' + D.types[t][1] + '"><span class="type" style="--t:' + D.types[t][1] + '">' + esc(D.types[t][0]) + '</span><i>' + g.length + '</i><span class="mv-hd">分類</span><span class="mv-hd">威力</span></li>' + g.map(function (id) {
 				var v = L.moves[id], l = lvOf[id];
 				return '<li><button type="button" data-move-add="' + id + '">' + (l !== undefined ? '<span class="mv-lv">Lv ' + (l || 1) + '</span>' : '<span class="mv-lv mv-etc">ほか</span>')
-					+ '<b>' + esc(v[0]) + '</b><span class="mv-cat mc' + v[2] + '">' + esc(L.cats[v[2]]) + '</span><span class="mv-pw">' + (v[3] > 1 ? v[3] : '−') + '</span></button></li>';
+					+ '<b>' + esc(v[0]) + (dfs.indexOf(id) >= 0 ? '<span class="fm fm-def" data-l="Definitive Edition で覚えるようになった技" title="Definitive Edition で覚えるようになった技"></span>' : '') + '</b><span class="mv-cat mc' + v[2] + '">' + esc(L.cats[v[2]]) + '</span><span class="mv-pw">' + (v[3] > 1 ? v[3] : '−') + '</span></button></li>';
 			}).join('');
 		});
 		mvbox.querySelector('.mv-list').innerHTML = h || '<li class="me-none">該当なし</li>';
