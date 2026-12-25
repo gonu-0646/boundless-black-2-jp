@@ -151,7 +151,7 @@
 		function put() { box.innerHTML = moveTable((window.BB2_DEF || {})[k] || [], 'Lv', lvCell); }
 		if (window.BB2_DEF) return put();
 		var s = document.createElement('script');
-		s.src = 'assets/def.js?v=421c1eb1'; s.onload = put;
+		s.src = 'assets/def.js?v=f40ba10f'; s.onload = put;
 		s.onerror = function () { box.innerHTML = '<p class="ds-note">読み込めませんでした</p>'; };
 		document.head.appendChild(s);
 	}

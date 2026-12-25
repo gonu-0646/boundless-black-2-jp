@@ -285,7 +285,7 @@
 		};
 		if (window.BB2_SEARCH) return done();
 		var sc = document.createElement('script');
-		sc.src = 'assets/search.js?v=5d686a8a';
+		sc.src = 'assets/search.js?v=bb5b6ca2';
 		sc.onload = done;
 		sc.onerror = function () { INDEX = []; cb(); };
 		document.head.appendChild(sc);
@@ -773,13 +773,13 @@
 		};
 	}
 	var D = null, L = null;
-	var needMons = lazy('assets/mons.js?v=26752e90', function () {
+	var needMons = lazy('assets/mons.js?v=6401f898', function () {
 		D = window.BB2_DATA; D.by = {}; D.tn = {};
 		D.mons.forEach(function (m) { D.by[m[0]] = m; });
 		D.types.forEach(function (t, i) { D.tn[t[0]] = i; });
 		return D;
 	});
-	var needLearn = lazy('assets/learn.js?v=f2897838', function () { L = window.BB2_LEARN; return L; });
+	var needLearn = lazy('assets/learn.js?v=f0d9f336', function () { L = window.BB2_LEARN; return L; });
 	var I = null;
 	var needItems = lazy('assets/items.js?v=052937c2', function () { I = { list: window.BB2_ITEMS, by: {} }; I.list.forEach(function (x) { I.by[x[0]] = x; }); return I; });
 	function needEdit(cb) { needLearn(function () { needItems(cb); }); }
